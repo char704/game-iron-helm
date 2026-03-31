@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thanh HP đỏ dùng cho Combat Fragment -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nền thanh (xám tối) -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#44444444" />
+        </shape>
+    </item>
+    <!-- Phần progress (đỏ) -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="4dp" />
+                <solid android:color="#FF3333" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
+

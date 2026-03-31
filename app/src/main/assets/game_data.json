@@ -1,0 +1,892 @@
+{
+  "characters": [
+    {
+      "id": "char_01",
+      "name": "Fayon",
+      "image_name": "character_fayon",
+      "hp": 14,
+      "energy": 11,
+      "ration": 1,
+      "gold": 3,
+      "trappings": ["trapp_07", "trapp_09"],
+      "skills": ["skill_01"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_02",
+      "name": "Moliclan",
+      "image_name": "character_moliclan",
+      "hp": 16,
+      "energy": 10,
+      "ration": 1,
+      "gold": 3,
+      "trappings": ["trapp_06", "trapp_05"],
+      "skills": ["skill_02"],
+      "weight_max": 11
+    },
+    {
+      "id": "char_03",
+      "name": "Sortab",
+      "image_name": "character_sortab",
+      "hp": 12,
+      "energy": 12,
+      "ration": 1,
+      "gold": 3,
+      "trappings": ["trapp_12", "trapp_13"],
+      "skills": ["skill_03"],
+      "weight_max": 9
+    },
+    {
+      "id": "char_04",
+      "name": "Zolla",
+      "image_name": "character_zolla",
+      "hp": 14,
+      "energy": 12,
+      "ration": 1,
+      "gold": 2,
+      "trappings": ["trapp_04", "trapp_03"],
+      "skills": ["skill_06"],
+      "weight_max": 8
+    }
+  ],
+  "monsters": [
+    {
+      "id": "mon_01",
+      "name": "Goblin",
+      "image_name": "enemy_goblin",
+      "hp": 2,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_02",
+      "name": "Goblin",
+      "image_name": "enemy_goblin",
+      "hp": 2,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_03",
+      "name": "Orc Warrior",
+      "image_name": "enemy_orcwarrior",
+      "hp": 5,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire"
+    },
+    {
+      "id": "mon_04",
+      "name": "Undead Warrior",
+      "image_name": "enemy_undeadwarrior",
+      "hp": 5,
+      "base_damage": 3,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "mon_05",
+      "name": "Cave Troll",
+      "image_name": "enemy_cavetroll",
+      "hp": 8,
+      "base_damage": 4,
+      "reward_type": 2,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire"
+    },
+    {
+      "id": "mon_06",
+      "name": "Wraith",
+      "image_name": "enemy_wraith",
+      "hp": 7,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "mon_07",
+      "name": "Flying Snake",
+      "image_name": "enemy_flyingsnake",
+      "hp": 3,
+      "base_damage": 1,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_08",
+      "name": "Flying Snake",
+      "image_name": "enemy_flyingsnake",
+      "hp": 3,
+      "base_damage": 1,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_09",
+      "name": "Consuming Mass",
+      "image_name": "enemy_consumingmass",
+      "hp": 7,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_10",
+      "name": "Fishman",
+      "image_name": "enemy_fishman",
+      "hp": 6,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "mon_11",
+      "name": "Skinkling",
+      "image_name": "enemy_skinkling",
+      "hp": 1,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire"
+    },
+    {
+      "id": "mon_12",
+      "name": "Skinkling",
+      "image_name": "enemy_skinkling",
+      "hp": 1,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire"
+    },
+    {
+      "id": "mon_13",
+      "name": "Undead Archer",
+      "image_name": "enemy_undeadarcher",
+      "hp": 4,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "mon_14",
+      "name": "Undead Archer",
+      "image_name": "enemy_undeadarcher",
+      "hp": 4,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "mon_15",
+      "name": "Wolf",
+      "image_name": "enemy_wolf",
+      "hp": 3,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire"
+    },{
+      "id": "mon_16",
+      "name": "Wolf",
+      "image_name": "enemy_wolf",
+      "hp": 3,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire"
+    },
+    {
+      "id": "mon_17",
+      "name": "Zombie",
+      "image_name": "enemy_zombie",
+      "hp": 2,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "mon_18",
+      "name": "Zombie",
+      "image_name": "enemy_zombie",
+      "hp": 2,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "toxic"
+    }
+  ],
+  "doors": [
+    {
+      "id": "door_01",
+      "name": "Skirmish",
+      "image_name": "door_skirmish",
+      "eff_1": "You draw your weapon and are ready for battle!",
+      "eff_2": "You are taken off-guard and stumble for your weapon!"
+    },
+    {
+      "id": "door_02",
+      "name": "Skirmish",
+      "image_name": "door_skirmish",
+      "eff_1": "You draw your weapon and are ready for battle!",
+      "eff_2": "You are taken off-guard and stumble for your weapon!"
+    },
+    {
+      "id": "door_03",
+      "name": "Skirmish",
+      "image_name": "door_skirmish",
+      "eff_1": "You draw your weapon and are ready for battle!",
+      "eff_2": "You are taken off-guard and stumble for your weapon!"
+    },
+    {
+      "id": "door_04",
+      "name": "Skirmish",
+      "image_name": "door_skirmish",
+      "eff_1": "You draw your weapon and are ready for battle!",
+      "eff_2": "You are taken off-guard and stumble for your weapon!"
+    },
+    {
+      "id": "door_05",
+      "name": "Ambush",
+      "image_name": "door_ambush",
+      "eff_1": "You catch your foe by surprise and gain the upper-hand.",
+      "eff_2": "Your foe catches you by surprise, gaining the upper-hand."
+    },
+    {
+      "id": "door_06",
+      "name": "Ambush",
+      "image_name": "door_ambush",
+      "eff_1": "You catch your foe by surprise and gain the upper-hand.",
+      "eff_2": "Your foe catches you by surprise, gaining the upper-hand."
+    },
+    {
+      "id": "door_07",
+      "name": "Ambush",
+      "image_name": "door_ambush",
+      "eff_1": "You catch your foe by surprise and gain the upper-hand.",
+      "eff_2": "Your foe catches you by surprise, gaining the upper-hand."
+    },
+    {
+      "id": "door_08",
+      "name": "False idol",
+      "image_name": "door_falseidol",
+      "eff_1": "Your eyes lock onto a huge evil statue carved into the wall. It is begging to be worshiped. What shall you do?",
+      "eff_2": "Your eyes lock onto a huge evil statue carved into the wall. It is begging to be worshiped. What shall you do?"
+    },
+    {
+      "id": "door_09",
+      "name": "Treasure",
+      "image_name": "door_treasure",
+      "eff_1": "You find an open chest that has been looted. A single coin remains.",
+      "eff_2": "This chest must have been stocked with goods recently."
+    },
+    {
+      "id": "door_10",
+      "name": "Labyrinth",
+      "image_name": "door_labyrinth",
+      "eff_1": "Surely your cunning will see you out of this wizard's maze!",
+      "eff_2": "Drat! You cannot seem to find your way out!"
+    },
+    {
+      "id": "door_11",
+      "name": "Merchant",
+      "image_name": "door_merchant",
+      "eff_1": "Deep in the dungeon seems like a strange place to set up shop, but who are you to question his sanity? You may make a purchase from the merchant.",
+      "eff_2": "Deep in the dungeon seems like a strange place to set up shop, but who are you to question his sanity? You may make a purchase from the merchant."
+    },
+    {
+      "id": "door_12",
+      "name": "Mushroom Grove",
+      "image_name": "door_musbroomgrove",
+      "eff_1": "You have located a grove of young mushrooms.",
+      "eff_2": "You find yourself standing in a grove of ripe mushrooms."
+    },
+    {
+      "id": "door_13",
+      "name": "Arrow Trap",
+      "image_name": "door_arrowtrap",
+      "eff_1": "Your curiosity with the ruby-eyed statue comes at a cost.",
+      "eff_2": "Your greed has you walking blindly into a storm of arrows."
+    },
+    {
+      "id": "door_14",
+      "name": "Campsite",
+      "image_name": "door_campsite",
+      "eff_1": "You have spied a relatively quiet location to set up camp. It will not be long before you attract attention to yourself. Choose one of the following actions.",
+      "eff_2": "You have spied a relatively quiet location to set up camp. It will not be long before you attract attention to yourself. Choose one of the following actions."
+    },
+    {
+      "id": "door_15",
+      "name": "Clearing",
+      "image_name": "door_clearing",
+      "eff_1": "Anything can happen in a clearing...",
+      "eff_2": "Anything can happen in a clearing..."
+    },
+    {
+      "id": "door_16",
+      "name": "Altar",
+      "image_name": "door_altar",
+      "eff_1": "Sometimes a sanctuary is found in the least expected place. You drop at the altar and pray for _______?",
+      "eff_2": "Sometimes a sanctuary is found in the least expected place. You drop at the altar and pray for _______?"
+    },
+    {
+      "id": "door_17",
+      "name": "Mystical Fountain",
+      "image_name": "door_mysticalfountain",
+      "eff_1": "Before you stands a grand fountain. You are drawn to it by a potent allure. Your eyes wide open, you cup your hand and ladle the warm liquid to your lips...",
+      "eff_2": "Before you stands a grand fountain. You are drawn to it by a potent allure. Your eyes wide open, you cup your hand and ladle the warm liquid to your lips..."
+    },
+    {
+      "id": "door_18",
+      "name": "Archangel",
+      "image_name": "door_archangel",
+      "eff_1": "A flash of holy light causes you to freeze. When the brightness fades you see the form of a woman with large wings. She has come to judge your deeds. Check your placement on the morality tracker and refer to the chart below.",
+      "eff_2": "A flash of holy light causes you to freeze. When the brightness fades you see the form of a woman with large wings. She has come to judge your deeds. Check your placement on the morality tracker and refer to the chart below."
+    }
+  ],
+  "trappings": [
+    {
+      "id": "trapp_01",
+      "name": "Shield",
+      "image_name": "trapping_shield",
+      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "slot": "Off hand",
+      "price": 4,
+      "weight": 3
+    },
+    {
+      "id": "trapp_02",
+      "name": "Circlet",
+      "image_name": "trapping_circlet",
+      "eff_1": "Gain an additional 2 health when you drink a health potion.",
+      "slot": "Head",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "trapp_03",
+      "name": "Leather Armor",
+      "image_name": "trapping_leatberarmor",
+      "eff_1": "Subtract 1 when taking initial damage.",
+      "slot": "Body",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "trapp_04",
+      "name": "Short Bow",
+      "image_name": "trapping_shortbow",
+      "eff_1": "Deal 2 damage to your foe before taking initial damage. You must re-roll die results of 6.",
+      "slot": "Two hand",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "trapp_05",
+      "name": "Torch",
+      "image_name": "trapping_torch",
+      "eff_1": "You may discard this card to reveal both dungeon cards and then choose one to resolve.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "trapp_06",
+      "name": "Axe",
+      "image_name": "trapping_axe",
+      "eff_1": "You may discard this card to deal 3d6 damage without spending any energy.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 2
+    },
+    {
+      "id": "trapp_07",
+      "name": "Buckler",
+      "image_name": "trapping_buckler",
+      "eff_1": "Subtract 1 from initial damage. If you suffer a single hit of 4 or more damage, your buckler breaks.",
+      "slot": "Off hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "trapp_08",
+      "name": "Dagger",
+      "image_name": "trapping_dagger",
+      "eff_1": "You must re-roll die results of 6 when a dagger is used as a primary weapon.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "trapp_09",
+      "name": "Robes",
+      "image_name": "trapping_robes",
+      "eff_1": "You may avoid 1 skirmish pẻ level.",
+      "slot": "Body",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "trapp_10",
+      "name": "Rations",
+      "image_name": "trapping_rations",
+      "eff_1": "Discard immediately and gain 2 additional rations.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 0
+    },
+    {
+      "id": "trapp_11",
+      "name": "Mace",
+      "image_name": "trapping_mace",
+      "eff_1": "When fighting an undead enemy you may re-roll die results of 1 and 2.",
+      "slot": "Primary hand",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "trapp_12",
+      "name": "Wooden Staff",
+      "image_name": "trapping_woodenstaff",
+      "eff_1": "Add an additional 3 damage to all potion attacks.",
+      "slot": "Two hand",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "trapp_13",
+      "name": "Door Wedge",
+      "image_name": "trapping_doorwedge",
+      "eff_1": "Discard to avoid an ambush or a skirmish.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "trapp_14",
+      "name": "Iron Helm",
+      "image_name": "trapping_ironhelm",
+      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "slot": "Head",
+      "price": 4,
+      "weight": 2
+    }
+  ],
+  "loots": [
+    {
+      "id": "loot_01",
+      "name": "Cinder Blade",
+      "image_name": "loot_cinderblade",
+      "eff_1": "Attack results of 6 deal 7 damage. +3 to the sum of your attack roll vs enemies weak to fire.",
+      "slot": "Primary hand",
+      "price": 5,
+      "weight": 2
+    },
+    {
+      "id": "loot_02",
+      "name": "War Hammer",
+      "image_name": "loot_warhammer",
+      "eff_1": "+3 to the sum of your attack roll vs undead enemies.",
+      "slot": "Two hand",
+      "price": 5,
+      "weight": 3
+    },
+    {
+      "id": "loot_03",
+      "name": "Elven Bow",
+      "image_name": "loot_elvenbow",
+      "eff_1": "Dead 2 damage to your foe before taking initial damage.",
+      "slot": "Two hand",
+      "price": 5,
+      "weight": 2
+    },
+    {
+      "id": "loot_04",
+      "name": "Long Sword",
+      "image_name": "loot_longsword",
+      "eff_1": "Die results of 6 dead an extra point of damage.",
+      "slot": "Primary hand",
+      "price": 4,
+      "weight": 2
+    },
+    {
+      "id": "loot_05",
+      "name": "Dagger",
+      "image_name": "loot_dagger",
+      "eff_1": "You must re-roll die results of 6 when a dagger is used as a primary weapon.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_06",
+      "name": "Magic Ring",
+      "image_name": "loot_magicring",
+      "eff_1": "Once per dungeon level you may avoid an ambush.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_07",
+      "name": "Health Potion",
+      "image_name": "loot_healthpotion",
+      "eff_1": "You may discard this card to gain 4 health.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_08",
+      "name": "Scale Armor",
+      "image_name": "loot_scalearmor",
+      "eff_1": "Subtract 2 from initial damage and counterstrikes.\nCannot use the Conceal or Shadow skill.",
+      "slot": "Body",
+      "price": 5,
+      "weight": 3
+    },
+    {
+      "id": "loot_09",
+      "name": "Shield",
+      "image_name": "loot_shield",
+      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "slot": "Off hand",
+      "price": 4,
+      "weight": 3
+    },
+    {
+      "id": "loot_10",
+      "name": "Iron Helm",
+      "image_name": "loot_ironhelm",
+      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "slot": "Head",
+      "price": 4,
+      "weight": 2
+    },
+    {
+      "id": "loot_11",
+      "name": "Ice Back",
+      "image_name": "loot_iceback",
+      "eff_1": "You may discard this card to deal 3d6 damage, while spending zero energy. +3 to the sum of your attack roll vs ememies weak to frost.",
+      "slot": "Primary hand",
+      "price": 5,
+      "weight": 2
+    },
+    {
+      "id": "loot_12",
+      "name": "Lamp",
+      "image_name": "loot_lamp",
+      "eff_1": "Once per dungeon level you may reveal both dungeon cards and choose one.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_13",
+      "name": "Explorer's Map",
+      "image_name": "loot_explorer_smap",
+      "eff_1": "Lose 1 less ration when lost in the labyrinth.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_14",
+      "name": "Cookbook",
+      "image_name": "loot_cookbook",
+      "eff_1": "Gain 1 extra energy when you eat a ration at a campsite.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_15",
+      "name": "Field Guide",
+      "image_name": "loot_fieldguide",
+      "eff_1": "Gain an additional ration whenever you enter the mushroom grove.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_16",
+      "name": "Ration",
+      "image_name": "loot_ration",
+      "eff_1": "You may discard this card to regain 2 energy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_17",
+      "name": "Ration",
+      "image_name": "loot_ration",
+      "eff_1": "You may discard this card to regain 2 energy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_18",
+      "name": "Mimic",
+      "image_name": "loot_mimic",
+      "eff_1": "Treasure chest....",
+      "slot": "misc",
+      "price": 8,
+      "weight": 5
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill_01",
+      "name": "Parry",
+      "image_name": "skill_parry",
+      "eff_1": "You may attempt to block all initial damage with your primary weapon."
+    },
+    {
+      "id": "skill_02",
+      "name": "Alchemy",
+      "image_name": "skill_alchemy",
+      "eff_1": "Gain 2 potions of your choice.\nWhenever you draw a new potion card you may draw one extra potion, pick one to keep, and then discard the other."
+    },
+    {
+      "id": "skill_03",
+      "name": "Conceal",
+      "image_name": "skill_conceal",
+      "eff_1": "You may attempt to avoid a skirmish."
+    },
+    {
+      "id": "skill_04",
+      "name": "Divinity",
+      "image_name": "skill_divinity",
+      "eff_1": "Whenever you gain energy, you may convert it to health.\nYou gain 2 blessings when you choose to pray at the altar."
+    },
+    {
+      "id": "skill_05",
+      "name": "Shadow",
+      "image_name": "skill_shadow",
+      "eff_1": "With a dagger in your primary hand, you may deal d6 damage before taking any initial damage during phase one of an ambush."
+    },
+    {
+      "id": "skill_06",
+      "name": "Dodge",
+      "image_name": "skill_dodge",
+      "eff_1": "Gain 1 less poison damage from the arrow trap."
+    },
+    {
+      "id": "skill_07",
+      "name": "Archery",
+      "image_name": "skill_archery",
+      "eff_1": "When using a bow you may re-roll all die results of 1."
+    },
+    {
+      "id": "skill_08",
+      "name": "Berserk",
+      "image_name": "skill_berserk",
+      "eff_1": "You may spend 2 health to add an additional die to your attack roll.\n&\nAdd 5 damage if you throw your axe."
+    },
+    {
+      "id": "skill_09",
+      "name": "Appraise",
+      "image_name": "skill_appraise",
+      "eff_1": "When selling goods at the merchant you earn 2 gold instead of 1.\nWhen buying from the merchant you pay half price rounded up."
+    },
+    {
+      "id": "skill_10",
+      "name": "Dual Wield",
+      "image_name": "skill_dualwield",
+      "eff_1": "You may equip a dagger in your off-hand, gaining +2 to the sum of your attack rolls."
+    },
+    {
+      "id": "skill_11",
+      "name": "Herbalism",
+      "image_name": "skill_herbalism",
+      "eff_1": "+1 energy when you cook at a campsite.\nDrinking an antidote will cure all poison."
+    },
+    {
+      "id": "skill_12",
+      "name": "Shield Block",
+      "image_name": "skill_shieldblock",
+      "eff_1": "Subtract an additional 1 point from initial damage when you have a shield or buckler equipped.\nYour buckler cannot be broken."
+    }
+  ],
+  "potions": [
+    {
+      "id": "potion_01",
+      "name": "Health Potion",
+      "image_name": "potion_healthpotion",
+      "eff_1": "You may discard this card to gain 4 health.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_02",
+      "name": "Antidote",
+      "image_name": "potion_antidote",
+      "eff_1": "You may discard this card to remove 3 poison.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_03",
+      "name": "Holy Water",
+      "image_name": "potion_holywater",
+      "eff_1": "You may discard this card to dead 2d6 damage.\n+5 damage to the undead.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_04",
+      "name": "Ice Shard",
+      "image_name": "potion_iceshard",
+      "eff_1": "You may discard this card to dead 2d6 damage.\n damage to foes weak vs Ice.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_05",
+      "name": "Spark Bomb",
+      "image_name": "potion_sparkbomb",
+      "eff_1": "You may discard this card to dead 2d6 damage.\n damage to foes weak vs fire.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    }
+  ],
+  "plots": [
+    {
+      "id": "plot_01",
+      "name": "His Inn",
+      "image_name": "plot_hissinn",
+      "description": "You smell roasting meat and hear the sounds of laughter and clanking dishes. Of all the places to find a secret tavern. You enter the small door and are met with friendly gazes.",
+      "doom": 2
+    },
+    {
+      "id": "plot_02",
+      "name": "The Corpse",
+      "image_name": "plot_thecorpse",
+      "description": "You trip over the corpse of a fellow adventurer. As you stagger to your feet you realize the body belongs to a friend from years past.",
+      "doom": 1
+    },
+    {
+      "id": "plot_03",
+      "name": "The Old Woman",
+      "image_name": "plot_theoldwoman",
+      "description": "You hear a moaning sound from the shadows and discover a lost old woman. She is frail and mutters on about losing something in the darkness.",
+      "doom": 2
+    },
+    {
+      "id": "plot_04",
+      "name": "The Passageway",
+      "image_name": "plot_thepassageway",
+      "description": "You notice a strange rock protruding from the wall. You run your hand across it and suddenly the ground begins to shake. You stumble to the ground as dust fills the air.\nWhen you arise you notice a secret passageway where there was once wall.",
+      "doom": 1
+    },
+    {
+      "id": "plot_05",
+      "name": "The Traveler",
+      "image_name": "plot_thetraveler",
+      "description": "A cloaked figure approaches you. You place your hand on your weapon, fearing a conflict. However the old man reveals himself as a cleric and makes a gesture of peace. He places his hand on your shoulder and whispers to himself.",
+      "doom": 2
+    },
+    {
+      "id": "plot_06",
+      "name": "The Shrine",
+      "image_name": "plot_theshrine",
+      "description": "In the clearing you find a towering shrine covered in vegetation. You are overwhelmed by a sense of power just as a gentle breeze rushes past you.",
+      "doom": 3
+    },
+    {
+      "id": "plot_07",
+      "name": "The Pigman",
+      "image_name": "plot_thepigman",
+      "description": "You are drawn to the sounds of a whimpering animal. You are amazed to find a very small pig-like creature with a human likeness caught in a snare trap.",
+      "doom": 1
+    },
+    {
+      "id": "plot_08",
+      "name": "The Prisoner",
+      "image_name": "plot_theprisoner",
+      "description": "You find yourself in the threshold of a small prison room. An orc guard is fast asleep at a table where a couple ple of gold coins rest. The sole prisoner spots you and silently points to the keys on the table.",
+      "doom": 3
+    },
+    {
+      "id": "plot_09",
+      "name": "The Wolf",
+      "image_name": "plot_thewolf",
+      "description": "Your eyes meet those of a frail looking wolf crouched in the cover of shadows. It looks like the wolf is starving as it cannot even muster the strength to growl.",
+      "doom": 2
+    }
+  ],
+  "bosses": [
+    {
+      "id": "boss_01",
+      "name": "Lich",
+      "image_name": "enemy_lich",
+      "hp": 20,
+      "base_damage": 4,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "toxic"
+    },
+    {
+      "id": "boss_02",
+      "name": "Lurker",
+      "image_name": "enemy_lurker",
+      "hp": 22,
+      "base_damage": 5,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice"
+    },
+    {
+      "id": "boss_03",
+      "name": "Naga",
+      "image_name": "enemy_naga",
+      "hp": 21,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire"
+    }
+  ]
+}
