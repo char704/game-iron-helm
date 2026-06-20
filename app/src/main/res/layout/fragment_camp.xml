@@ -4,34 +4,187 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/camp_background"
+    android:background="#1A1A1A"
     android:clickable="true"
     android:focusable="true"
     tools:context=".CampFragment">
 
-    <!-- Tiêu đề ở giữa màn hình -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <!-- ============ GUIDELINE chia đôi: Trái 40%, Phải 60% ============ -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="MÀN HÌNH CẮM TRẠI"
-        android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4" />
+
+    <!-- ============ VÙNG BÊN TRÁI — Ảnh minh họa (Thu nhỏ 2/3) ============ -->
+    <ImageView
+        android:id="@+id/imgCampArt"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="Camp Art"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_door_camsite"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Nút HOÀN THÀNH ở góc trên cùng bên phải -->
-    <Button
-        android:id="@+id/btnComplete"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="HOÀN THÀNH"
+    <!-- ============ VÙNG BÊN PHẢI — Cốt truyện & Nút lựa chọn ============ -->
+
+    <!-- Nửa trên: Tiêu đề + Nội dung câu chuyện -->
+    <ScrollView
+        android:id="@+id/scrollStory"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@+id/layoutChoices"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tiêu đề sự kiện -->
+            <TextView
+                android:id="@+id/tvCampTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Campsite"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- Nội dung câu chuyện -->
+            <TextView
+                android:id="@+id/tvCampStory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="You have spied a relatively quiet location to set up camp. It will not be long before you attract attention to yourself. Choose one of the following actions."
+                android:textColor="#CCCCCC"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Nửa dưới: 3 nút lựa chọn -->
+    <LinearLayout
+        android:id="@+id/layoutChoices"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical">
+
+        <!-- ═══ Nút 1: Cook ═══ -->
+        <LinearLayout
+            android:id="@+id/btnCampCook"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:paddingStart="30dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cook"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Spend 1 ration to gain 3 energy."
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- ═══ Nút 2: Search ═══ -->
+        <LinearLayout
+            android:id="@+id/btnCampSearch"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:paddingStart="30dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Search"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Gain 1 ration and 1 gold."
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- ═══ Nút 3: Rest ═══ -->
+        <LinearLayout
+            android:id="@+id/btnCampRest"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:paddingStart="30dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rest"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Spend 1 ration to gain 3 health and lose 1 poison."
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

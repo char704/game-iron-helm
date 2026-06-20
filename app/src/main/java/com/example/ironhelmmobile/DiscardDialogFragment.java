@@ -13,7 +13,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.DialogFragment;
+// use immersive base dialog to preserve fullscreen UI
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,12 +24,23 @@ import java.util.List;
  * Hiển thị toàn bộ bài đã đi qua trong RecyclerView dạng lưới 4 cột
  * Thiết kế tối ưu cho màn hình ngang (landscape)
  */
-public class DiscardDialogFragment extends DialogFragment {
+public class DiscardDialogFragment extends BaseImmersiveDialogFragment {
 
     private static final String TAG = "DISCARD_DIALOG";
 
     public DiscardDialogFragment() {
         // Constructor rỗng bắt buộc
+    }
+
+    @NonNull
+    @Override
+    public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
+        Dialog dialog = super.onCreateDialog(savedInstanceState);
+        // Đặt animation cửa sổ ngay khi tạo dialog để enter animation hoạt động
+        if (dialog != null && dialog.getWindow() != null) {
+            dialog.getWindow().setWindowAnimations(R.style.DialogAnimation_SlideLeft);
+        }
+        return dialog;
     }
 
     @Override
@@ -38,7 +49,7 @@ public class DiscardDialogFragment extends DialogFragment {
         // Đặt nền trong suốt và kích thước dialog theo phần trăm màn hình
         Dialog dialog = getDialog();
         if (dialog != null && dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // background handled by BaseImmersiveDialogFragment
 
             // Lấy kích thước màn hình
             DisplayMetrics metrics = new DisplayMetrics();
@@ -48,6 +59,7 @@ public class DiscardDialogFragment extends DialogFragment {
             int dialogWidth = (int) (metrics.widthPixels * 0.55);
             int dialogHeight = (int) (metrics.heightPixels * 0.85);
             dialog.getWindow().setLayout(dialogWidth, dialogHeight);
+            // windowAnimations đã được đặt trong onCreateDialog() để đảm bảo enter animation hoạt động
         }
     }
 
@@ -64,14 +76,8 @@ public class DiscardDialogFragment extends DialogFragment {
         Log.d(TAG, "DiscardDialogFragment đã được khởi tạo");
 
         // Ánh xạ UI
-        TextView btnCloseDiscard = view.findViewById(R.id.btnCloseDiscard);
-        RecyclerView rvDiscardDoors = view.findViewById(R.id.rvDiscardDoors);
 
-        // Nút đóng "X": Đóng dialog
-        btnCloseDiscard.setOnClickListener(v -> {
-            Log.d(TAG, "Đóng dialog Discard Pile");
-            dismiss();
-        });
+        RecyclerView rvDiscardDoors = view.findViewById(R.id.rvDiscardDoors);
 
         // Setup RecyclerView với GridLayoutManager 4 cột (phù hợp landscape rộng)
         rvDiscardDoors.setLayoutManager(new GridLayoutManager(getContext(), 4));

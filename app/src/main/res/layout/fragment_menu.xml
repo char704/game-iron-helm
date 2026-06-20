@@ -4,24 +4,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black"
+    android:background="@drawable/background_menu"
     android:visibility="visible"
     tools:context=".MenuFragment">
 
     <!-- Tiêu đề game "IRON HELM" -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <ImageView
+        android:id="@+id/ivTitle"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="IRON HELM"
-        android:textColor="@color/white"
-        android:textSize="60sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/btnContinue"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="70dp"
+        android:layout_marginTop="24dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/iron_helm"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.3" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- LinearLayout chứa các nút Button xếp dọc -->
     <LinearLayout
@@ -31,62 +27,113 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.88"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.85">
+        app:layout_constraintVertical_bias="0.77">
 
         <!-- Nút "Tiếp tục" (ẩn mặc định, chỉ hiện khi có save) -->
+        <Button
+            android:id="@+id/btnContinue"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/button_common"
+            android:enabled="false"
+            android:text="Continue"
+            android:textColor="#FFA500"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
         <!-- Nút "Bắt đầu mới" -->
         <Button
             android:id="@+id/btnStartNew"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
             android:layout_marginBottom="12dp"
-            android:text="Bắt đầu mới"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:background="@drawable/button_common"
+            android:text="Start New"
+            android:textColor="#FFA500"
+            android:textSize="14sp"
+            app:backgroundTint="@null" />
 
         <!-- Nút "Lịch sử / Kỷ lục" -->
         <Button
-            android:id="@+id/btnContinue"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
-            android:layout_marginBottom="12dp"
-            android:enabled="false"
-            android:text="Tiếp tục"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:visibility="gone" />
-
-        <Button
             android:id="@+id/btnHistory"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
             android:layout_marginBottom="12dp"
-            android:text="Lịch sử / Kỷ lục"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:background="@drawable/button_common"
+            android:text="History"
+            android:textColor="#FFA500"
+            android:textSize="14sp"
+            app:backgroundTint="@null" />
 
-        <!-- Nút "Cài đặt" -->
+        <!-- Nút "Thư viện Thẻ" -->
         <Button
-            android:id="@+id/btnOptions"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
+            android:id="@+id/btnCardLibrary"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
             android:layout_marginBottom="12dp"
-            android:text="Cài đặt"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:background="@drawable/button_common"
+            android:text="Card Library"
+            android:textColor="#FFA500"
+            android:textSize="14sp"
+            app:backgroundTint="@null" />
 
         <!-- Nút "Thoát" -->
         <Button
             android:id="@+id/btnExit"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
-            android:text="Thoát"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:layout_width="160dp"
+            android:layout_height="40dp"
+            android:background="@drawable/button_common"
+            android:text="Exit"
+            android:textColor="#FFA500"
+            android:textSize="14sp"
+            app:backgroundTint="@null" />
 
     </LinearLayout>
 
+    <!-- Trạng thái đăng nhập — Góc trên bên phải -->
+    <TextView
+        android:id="@+id/tvAuthStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="4dp"
+        android:text=""
+        android:textColor="#AAAAAA"
+        android:textSize="11sp"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toStartOf="@id/btnAccountIcon"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Nút Account Icon — Góc trên bên phải -->
+    <ImageButton
+        android:id="@+id/btnAccountIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Account"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_avatar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Tutorial / Help button — Bottom left -->
+    <ImageButton
+        android:id="@+id/btnTutorial"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Help"
+        android:scaleType="fitCenter"
+        android:src="@android:drawable/ic_menu_help"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

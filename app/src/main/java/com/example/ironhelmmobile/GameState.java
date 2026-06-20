@@ -20,10 +20,6 @@ public class GameState {
     public List<GameDataModels.MonsterData> monsterDrawDeck = new ArrayList<>();
     public List<GameDataModels.MonsterData> monsterDiscardDeck = new ArrayList<>();
 
-    // ============ Trapping Decks ============
-    public List<GameDataModels.TrappingData> trappingDrawDeck = new ArrayList<>();
-    public List<GameDataModels.TrappingData> trappingDiscardDeck = new ArrayList<>();
-
     // ============ Loot Decks ============
     public List<GameDataModels.LootData> lootDrawDeck = new ArrayList<>();
     public List<GameDataModels.LootData> lootDiscardDeck = new ArrayList<>();
@@ -43,5 +39,17 @@ public class GameState {
     // ============ Boss Decks ============
     public List<GameDataModels.BossData> bossDrawDeck = new ArrayList<>();
     public List<GameDataModels.BossData> bossDiscardDeck = new ArrayList<>();
+
+    // ============ Mini-Boss Decks ============
+    public List<GameDataModels.MonsterData> minibossDrawDeck = new ArrayList<>();
+    public List<GameDataModels.MonsterData> minibossDiscardDeck = new ArrayList<>();
+
+
+    // ============ Environment Decks ============
+    public List<GameDataModels.EnvironmentData> environmentDrawDeck = new ArrayList<>();
+    public List<GameDataModels.EnvironmentData> environmentDiscardDeck = new ArrayList<>();
+
+    // ============ Cờ bật/tắt hệ thống Môi trường ============
+    public boolean useEnvironmentSystem = true;
 }
 

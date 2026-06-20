@@ -6,6 +6,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -24,8 +26,11 @@ public class MenuFragment extends Fragment {
     private Button btnContinue;
     private Button btnStartNew;
     private Button btnHistory;
-    private Button btnOptions;
+    private Button btnCardLibrary;
+    private ImageButton btnAccountIcon;
+    private ImageButton btnTutorial;
     private Button btnExit;
+    private TextView tvAuthStatus;
 
     public MenuFragment() {
         // Constructor rỗng bắt buộc cho Fragment
@@ -45,15 +50,48 @@ public class MenuFragment extends Fragment {
         // Ánh xạ các UI Element từ XML
         btnContinue = view.findViewById(R.id.btnContinue);
         btnStartNew = view.findViewById(R.id.btnStartNew);
-        btnHistory = view.findViewById(R.id.btnHistory);
-        btnOptions = view.findViewById(R.id.btnOptions);
-        btnExit = view.findViewById(R.id.btnExit);
+        btnHistory  = view.findViewById(R.id.btnHistory);
+        btnCardLibrary = view.findViewById(R.id.btnCardLibrary);
+        btnAccountIcon = view.findViewById(R.id.btnAccountIcon);
+        btnTutorial = view.findViewById(R.id.btnTutorial);
+        btnExit     = view.findViewById(R.id.btnExit);
+        tvAuthStatus = view.findViewById(R.id.tvAuthStatus);
+
+        // ── Phát nhạc Menu chính ──
+        MainActivity mainActivity = (MainActivity) getActivity();
+        if (mainActivity != null && mainActivity.soundManager != null) {
+            mainActivity.soundManager.playRandomBGM(MainActivity.BGM_MAIN_THEME);
+        }
 
         // Kiểm tra xem có file Save hay không để bật/tắt nút Tiếp tục
         checkSaveDataAvailable();
 
         // Thiết lập sự kiện click cho các nút
         setupEventListeners();
+
+        // ── Cập nhật trạng thái auth hiện tại ──
+        updateAuthStatusUI();
+
+        // ── Áp dụng hiệu ứng Game Feel cho tất cả các nút ──
+        UIUtils.addGameButtonEffect(btnContinue);
+        UIUtils.addGameButtonEffect(btnStartNew);
+        UIUtils.addGameButtonEffect(btnHistory);
+        UIUtils.addGameButtonEffect(btnCardLibrary);
+        UIUtils.addGameButtonEffect(btnAccountIcon);
+        UIUtils.addGameButtonEffect(btnTutorial);
+        UIUtils.addGameButtonEffect(btnExit);
+
+        // ── Pop-in animation: mỗi nút cách nhau 200ms ──
+        // btnContinue chỉ popIn khi đang hiển thị (có save data)
+        if (btnContinue.getVisibility() == View.VISIBLE) {
+            UIUtils.popInView(btnContinue, 0);
+        }
+        UIUtils.popInView(btnStartNew,    200);
+        UIUtils.popInView(btnHistory,     400);
+        UIUtils.popInView(btnCardLibrary, 600);
+        UIUtils.popInView(btnExit,        800);
+        UIUtils.popInView(btnAccountIcon, 1000);
+        UIUtils.popInView(btnTutorial,    1200);
     }
 
     /**
@@ -78,15 +116,16 @@ public class MenuFragment extends Fragment {
      * Thiết lập các sự kiện click cho các nút
      */
     private void setupEventListeners() {
-        // Nút "Bắt đầu mới": Xóa save cũ, ẩn nút Tiếp tục, chuyển sang chọn nhân vật
+        // Helper lambda để phát sfx click
+        MainActivity mainActivity = (MainActivity) getActivity();
+
+        // Nút "Bắt đầu mới"
         btnStartNew.setOnClickListener(v -> {
-            MainActivity mainActivity = (MainActivity) getActivity();
-            if (mainActivity != null) {
-                mainActivity.clearSaveGame();
-            }
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
+            if (mainActivity != null) mainActivity.clearSaveGame();
             btnContinue.setVisibility(View.GONE);
             btnContinue.setEnabled(false);
-
             getParentFragmentManager()
                     .beginTransaction()
                     .replace(R.id.fragment_container, new CharacterSelectFragment())
@@ -94,8 +133,10 @@ public class MenuFragment extends Fragment {
                     .commit();
         });
 
-        // Nút "Lịch sử / Kỷ lục": Chuyển sang HistoryFragment
+        // Nút "Lịch sử / Kỷ lục"
         btnHistory.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
             getParentFragmentManager()
                     .beginTransaction()
                     .replace(R.id.fragment_container, new HistoryFragment())
@@ -103,9 +144,10 @@ public class MenuFragment extends Fragment {
                     .commit();
         });
 
-        // Nút "Tiếp tục": Load game đã lưu và chuyển thẳng sang GameMainFragment
+        // Nút "Tiếp tục"
         btnContinue.setOnClickListener(v -> {
-            MainActivity mainActivity = (MainActivity) getActivity();
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
             if (mainActivity != null) {
                 boolean loaded = mainActivity.loadGame();
                 if (loaded) {
@@ -124,14 +166,66 @@ public class MenuFragment extends Fragment {
             }
         });
 
-        // Nút "Cài đặt": Tạm thời để trống (sẽ implement sau)
-        btnOptions.setOnClickListener(v -> {
-            // TODO: Implement logic mở cài đặt
+        // Nút "Thư viện Thẻ"
+        btnCardLibrary.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
+            getParentFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragment_container, new CardLibraryFragment())
+                    .addToBackStack(null)
+                    .commit();
         });
 
-        // Nút "Thoát": Thoát ứng dụng
+        // Nút "Thoát"
         btnExit.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
             requireActivity().finish();
         });
+
+        // Nút "Đăng nhập / Tài khoản"
+        btnAccountIcon.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
+            showLoginDialog();
+        });
+
+        // Nút "Tutorial / Help"
+        btnTutorial.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null)
+                mainActivity.soundManager.playSFX("sfx_btn_click");
+            TutorialDialogFragment dialog = new TutorialDialogFragment();
+            dialog.show(getParentFragmentManager(), "tutorial_dialog");
+        });
+    }
+
+    /**
+     * Hiển thị Dialog đăng nhập Firebase.
+     * Khi trạng thái auth thay đổi → callback cập nhật lại UI menu.
+     */
+    private void showLoginDialog() {
+        LoginDialogFragment dialog = new LoginDialogFragment();
+        dialog.setOnAuthChangedListener(this::updateAuthStatusUI);
+        dialog.show(getParentFragmentManager(), "login_dialog");
+    }
+
+    /**
+     * Cập nhật hiển thị trạng thái đăng nhập trên menu.
+     * - Đã login email → hiện email + đổi nút thành "Account"
+     * - Đã login guest → hiện "Guest" + đổi nút thành "Account"
+     * - Chưa login → hiện "Not signed in" + nút "Sign In"
+     */
+    private void updateAuthStatusUI() {
+        FirebaseManager fm = FirebaseManager.getInstance();
+        if (fm.isLoggedIn()) {
+            if (fm.isAnonymous()) {
+                tvAuthStatus.setText("🟡 Guest Mode");
+            } else {
+                tvAuthStatus.setText("🟢 " + fm.getCurrentDisplayInfo());
+            }
+        } else {
+            tvAuthStatus.setText("⚫ Not signed in");
+        }
     }
 }

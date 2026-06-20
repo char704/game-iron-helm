@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:background="@drawable/background_tophub"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="3dp">
+
+    <!-- ============ Khu vực Chỉ số (Bên trái, cuộn ngang) ============ -->
+    <HorizontalScrollView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fadingEdgeLength="12dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- HP -->
+            <ImageView
+                android:id="@+id/ivHpIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="HP"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_hp" />
+
+            <TextView
+                android:id="@+id/tvHp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="15/15"
+                android:textColor="#FF4444"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Energy -->
+            <ImageView
+                android:id="@+id/ivEnergyIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Energy"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_energy" />
+
+            <TextView
+                android:id="@+id/tvEnergy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="12"
+                android:textColor="#4FC3F7"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Poison -->
+            <ImageView
+                android:id="@+id/ivPoisonIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Poison"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_poison" />
+
+            <TextView
+                android:id="@+id/tvPoison"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="0"
+                android:textColor="#8BC34A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Gold -->
+            <ImageView
+                android:id="@+id/ivGoldIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Gold"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_gold" />
+
+            <TextView
+                android:id="@+id/tvGold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="4"
+                android:textColor="#FFD700"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Ration -->
+            <ImageView
+                android:id="@+id/ivRationIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Ration"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_ration" />
+
+            <TextView
+                android:id="@+id/tvRation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="2"
+                android:textColor="#6A0C1A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Blessing -->
+            <ImageView
+                android:id="@+id/ivBlessingIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Blessing"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_blessing" />
+
+            <TextView
+                android:id="@+id/tvBlessing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="0"
+                android:textColor="#FFD700"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Morality -->
+            <ImageView
+                android:id="@+id/ivMoralityIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="Morality"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_morality" />
+
+            <TextView
+                android:id="@+id/tvMorality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="0"
+                android:textColor="#87CEEB"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- XP -->
+            <ImageView
+                android:id="@+id/ivXpIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="XP"
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_xp" />
+
+            <TextView
+                android:id="@+id/tvXp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="#9C27B0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- ============ Khu vực Trung tâm: Dungeon Level + Curse ============ -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="24dp"
+        android:layout_marginHorizontal="6dp"
+        android:background="#444444" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+                <!-- Dungeon Level (remaining count + icon + level text) -->
+        <TextView
+            android:id="@+id/tvDungeonRemaining"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="18/18"
+            android:textColor="#FFB300"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/ivDungeonLevel"
+                    android:layout_width="27dp"
+                    android:layout_height="27dp"
+                    android:layout_marginEnd="2dp"
+                    android:contentDescription="Dungeon Level"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/icon_dungeon_level" />
+
+                <TextView
+                    android:id="@+id/tvDungeonLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:text="Lv.1"
+                    android:textColor="#FFB300"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+        <!-- Curse (icon + text) -->
+        <ImageView
+            android:id="@+id/ivCurseIcon"
+            android:layout_width="27dp"
+            android:layout_height="27dp"
+            android:layout_marginEnd="2dp"
+            android:contentDescription="Curse"
+            android:scaleType="centerInside"
+            android:src="@drawable/icon_curse" />
+
+        <TextView
+            android:id="@+id/tvCurse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="0dp"
+            android:text="0"
+            android:textColor="#FF5555"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ============ Khu vực Nút bấm (Bên phải) ============ -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="24dp"
+        android:layout_marginHorizontal="6dp"
+        android:background="#444444" />
+
+    <ImageButton
+        android:id="@+id/btnLearnSkill"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Learn Skill"
+        android:padding="2dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/icon_book" />
+
+    <ImageButton
+        android:id="@+id/btnInventory"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Inventory"
+        android:padding="0dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/icon_inventory" />
+
+    <ImageButton
+        android:id="@+id/btnOptions"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Options"
+        android:padding="3dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/icon_option" />
+
+</LinearLayout>
+

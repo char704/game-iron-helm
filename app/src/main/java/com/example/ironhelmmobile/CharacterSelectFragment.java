@@ -5,26 +5,36 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * CharacterSelectFragment - Màn hình chọn nhân vật trước khi bắt đầu chơi
- * Hiển thị danh sách nhân vật dưới dạng lưới (Grid 2 cột)
+ * CharacterSelectFragment - Màn hình chọn Nhân vật và cài đặt Môi trường.
+ * Luồng: menu -> character_select -> bosses_select -> game_main
  */
 public class CharacterSelectFragment extends Fragment {
 
     private static final String TAG = "CHARACTER_SELECT";
 
     // ============ Khai báo UI Element ============
-    private RecyclerView rvCharacters;
-    private CharacterAdapter characterAdapter;
+    private RecyclerView rvCharacterSelect;
+    private Button btnBack;
+    private Button btnRandom;
+    private Button btnStart;
+    private CheckBox cbEnvironment;
+
+    // ============ Adapter ============
+    private SelectionAdapter characterAdapter;
 
     public CharacterSelectFragment() {
         // Constructor rỗng bắt buộc cho Fragment
@@ -33,7 +43,6 @@ public class CharacterSelectFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate layout của fragment này
         return inflater.inflate(R.layout.fragment_character_select, container, false);
     }
 
@@ -41,151 +50,107 @@ public class CharacterSelectFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Ánh xạ RecyclerView
-        rvCharacters = view.findViewById(R.id.rvCharacters);
+        // Ánh xạ View
+        rvCharacterSelect = view.findViewById(R.id.rvCharacterSelect);
+        btnBack = view.findViewById(R.id.btnBack);
+        btnRandom = view.findViewById(R.id.btnRandom);
+        btnStart = view.findViewById(R.id.btnStart);
+        cbEnvironment = view.findViewById(R.id.cbEnvironment);
 
-        // Setup RecyclerView với GridLayoutManager
-        setupRecyclerView();
-    }
-
-    /**
-     * Setup RecyclerView với GridLayoutManager (2 cột)
-     * Gán Adapter và xử lý sự kiện chọn nhân vật
-     */
-    private void setupRecyclerView() {
-        // Lấy MainActivity để truy cập masterData
+        // Lấy MainActivity
         MainActivity mainActivity = (MainActivity) getActivity();
         if (mainActivity == null || mainActivity.masterData == null) {
             Log.e(TAG, "Lỗi: MainActivity hoặc masterData null");
             return;
         }
 
-        // Lấy danh sách nhân vật từ masterData
-        List<GameDataModels.CharacterData> characters = mainActivity.masterData.characters;
+        // Setup RecyclerView
+        setupCharacterRecyclerView(mainActivity);
 
-        if (characters == null || characters.isEmpty()) {
+        // Setup sự kiện nút bấm
+        setupButtons(mainActivity);
+
+        // ── Áp dụng hiệu ứng Game Feel cho các nút trên Control Bar ──
+        UIUtils.addGameButtonEffect(btnBack);
+        UIUtils.addGameButtonEffect(btnRandom);
+        UIUtils.addGameButtonEffect(btnStart);
+
+        // ── Pop-in animation: mỗi nút cách nhau 200ms ──
+        UIUtils.popInView(btnBack,   200);
+        UIUtils.popInView(btnRandom, 400);
+        UIUtils.popInView(btnStart,  600);
+    }
+
+    /**
+     * Setup RecyclerView chọn Nhân vật
+     */
+    private void setupCharacterRecyclerView(MainActivity mainActivity) {
+        List<GameDataModels.CharacterData> characterList = mainActivity.masterData.characters;
+        if (characterList == null || characterList.isEmpty()) {
             Log.e(TAG, "Lỗi: Danh sách nhân vật rỗng");
             return;
         }
+        Log.d(TAG, "Đã load " + characterList.size() + " nhân vật");
 
-        Log.d(TAG, "Đã load " + characters.size() + " nhân vật");
+        rvCharacterSelect.setLayoutManager(
+                new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        characterAdapter = new SelectionAdapter(requireContext(),
+                new ArrayList<GameDataModels.Card>(characterList));
+        rvCharacterSelect.setAdapter(characterAdapter);
+    }
 
-        // Thiết lập GridLayoutManager (2 cột - grid nằm ngang)
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(requireContext(), 2);
-        rvCharacters.setLayoutManager(gridLayoutManager);
-
-        // Khởi tạo Adapter
-        characterAdapter = new CharacterAdapter(requireContext(), characters);
-
-        // Cài đặt sự kiện khi chọn nhân vật
-        characterAdapter.setOnCharacterSelectedListener(selectedCharacter -> {
-            Log.d(TAG, "Đã chọn nhân vật: " + selectedCharacter.name);
-            handleCharacterSelected(selectedCharacter, mainActivity);
+    /**
+     * Setup sự kiện cho các nút trên Control Bar
+     */
+    private void setupButtons(MainActivity mainActivity) {
+        // ---- Nút BACK: Quay lại màn hình trước ----
+        btnBack.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null) {
+                mainActivity.soundManager.playSFX("sfx_btn_click");
+            }
+            if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                getParentFragmentManager().popBackStack();
+            } else {
+                requireActivity().finish();
+            }
         });
 
-        // Gán Adapter cho RecyclerView
-        rvCharacters.setAdapter(characterAdapter);
-    }
-
-    /**
-     * Xử lý logic khi chọn một nhân vật
-     * 1. Tạo đối tượng Player từ CharacterData
-     * 2. Thêm các vật phẩm khởi điểm (trappings, skills) vào inventory
-     * 3. Gán currentPlayer trong MainActivity
-     * 4. Chuyển sang GameMainFragment
-     *
-     * @param selectedCharacter Nhân vật được chọn
-     * @param mainActivity      MainActivity để truy cập masterData và currentPlayer
-     */
-    private void handleCharacterSelected(GameDataModels.CharacterData selectedCharacter,
-                                          MainActivity mainActivity) {
-        // Bước 1: Khởi tạo lại tất cả bộ bài cho ván mới (TRƯỚC KHI tạo Player)
-        mainActivity.initDecks();
-        Log.d(TAG, "Đã khởi tạo lại tất cả bộ bài cho ván mới");
-
-        // Bước 2: Tạo đối tượng Player mới
-        Player newPlayer = new Player(selectedCharacter);
-        Log.d(TAG, "Tạo Player: " + newPlayer);
-
-        // Bước 3: Thêm các vật phẩm khởi điểm từ trappings
-        if (selectedCharacter.trappings != null && !selectedCharacter.trappings.isEmpty()) {
-            for (String trappingId : selectedCharacter.trappings) {
-                // Tìm vật phẩm trong danh sách trappings
-                GameDataModels.TrappingData foundTrapping = findTrappingById(trappingId, mainActivity.masterData);
-                if (foundTrapping != null) {
-                    newPlayer.addItemToInventory(foundTrapping);
-                    Log.d(TAG, "Thêm Trapping vào inventory: " + foundTrapping.name);
-                }
+        // ---- Nút RANDOM: Chọn ngẫu nhiên nhân vật ----
+        btnRandom.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null) {
+                mainActivity.soundManager.playSFX("sfx_btn_click");
             }
-        }
-
-        // Bước 4: Thêm các vật phẩm khởi điểm từ skills
-        if (selectedCharacter.skills != null && !selectedCharacter.skills.isEmpty()) {
-            for (String skillId : selectedCharacter.skills) {
-                // Tìm kỹ năng trong danh sách skills
-                GameDataModels.SkillData foundSkill = findSkillById(skillId, mainActivity.masterData);
-                if (foundSkill != null) {
-                    newPlayer.addItemToInventory(foundSkill);
-                    Log.d(TAG, "Thêm Skill vào inventory: " + foundSkill.name);
-                }
+            if (characterAdapter != null) {
+                characterAdapter.setRandomSelection();
+                rvCharacterSelect.smoothScrollToPosition(characterAdapter.getSelectedPosition());
             }
-        }
+        });
 
-        Log.d(TAG, "Inventory cuối cùng có " + newPlayer.getInventorySize() + " vật phẩm");
-
-        // Bước 5: Gán currentPlayer trong MainActivity
-        mainActivity.currentPlayer = newPlayer;
-        Log.d(TAG, "Đã gán currentPlayer trong MainActivity");
-
-
-        // Bước 6: Chuyển sang GameMainFragment
-        getParentFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, new GameMainFragment())
-                .addToBackStack(null)
-                .commit();
-
-        Log.d(TAG, "Chuyển sang GameMainFragment");
-    }
-
-    /**
-     * Tìm một trapping theo ID trong danh sách masterData
-     *
-     * @param trappingId ID của trapping cần tìm
-     * @param masterData Master game data
-     * @return TrappingData nếu tìm thấy, null nếu không
-     */
-    private GameDataModels.TrappingData findTrappingById(String trappingId,
-                                                          GameDataModels.GameData masterData) {
-        if (masterData.trappings == null) {
-            return null;
-        }
-        for (GameDataModels.TrappingData trapping : masterData.trappings) {
-            if (trapping.id.equals(trappingId)) {
-                return trapping;
+        // ---- Nút CONTINUE: Lưu nhân vật đã chọn rồi chuyển sang BossesSelectFragment ----
+        btnStart.setOnClickListener(v -> {
+            if (mainActivity != null && mainActivity.soundManager != null) {
+                mainActivity.soundManager.playSFX("sfx_btn_click");
             }
-        }
-        return null;
-    }
 
-    /**
-     * Tìm một skill theo ID trong danh sách masterData
-     *
-     * @param skillId ID của skill cần tìm
-     * @param masterData Master game data
-     * @return SkillData nếu tìm thấy, null nếu không
-     */
-    private GameDataModels.SkillData findSkillById(String skillId,
-                                                    GameDataModels.GameData masterData) {
-        if (masterData.skills == null) {
-            return null;
-        }
-        for (GameDataModels.SkillData skill : masterData.skills) {
-            if (skill.id.equals(skillId)) {
-                return skill;
+            GameDataModels.Card rawChar = (characterAdapter != null) ? characterAdapter.getSelectedItem() : null;
+            if (rawChar == null) {
+                Toast.makeText(requireContext(), "Please select a Character!", Toast.LENGTH_SHORT).show();
+                return;
             }
-        }
-        return null;
+
+            // Lưu nhân vật đang chờ và cài đặt môi trường vào MainActivity
+            mainActivity.pendingSelectedChar = (GameDataModels.CharacterData) rawChar;
+            mainActivity.useEnvironmentSystem = cbEnvironment.isChecked();
+
+            Log.d(TAG, "Đã chọn nhân vật: " + mainActivity.pendingSelectedChar.name
+                    + " | Environment: " + mainActivity.useEnvironmentSystem);
+
+            // Chuyển sang BossesSelectFragment
+            getParentFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragment_container, new BossesSelectFragment())
+                    .addToBackStack(null)
+                    .commit();
+        });
     }
 }
-

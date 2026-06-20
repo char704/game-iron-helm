@@ -1,76 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@drawable/dialog_background"
+    android:background="@drawable/background_option"
     android:padding="16dp">
 
-    <!-- Nút đóng "X" ở góc trên cùng bên trái -->
-    <TextView
-        android:id="@+id/btnCloseOptions"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:text="✕"
-        android:textColor="#BCAAA4"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- (Đã loại bỏ nút đóng X) -->
 
     <!-- Tiêu đề TÙY CHỌN -->
     <TextView
         android:id="@+id/tvOptionsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TÙY CHỌN"
+        android:layout_marginTop="24dp"
+        android:text="OPTIONS"
         android:textColor="#FFB300"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="@id/btnCloseOptions" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Container 2 nút nằm ngang để tiết kiệm chiều cao cho landscape -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:orientation="horizontal"
         android:gravity="center"
+        android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvOptionsTitle">
 
+        <!-- Nút bật/tắt nhạc (mới) -->
+        <Button
+            android:id="@+id/btnToggleMusic"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/button_common"
+            android:text="TOGGLE MUSIC"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
         <!-- Nút LƯU VÀ THOÁT -->
         <Button
             android:id="@+id/btnSaveAndQuit"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:text="LƯU VÀ THOÁT"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/button_common"
+            android:text="SAVE AND QUIT"
+            android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="@color/white"
-            android:background="@drawable/dialog_button_background" />
+            app:backgroundTint="@null" />
 
         <!-- Nút THOÁT (KHÔNG LƯU) -->
         <Button
             android:id="@+id/btnQuit"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/dialog_button_background"
-            android:text="THOÁT "
-            android:textColor="#FF6347"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="40dp"
+            android:background="@drawable/button_common"
+            android:text="QUIT"
+            android:textColor="#E0AE15"
             android:textSize="11sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
 
     </LinearLayout>
 

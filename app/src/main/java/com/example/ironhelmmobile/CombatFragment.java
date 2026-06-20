@@ -1,6 +1,8 @@
 package com.example.ironhelmmobile;
 
 import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -10,111 +12,234 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
+import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 
 /**
- * CombatFragment - Màn hình chiến đấu (Skirmish / Ambush)
- * Đã tích hợp Xúc xắc 3D, SlashView, Damage Text và DeathCrossView
+ * CombatFragment - Màn hình chiến đấu (Skirmish / Ambush / Boss Fight)
+ *
+ * Luồng hoạt động:
+ * 1. Nhận doorType ("skirmish"/"ambush") và isRevealed (cửa đã lật hay chưa)
+ *    HOẶC nhận isBoss=true + bossId để chuyển sang chế độ Boss Fight
+ * 2. Bốc 1 quái vật từ monsterDrawDeck (hoặc tìm Boss từ bossDrawDeck)
+ * 3. Tính bonus HP/Damage dựa trên doorType, isRevealed, dungeonLevel
+ * 4. Lượt đi xen kẽ: Player chọn Energy -> Roll Dice -> Attack -> Monster Turn -> ...
+ * 5. Kết thúc khi quái chết (thắng) hoặc player chết (game over)
+ *
+ * ═══ CÁCH GỌI TỪ CÁC FRAGMENT KHÁC ═══
+ *
+ * // Chiến đấu quái thường (Skirmish / Ambush):
+ * CombatFragment combat = CombatFragment.newInstance("skirmish", true);
+ *
+ * // Chiến đấu Boss (từ ClearingFragment khi curse >= 10):
+ * CombatFragment bossFight = CombatFragment.newBossInstance("boss_01");
+ * getParentFragmentManager().beginTransaction()
+ *     .replace(R.id.eventFragmentContainer, bossFight)
+ *     .addToBackStack(null)
+ *     .commit();
  */
 public class CombatFragment extends Fragment {
 
-    private static final String TAG = "COMBAT";
-    private static final String ARG_DOOR_TYPE = "arg_door_type";
-    private static final String ARG_IS_REVEALED = "arg_is_revealed";
+    static final String TAG = "COMBAT";
+
+    // ============ HELPER CLASSES ============
+    CombatSetupHelper setupHelper;
+    CombatAvoidHelper avoidHelper;
+    CombatPlayerTurnHelper playerTurnHelper;
+    CombatMonsterTurnHelper monsterTurnHelper;
+
+    // ============ KEYS cho Bundle Arguments ============
+ static final String ARG_DOOR_TYPE = "arg_door_type";
+ static final String ARG_IS_REVEALED = "arg_is_revealed";
+ static final String ARG_IS_BOSS = "arg_is_boss";       // Boss Fight flag
+ static final String ARG_BOSS_ID = "arg_boss_id";       // ID Boss trong JSON
+
+    // ============ Delay cho showBigMessage (ms) ============
+    static final long TURN_ANNOUNCE_DELAY = 600; // Đợi thông báo lượt fade xong
 
     // ============ Biến lưu trạng thái Xúc xắc ============
-    private Runnable currentOnCompleteCallback;
-    private int[] currentResultArray;
+    Runnable currentOnCompleteCallback;
+    int[] currentResultArray;
 
     // ============ Biến trạng thái Combat ============
-    private Player player;
-    private GameDataModels.MonsterData currentMonster;
-    private int monsterMaxHp;
-    private int monsterCurrentHp;
-    private String doorType;
-    private boolean isRevealed;
+    Player player;                              // Tham chiếu tới Player hiện tại
+    GameDataModels.MonsterData currentMonster;  // Quái vật đang đánh (cả Boss cũng dùng biến này)
+    int monsterMaxHp;                           // HP tối đa quái (đã cộng bonus)
+    int monsterCurrentHp;                       // HP hiện tại quái
+    String doorType;                            // "skirmish" hoặc "ambush"
+    boolean isRevealed;                         // Cửa đã bị lật (nhìn thấy) hay chưa
 
-    private Random random = new Random();
-    private Handler handler = new Handler(Looper.getMainLooper());
-    private boolean isCombatEnded = false;
-    private boolean is3DReady = false;
+    // ============ Biến Boss Fight ============
+    boolean isBossFight = false;                // true = đang đánh Boss
+    String bossId;                              // ID Boss (VD: "boss_01")
+    GameDataModels.BossData currentBossData;    // Lưu reference gốc BossData để vứt vào Discard
+
+    // ============ Biến Mini-Boss Fight ============
+    boolean isMiniBossFight = false;            // true = đang đánh Mini-Boss (treated as Boss with monster rewards)
+
+    Random random = new Random();
+    Handler handler = new Handler(Looper.getMainLooper()); // Handler cho delay
+    boolean isCombatEnded = false;              // Cờ đánh dấu trận đấu kết thúc
+
+    // ============ Flags Initial / Counter Strike ============
+    boolean hasPlayerAttacked = false;          // Player đã ra đòn chưa
+    boolean hasEnemyAttacked = false;            // Quái đã ra đòn chưa
+    boolean ignorePlayerDefense = false;         // true = bỏ qua giảm sát thương Player (Undead Archer)
+    boolean spiderWebDebuff = false;             // true = bị tơ nhện, đòn sau tốn thêm 1 Energy
+    boolean firstPlayerDamageDealt = false;      // Lần đầu tiên player deal damage (cho bonus nếu ambush + isRevealed)
+
+    // ============ Tracking for On-Kill effects ============
+    int monsterHpBeforeLastHit = 0;              // Track monster HP before killing blow (Trophy check)
 
     // ============ UI Elements - Player ============
-    private ImageView imgPlayer;
-    private ProgressBar pbPlayerHp;
-    private TextView tvPlayerName;
-    private TextView tvPlayerHp;
-    private TextView tvPlayerEnergy;
-    private TextView tvPlayerPoison;
-    private SlashView slashPlayer;
-    private DeathCrossView deathCrossPlayer; // Hiệu ứng chữ X
+    ImageView imgPlayer;
+    ProgressBar pbPlayerHp;
+    TextView tvPlayerName;
+    TextView tvPlayerHp;
+    SlashView slashPlayer;
+    ClawSlashView clawSlashPlayer;
+    DeathCrossView deathCrossPlayer;
 
     // ============ UI Elements - Monster ============
-    private ImageView imgMonster;
-    private ProgressBar pbMonsterHp;
-    private TextView tvMonsterName;
-    private TextView tvMonsterHp;
-    private TextView tvMonsterDamage;
-    private TextView tvMonsterWeakness;
-    private SlashView slashMonster;
-    private DeathCrossView deathCrossMonster; // Hiệu ứng chữ X
+    ImageView imgMonster;
+    ProgressBar pbMonsterHp;
+    TextView tvMonsterName;
+    TextView tvMonsterHp;
+    SlashView slashMonster;
+    DeathCrossView deathCrossMonster;
+    ImageView ivWeakness;
 
     // ============ UI Elements - Center ============
-    private TextView tvCombatTitle;
-    private TextView tvCombatLog;
-    private ScrollView scrollCombatLog;
-    private WebView webViewDice;
+    TextView tvCombatTitle;
+    ImageView ivMonsterEffectTooltip;
+    TextView tvDiceResultLabel;
+    LinearLayout layoutDiceResultValues;
+    TextView tvDiceValue1;
+    TextView tvDiceValue2;
+
+    // ============ Interaction blocking during dice animation ============
+    View interactionBlocker;
+    int[] lastDiceResults; // Store raw dice results for display
 
     // ============ UI Elements - Action Buttons ============
-    private Button btnEnergy0;
-    private Button btnEnergy1;
-    private Button btnEnergy2;
-    private Button btnEnergy3;
+    Button btnEnergy0;
+    Button btnEnergy1;
+    Button btnPotion;
+    Button btnBerserk;
+    Button btnLifeDrain;
+    Button btnGreedy;
+    Button btnPoisonDart;
+    Button btnHolyGrenade;
+    Button btnAxeThrow;
+    Button btnSpetum;
+    Button btnUndeathPotion;
+    Button btnMagicAcorn;
 
-    // ============ StringBuilder cho Combat Log ============
-    private StringBuilder combatLogBuilder = new StringBuilder();
+    // ============ UI Elements - Inline Dice Buttons ============
+    LinearLayout layoutDiceButtons;
+    Button btnAcceptDice;
+    Button btnRerollDice;
+    boolean isPlayerRolling = false; // true = lượt player, hiện nút Accept/Reroll
+    boolean canRerollCurrentTurn = false; // whether current player turn allows reroll
+    int currentDiceCount = 2; // current dice count for the active roll
+
+    // ============ Greedy Strike flag ============
+    boolean isGreedyActive = false;
 
     public CombatFragment() {
         // Constructor rỗng bắt buộc cho Fragment
     }
 
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        // Initialize helper classes
+        setupHelper = new CombatSetupHelper(this);
+        avoidHelper = new CombatAvoidHelper(this);
+        playerTurnHelper = new CombatPlayerTurnHelper(this);
+        monsterTurnHelper = new CombatMonsterTurnHelper(this);
+        
+        // Lấy tham số từ Bundle
+        if (getArguments() != null) {
+            doorType = getArguments().getString(ARG_DOOR_TYPE, "skirmish");
+            isRevealed = getArguments().getBoolean(ARG_IS_REVEALED, false);
+            isBossFight = getArguments().getBoolean(ARG_IS_BOSS, false);
+            bossId = getArguments().getString(ARG_BOSS_ID, null);
+        } else {
+            doorType = "skirmish";
+            isRevealed = false;
+            isBossFight = false;
+            bossId = null;
+        }
+        Log.d(TAG, "CombatFragment - doorType: " + doorType
+                + ", isRevealed: " + isRevealed
+                + ", isBossFight: " + isBossFight
+                + ", bossId: " + bossId);
+    }
+
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: showCombatPotionDialog & useCombatPotion
+    // ════════════════════════════════════════════════════
+    void showCombatPotionDialog() {
+        playerTurnHelper.showCombatPotionDialog();
+    }
+
+    void useCombatPotion(GameDataModels.PotionData potion) {
+        playerTurnHelper.useCombatPotion(potion);
+    }
+
+    /**
+     * Factory method tạo CombatFragment cho QUÁI THƯỜNG (Skirmish / Ambush)
+     * @param doorType   Loại cửa: "skirmish" hoặc "ambush"
+     * @param isRevealed true nếu cửa đã được lật trước khi vào
+     * @return Instance mới của CombatFragment (chế độ quái thường)
+     */
     public static CombatFragment newInstance(String doorType, boolean isRevealed) {
         CombatFragment fragment = new CombatFragment();
         Bundle args = new Bundle();
         args.putString(ARG_DOOR_TYPE, doorType);
         args.putBoolean(ARG_IS_REVEALED, isRevealed);
+        args.putBoolean(ARG_IS_BOSS, false); // Đánh dấu rõ: KHÔNG phải Boss
         fragment.setArguments(args);
         return fragment;
     }
 
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            doorType = getArguments().getString(ARG_DOOR_TYPE, "skirmish");
-            isRevealed = getArguments().getBoolean(ARG_IS_REVEALED, false);
-        } else {
-            doorType = "skirmish";
-            isRevealed = false;
-        }
-        Log.d(TAG, "CombatFragment - doorType: " + doorType + ", isRevealed: " + isRevealed);
+    /**
+     * Factory method tạo CombatFragment cho BOSS FIGHT
+     *
+     * @param bossId ID của Boss trong game_data.json (VD: "boss_01", "boss_02", "boss_03")
+     * @return Instance mới của CombatFragment (chế độ Boss Fight)
+     */
+    public static CombatFragment newBossInstance(String bossId) {
+        CombatFragment fragment = new CombatFragment();
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_IS_BOSS, true);   // Đánh dấu: ĐÂY LÀ BOSS
+        args.putString(ARG_BOSS_ID, bossId);
+        args.putString(ARG_DOOR_TYPE, "boss"); // doorType = "boss" để phân biệt trong log
+        args.putBoolean(ARG_IS_REVEALED, false);
+        fragment.setArguments(args);
+        return fragment;
     }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -126,453 +251,656 @@ public class CombatFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // ===== Bước 1: Ánh xạ UI =====
         initializeUI(view);
 
+        // ===== Bước 1B: Thay đổi giao diện nếu là Boss Fight =====
+        try {
+            // Root layout trong fragment_combat.xml là ConstraintLayout
+            ConstraintLayout rootLayout = (ConstraintLayout) view;
+
+            // Random 1..5 (sử dụng field random đã khai báo trong class)
+            int rnd = random.nextInt(7) + 1; // 1..5
+
+            // Chọn prefix theo isBossFight
+            String prefix = isBossFight ? "background_boss_" : "background_combat_";
+            String imageName = prefix + rnd; // ví dụ: "background_combat_3" hoặc "background_boss_2"
+
+            // Lấy resource ID động theo tên
+            int drawableId = getResources().getIdentifier(imageName, "drawable", requireContext().getPackageName());
+
+            if (drawableId != 0) {
+                // Gán background an toàn
+                rootLayout.setBackgroundResource(drawableId);
+                Log.d(TAG, "Set combat background: " + imageName + " (resId=" + drawableId + ")");
+            } else {
+                // Nếu file drawable bị thiếu thì không crash, chỉ log
+                Log.w(TAG, "Drawable not found for name: " + imageName + ". Falling back to existing background.");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error while setting random combat background", e);
+        }
+
+        // ===== Bước 2: Lấy Player từ MainActivity =====
         MainActivity mainActivity = (MainActivity) getActivity();
         if (mainActivity == null || mainActivity.currentPlayer == null) {
-            Log.e(TAG, "Lỗi: MainActivity hoặc Player null!");
+            Log.e(TAG, "Error: MainActivity or Player is null!");
             return;
         }
         player = mainActivity.currentPlayer;
 
-        drawMonsterFromDeck(mainActivity);
+        // ===== Bước 3: Bốc quái vật hoặc tìm Boss/Mini-Boss (CHỈ KHI CHƯA CÓ) =====
+        if (currentMonster == null) {
+            if (isBossFight) {
+                // Phân biệt Boss thường và Mini-Boss bằng bossId
+                if ("MINIBOSS".equals(bossId) || (bossId != null && bossId.startsWith("miniboss_"))) {
+                    // ── MINI-BOSS FIGHT: Bốc từ minibossDrawDeck ──
+                    setupHelper.drawMiniBossFromDeck(mainActivity);
+                } else {
+                    // ── BOSS FIGHT: Tìm boss từ bossDrawDeck theo bossId ──
+                    setupHelper.drawBossFromDeck(mainActivity);
+                }
+            } else {
+                // ── QUÁI THƯỜNG: Bốc từ monsterDrawDeck ──
+                setupHelper.drawMonsterFromDeck(mainActivity);
+            }
+        } else {
+            Log.d(TAG, "♻ Keeping already drawn monster: " + currentMonster.name
+                    + " | HP: " + monsterCurrentHp + "/" + monsterMaxHp);
+        }
 
         if (currentMonster == null) {
-            Log.e(TAG, "Lỗi: Không thể bốc quái vật!");
-            appendLog("❌ Lỗi: Không có quái vật để chiến đấu!");
+            Log.e(TAG, "Error: Unable to draw monster/boss!");
+            appendLog("❌ Error: No opponent to fight!");
             return;
         }
 
-        displayPlayerInfo(mainActivity);
-        displayMonsterInfo();
-        initCombatStats();
+        // ===== Bước 4: Hiển thị thông tin Player và Monster =====
+        setupHelper.displayPlayerInfo(mainActivity);
+        setupHelper.displayMonsterInfo();
+
+        // ===== Bước 5: Tính toán bonus và bắt đầu trận đấu (CHỈ LẦN ĐẦU) =====
+        avoidHelper.checkAvoidConflict(() -> {
+            if (monsterMaxHp == 0) {
+                if (isBossFight) {
+                    // Boss Fight: không có bonus doorType, Player luôn đi trước
+                    setupHelper.initBossCombatStats();
+                } else {
+                    // Quái thường: tính bonus theo doorType + isRevealed
+                    setupHelper.initCombatStats();
+                }
+            } else {
+                // View bị tạo lại (config change) → chỉ cập nhật lại UI, không restart turn
+                Log.d(TAG, "♻ Restoring combat UI (stats not recalculated)");
+                updateMonsterUI();
+                updatePlayerUI();
+            }
+        });
+    }
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Avoid Conflict
+    // ════════════════════════════════════════════════════
+    void checkAvoidConflict(Runnable onProceedToCombat) {
+        avoidHelper.checkAvoidConflict(onProceedToCombat);
     }
 
-    private void initializeUI(View view) {
+    /**
+     * Ánh xạ tất cả UI elements từ layout
+     */
+ void initializeUI(View view) {
         // Player
         tvPlayerName = view.findViewById(R.id.tvPlayerName);
         imgPlayer = view.findViewById(R.id.imgPlayer);
         pbPlayerHp = view.findViewById(R.id.pbPlayerHp);
         tvPlayerHp = view.findViewById(R.id.tvPlayerHp);
-        tvPlayerEnergy = view.findViewById(R.id.tvPlayerEnergy);
-        tvPlayerPoison = view.findViewById(R.id.tvPlayerPoison);
         slashPlayer = view.findViewById(R.id.slashPlayer);
-        deathCrossPlayer = view.findViewById(R.id.deathCrossPlayer); // Ánh xạ chữ X Player
+        clawSlashPlayer = view.findViewById(R.id.clawSlashPlayer);
+        deathCrossPlayer = view.findViewById(R.id.deathCrossPlayer);
 
         // Monster
         tvMonsterName = view.findViewById(R.id.tvMonsterName);
         imgMonster = view.findViewById(R.id.imgMonster);
         pbMonsterHp = view.findViewById(R.id.pbMonsterHp);
         tvMonsterHp = view.findViewById(R.id.tvMonsterHp);
-        tvMonsterDamage = view.findViewById(R.id.tvMonsterDamage);
-        tvMonsterWeakness = view.findViewById(R.id.tvMonsterWeakness);
         slashMonster = view.findViewById(R.id.slashMonster);
-        deathCrossMonster = view.findViewById(R.id.deathCrossMonster); // Ánh xạ chữ X Monster
+        deathCrossMonster = view.findViewById(R.id.deathCrossMonster);
+        ivWeakness = view.findViewById(R.id.ivWeakness);
 
-        // Center Logs
+        // Center
         tvCombatTitle = view.findViewById(R.id.tvCombatTitle);
-        tvCombatLog = view.findViewById(R.id.tvCombatLog);
-        scrollCombatLog = view.findViewById(R.id.scrollCombatLog);
+        ivMonsterEffectTooltip = view.findViewById(R.id.ivMonsterEffectTooltip);
+        tvDiceResultLabel = view.findViewById(R.id.tvDiceResultLabel);
+        layoutDiceResultValues = view.findViewById(R.id.layoutDiceResultValues);
+        tvDiceValue1 = view.findViewById(R.id.tvDiceValue1);
+        tvDiceValue2 = view.findViewById(R.id.tvDiceValue2);
 
-        // Center WebView Xúc Xắc
-        webViewDice = view.findViewById(R.id.webViewDice);
-        if (webViewDice != null) {
-            WebSettings settings = webViewDice.getSettings();
-            settings.setJavaScriptEnabled(true);
-            settings.setAllowFileAccess(true);
-            settings.setAllowContentAccess(true);
-            settings.setAllowFileAccessFromFileURLs(true);
-            settings.setAllowUniversalAccessFromFileURLs(true);
-            settings.setDomStorageEnabled(true);
-
-            webViewDice.setBackgroundColor(0x00000000); // Nền trong suốt
-            webViewDice.setLayerType(View.LAYER_TYPE_HARDWARE, null); // Chạy GPU cho 3D mượt
-
-            // Gắn cầu nối Javascript
-            webViewDice.addJavascriptInterface(new WebAppInterface(), "AndroidBridge");
-
-            // Tải file HTML đồ họa 3D từ thư mục assets
-            webViewDice.loadUrl("file:///android_asset/dice_3d.html");
-        } else {
-            Log.e(TAG, "LỖI CRITICAL: Không tìm thấy webViewDice trong layout. Hãy kiểm tra lại fragment_combat.xml!");
-        }
+        // Interaction blocker view (invisible by default)
+        interactionBlocker = view.findViewById(R.id.interactionBlocker);
+        interactionBlocker.setVisibility(View.GONE);
 
         // Actions
         btnEnergy0 = view.findViewById(R.id.btnEnergy0);
         btnEnergy1 = view.findViewById(R.id.btnEnergy1);
-        btnEnergy2 = view.findViewById(R.id.btnEnergy2);
-        btnEnergy3 = view.findViewById(R.id.btnEnergy3);
-    }
+        btnPotion = view.findViewById(R.id.btnPotion);
+        btnBerserk = view.findViewById(R.id.btnBerserk);
+        btnLifeDrain = view.findViewById(R.id.btnLifeDrain);
+        btnGreedy = view.findViewById(R.id.btnGreedy);
+        btnPoisonDart = view.findViewById(R.id.btnPoisonDart);
+        btnHolyGrenade = view.findViewById(R.id.btnHolyGrenade);
+        btnAxeThrow = view.findViewById(R.id.btnAxeThrow);
+        btnSpetum = view.findViewById(R.id.btnSpetum);
+        btnUndeathPotion = view.findViewById(R.id.btnUndeathPotion);
+        btnMagicAcorn = view.findViewById(R.id.btnMagicAcorn);
 
-    // ====================================================================
-    // CẦU NỐI JAVA - JAVASCRIPT
-    // ====================================================================
-    public class WebAppInterface {
-        @JavascriptInterface
-        public void onDiceRolled(int d1, int d2) {
-            handler.post(() -> {
-                processDiceResult(d1, d2);
-            });
-        }
+        // Inline Dice Buttons (Accept / Reroll)
+        layoutDiceButtons = view.findViewById(R.id.layoutDiceButtons);
+        btnAcceptDice = view.findViewById(R.id.btnAcceptDice);
+        btnRerollDice = view.findViewById(R.id.btnRerollDice);
 
-        @JavascriptInterface
-        public void onWebviewReady() {
-            handler.post(() -> {
-                is3DReady = true;
-                Log.d(TAG, "Môi trường 3D đã sẵn sàng!");
-            });
-        }
-    }
-
-    // ====================================================================
-    // LOGIC ĐỔ XÚC XẮC 3D
-    // ====================================================================
-    private void rollDice(Runnable onComplete, int[] result) {
-        this.currentOnCompleteCallback = onComplete;
-        this.currentResultArray = result;
-
-        if (webViewDice != null && is3DReady) {
-            webViewDice.evaluateJavascript("javascript:roll3DDice();", null);
-            webViewDice.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-        } else {
-            appendLog("⏳ Đang tải mô phỏng xúc xắc...");
-            handler.postDelayed(() -> {
-                if (webViewDice != null && is3DReady) {
-                    webViewDice.evaluateJavascript("javascript:roll3DDice();", null);
-                    webViewDice.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-                } else {
-                    int d1 = random.nextInt(6) + 1;
-                    int d2 = random.nextInt(6) + 1;
-                    processDiceResult(d1, d2);
+        // ── Image Preview: click opens preview dialog. Prefer showing original image (without "br_" prefix) if available.
+        imgPlayer.setOnClickListener(v -> {
+            ImageView iv = (ImageView) v;
+            Object tag = iv.getTag();
+            if (tag instanceof Integer && (int) tag != 0) {
+                int resId = (int) tag;
+                int previewResId = resId;
+                try {
+                    String entryName = getResources().getResourceEntryName(resId);
+                    String originalName = entryName.startsWith("br_") ? entryName.substring(3) : entryName;
+                    int origResId = getResources().getIdentifier(originalName, "drawable", requireContext().getPackageName());
+                    if (origResId != 0) previewResId = origResId;
+                } catch (Exception ignored) {
                 }
-            }, 500);
-        }
-    }
-
-    private void processDiceResult(int d1, int d2) {
-        if (isCombatEnded || !isAdded()) return;
-
-        int baseDamage;
-        if (d1 == d2) {
-            baseDamage = 0; // MISS!
-            appendLog("🎲 Xúc xắc: [" + d1 + "] [" + d2 + "] → TRƯỢT!");
-        } else {
-            baseDamage = Math.abs(d1 - d2);
-            appendLog("🎲 Xúc xắc: [" + d1 + "] [" + d2 + "] → Base DMG: " + baseDamage);
-        }
-
-        if (currentResultArray != null) {
-            currentResultArray[0] = baseDamage;
-        }
-
-        if (currentOnCompleteCallback != null) {
-            currentOnCompleteCallback.run();
-            currentOnCompleteCallback = null;
-            currentResultArray = null;
-        }
-    }
-
-    // ====================================================================
-    // CÁC HÀM LOGIC GAME
-    // ====================================================================
-
-    private void drawMonsterFromDeck(MainActivity mainActivity) {
-        if (mainActivity.monsterDrawDeck.size() < 1) {
-            mainActivity.monsterDrawDeck.addAll(mainActivity.monsterDiscardDeck);
-            mainActivity.monsterDiscardDeck.clear();
-            Collections.shuffle(mainActivity.monsterDrawDeck);
-        }
-
-        if (!mainActivity.monsterDrawDeck.isEmpty()) {
-            currentMonster = mainActivity.monsterDrawDeck.remove(0);
-        } else {
-            currentMonster = null;
-        }
-    }
-
-    private void displayPlayerInfo(MainActivity mainActivity) {
-        tvPlayerName.setText(player.getName());
-        String playerImageName = null;
-        if (mainActivity.masterData != null && mainActivity.masterData.characters != null) {
-            for (GameDataModels.CharacterData c : mainActivity.masterData.characters) {
-                if (c.id.equals(player.getCharacterId())) {
-                    playerImageName = c.imageName;
-                    break;
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).showImagePreviewDialog(previewResId);
                 }
             }
-        }
-        if (playerImageName != null) {
-            // Logic tìm ảnh tự động cực chuẩn của bạn
-            int resId = getResources().getIdentifier(playerImageName, "drawable", requireContext().getPackageName());
-            if (resId != 0) imgPlayer.setImageResource(resId);
-        }
+        });
 
-        // ================================================================
-        // THÊM VÀO ĐÂY: Hiệu ứng nhấp nhô hít thở cho nhân vật 2D
-        // ================================================================
-        android.animation.ObjectAnimator breatheY = android.animation.ObjectAnimator.ofFloat(imgPlayer, "scaleY", 1.0f, 1.03f, 1.0f);
-        breatheY.setDuration(1500); // 1.5 giây cho 1 nhịp thở
-        breatheY.setRepeatCount(android.animation.ObjectAnimator.INFINITE); // Lặp lại mãi mãi
-        breatheY.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-        breatheY.start();
-
-        updatePlayerUI();
+        imgMonster.setOnClickListener(v -> {
+            ImageView iv = (ImageView) v;
+            Object tag = iv.getTag();
+            if (tag instanceof Integer && (int) tag != 0) {
+                int resId = (int) tag;
+                int previewResId = resId;
+                try {
+                    String entryName = getResources().getResourceEntryName(resId);
+                    String originalName = entryName.startsWith("br_") ? entryName.substring(3) : entryName;
+                    int origResId = getResources().getIdentifier(originalName, "drawable", requireContext().getPackageName());
+                    if (origResId != 0) previewResId = origResId;
+                } catch (Exception ignored) {
+                }
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).showImagePreviewDialog(previewResId);
+                }
+            }
+        });
+        // Potion button click default (will be configured in startPlayerTurn)
+        if (btnPotion != null) {
+            btnPotion.setOnClickListener(v -> showCombatPotionDialog());
+        }
     }
 
-    private void displayMonsterInfo() {
-        tvMonsterName.setText(currentMonster.name);
-        if (currentMonster.imageName != null) {
-            int resId = getResources().getIdentifier(currentMonster.imageName, "drawable", requireContext().getPackageName());
-            if (resId != 0) imgMonster.setImageResource(resId);
-        }
-        // THÊM ICON CHO CHỈ SỐ QUÁI
-        tvMonsterDamage.setText("⚔️ DMG: " + currentMonster.baseDamage);
-        tvMonsterWeakness.setText("🛡️ Weak: " + (currentMonster.weakness != null ? currentMonster.weakness : "None"));
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Drawing Monsters/Bosses
+    // ════════════════════════════════════════════════════
+    // These methods are now in CombatSetupHelper
+
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Display Info
+    // ════════════════════════════════════════════════════
+    void displayPlayerInfo(MainActivity mainActivity) {
+        setupHelper.displayPlayerInfo(mainActivity);
     }
 
-    private void updatePlayerUI() {
-        pbPlayerHp.setMax(player.getMaxHp());
-        pbPlayerHp.setProgress(player.getCurrentHp());
-        // THÊM ICON CHO PLAYER
-        tvPlayerHp.setText("❤️ " + player.getCurrentHp() + "/" + player.getMaxHp());
-        tvPlayerEnergy.setText("⚡ " + player.getEnergy());
-        tvPlayerPoison.setText("☠️ " + player.getPoison());
+    void displayMonsterInfo() {
+        setupHelper.displayMonsterInfo();
     }
 
-    private void updateMonsterUI() {
+    /**
+     * Cập nhật UI chỉ số Player (HP bar, text HP, Energy, Poison)
+     */
+    void updatePlayerUI() {
+        int newHp = player.getCurrentHp();
+        int maxHp = player.getMaxHp();
+
+        pbPlayerHp.setMax(maxHp);
+        animateHpBar(pbPlayerHp, newHp);
+        tintHpBar(pbPlayerHp, newHp, maxHp);
+        tvPlayerHp.setText("HP: " + newHp + "/" + maxHp);
+
+        // Đồng bộ HUD trên GameMainFragment (Energy, Poison, Gold... hiển thị trên HUD)
+        GameMainFragment gameMain = getGameMain();
+        if (gameMain != null) gameMain.updateHUD();
+    }
+
+    /**
+     * Cập nhật UI chỉ số Monster (HP bar, text HP)
+     */
+    void updateMonsterUI() {
+        int curHp = Math.max(0, monsterCurrentHp);
+
         pbMonsterHp.setMax(monsterMaxHp);
-        pbMonsterHp.setProgress(Math.max(0, monsterCurrentHp));
-        // THÊM ICON MÁU CHO MONSTER
-        tvMonsterHp.setText("❤️ " + Math.max(0, monsterCurrentHp) + "/" + monsterMaxHp);
-    }
+        animateHpBar(pbMonsterHp, curHp);
+        tintHpBar(pbMonsterHp, curHp, monsterMaxHp);
+        tvMonsterHp.setText("HP: " + curHp + "/" + monsterMaxHp);
 
-    private void initCombatStats() {
-        monsterMaxHp = currentMonster.hp;
-        boolean isPlayerTurnFirst = false;
-        int initialBonusDamage = 0;
-        int dungeonLevel = player.dungeonLevel;
-
-        if ("ambush".equalsIgnoreCase(doorType)) {
-            if (isRevealed) {
-                monsterMaxHp += dungeonLevel;
-                isPlayerTurnFirst = true;
-                appendLog("🛡️ PHỤC KÍCH! Bạn phát hiện trước kẻ thù.");
+        // Monster effect tooltip icon
+        if (ivMonsterEffectTooltip != null) {
+            if (currentMonster != null && currentMonster.eff1 != null && !currentMonster.eff1.trim().isEmpty()) {
+                ivMonsterEffectTooltip.setVisibility(View.VISIBLE);
+                ivMonsterEffectTooltip.setOnClickListener(v ->
+                        TooltipHelper.showTooltip(requireContext(), v,
+                                currentMonster.name, currentMonster.eff1));
             } else {
-                monsterMaxHp += dungeonLevel + 4;
-                isPlayerTurnFirst = false;
-                initialBonusDamage = dungeonLevel;
-                appendLog("💀 PHỤC KÍCH BẤT NGỜ! Bạn bị tấn công bất ngờ!");
-            }
-        } else {
-            if (isRevealed) {
-                monsterMaxHp += dungeonLevel + 2;
-                isPlayerTurnFirst = false;
-                appendLog("⚔️ CHẠM TRÁN! Bạn và kẻ thù đối mặt.");
-            } else {
-                monsterMaxHp += dungeonLevel + 4;
-                isPlayerTurnFirst = false;
-                appendLog("⚔️ CHẠM TRÁN BẤT NGỜ! Kẻ thù mạnh hơn bình thường.");
+                ivMonsterEffectTooltip.setVisibility(View.GONE);
+                ivMonsterEffectTooltip.setOnClickListener(null);
             }
         }
+    }
 
-        monsterCurrentHp = monsterMaxHp;
-        appendLog("──────────────────");
-        appendLog("🐉 " + currentMonster.name + " xuất hiện! (HP:" + monsterCurrentHp + ")");
-        appendLog("──────────────────");
+    // ====================================================================
+    // PHẦN 3: KHỞI TẠO TRẬN ĐÁNH (Tính Bonus và Lượt đi)
+    // ====================================================================
 
-        updateMonsterUI();
-        final int finalBonusDamage = initialBonusDamage;
+    /**
+     * Helper: Lấy GameMainFragment (parent) để gọi showBigMessage
+     */
+    GameMainFragment getGameMain() {
+        Fragment parent = getParentFragment();
+        if (parent instanceof GameMainFragment) {
+            return (GameMainFragment) parent;
+        }
+        return null;
+    }
 
-        if (isPlayerTurnFirst) {
-            startPlayerTurn();
-        } else {
-            hideActionButtons();
-            handler.postDelayed(() -> monsterTurn(finalBonusDamage), 1000);
+    /**
+     * Hiển thị thông báo lượt đánh qua showBigMessage của GameMainFragment
+     */
+    void showTurnAnnouncement(String message) {
+        GameMainFragment gameMain = getGameMain();
+        if (gameMain != null) {
+            gameMain.showBigMessage(message);
         }
     }
 
-    private void attackAnimation(View attacker, View defender, boolean isPlayerAttacking, Runnable onHit) {
-        float translationDistance = isPlayerAttacking ? 100f : -100f;
-        attacker.animate().translationX(translationDistance).setDuration(200)
-                .withEndAction(() -> {
-                    if (onHit != null) onHit.run();
-                    attacker.animate().translationX(0f).setDuration(200).start();
-                }).start();
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Init Combat Stats
+    // ════════════════════════════════════════════════════
+    void initBossCombatStats() {
+        setupHelper.initBossCombatStats();
     }
 
-    private void monsterTurn(int bonusDamage) {
-        if (isCombatEnded) return;
-        hideActionButtons();
-        appendLog("──────────────────");
-        appendLog("👹 Lượt của " + currentMonster.name + "!");
+    void initCombatStats() {
+        setupHelper.initCombatStats();
+    }
 
-        int[] result = new int[1];
-        handler.postDelayed(() -> {
-            if (isCombatEnded || !isAdded()) return;
-            appendLog("🎲 " + currentMonster.name + " đang tấn công...");
+    // ====================================================================
 
-            rollDice(() -> {
-                if (isCombatEnded || !isAdded()) return;
-                if (result[0] == 0) {
-                    appendLog("✅ Quái đánh TRƯỢT!");
-                    handler.postDelayed(() -> { if (!isCombatEnded && isAdded()) startPlayerTurn(); }, 800);
-                } else {
-                    int totalDmg = result[0] + currentMonster.baseDamage + bonusDamage;
-                    attackAnimation(imgMonster, imgPlayer, false, () -> {
-                        if (isCombatEnded || !isAdded()) return;
+    /**
+     * Check if player has a Dagger equipped as primary weapon.
+     */
+    /**
+     * Check if the player has a ONE-HANDED primary weapon equipped.
+     * Two-handed weapons are represented by primaryHand == offHand (same object reference).
+     */
+ boolean hasOneHandEquipped() {
+        if (player == null || player.equipment == null) return false;
+        if (player.equipment.primaryHand == null) return false;
+        // If offHand is the same reference as primaryHand, it's a two-hand weapon -> not eligible
+        if (player.equipment.offHand != null && player.equipment.offHand == player.equipment.primaryHand) return false;
+        return true;
+    }
 
-                        player.modifyHp(-totalDmg);
+    /**
+     * Check if player has both primary and off-hand equipped with different items (two different one-handed weapons).
+     * Returns true only when both slots are non-null, not the same object (not a two-handed weapon), and names differ.
+     */
+ boolean hasTwoDifferentWeaponsEquipped() {
+        if (player == null || player.equipment == null) return false;
+        if (player.equipment.primaryHand == null || player.equipment.offHand == null) return false;
+        // If they reference the same object it's a two-handed weapon
+        if (player.equipment.primaryHand == player.equipment.offHand) return false;
+        String pName = player.equipment.primaryHand.name != null ? player.equipment.primaryHand.name : "";
+        String oName = player.equipment.offHand.name != null ? player.equipment.offHand.name : "";
+        return !pName.isEmpty() && !oName.isEmpty() && !pName.equals(oName);
+    }
 
-                        // ANIMATION NHÂN VẬT BỊ THƯƠNG
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Dice Rolling & Player Turn
+    // ════════════════════════════════════════════════════
+    void rollDice(int diceCount, Runnable onComplete, int[] result, boolean playerRolling) {
+        playerTurnHelper.rollDice(diceCount, onComplete, result, playerRolling);
+    }
+
+    void acceptDiceResult() {
+        playerTurnHelper.acceptDiceResult();
+    }
+
+    void performShadowStrike(Runnable onComplete) {
+        playerTurnHelper.performShadowStrike(onComplete);
+    }
+
+    void showParryDialog(int bonusDamage, Runnable onProceedNormally) {
+        playerTurnHelper.showParryDialog(bonusDamage, onProceedNormally);
+    }
+
+    // ====================================================================
+    // PHẦN 4: LOGIC ĐỔ XÚC XẮC 3D - PROCESSDICERESULT (delegated to CombatPlayerTurnHelper)
+    // ====================================================================
+    // Note: processDiceResult() is fully implemented in CombatPlayerTurnHelper.processDiceResult()
+    // and is called via rollDice() callback. Do NOT add duplicate logic here.
+
+    /**
+     * Hiện nút Accept / Reroll sau khi có kết quả xúc xắc
+     */
+ void showDiceButtons(int baseDamage) {
+        if (layoutDiceButtons != null) {
+            layoutDiceButtons.setVisibility(View.VISIBLE);
+        }
+
+        // Cập nhật text nút Reroll với Energy hiện tại
+        if (btnRerollDice != null) {
+            btnRerollDice.setText("🎲 Reroll (1 Energy)");
+            boolean showReroll = canRerollCurrentTurn && player.getEnergy() >= 1;
+            btnRerollDice.setEnabled(showReroll);
+            btnRerollDice.setAlpha(showReroll ? 1.0f : 0.4f);
+            btnRerollDice.setVisibility(showReroll ? View.VISIBLE : View.GONE);
+        }
+
+        // Nút Accept: Chấp nhận kết quả
+        if (btnAcceptDice != null) {
+            btnAcceptDice.setOnClickListener(v -> {
+                hideDiceButtons();
+                acceptDiceResult();
+            });
+        }
+
+        // Nút Reroll: Tốn 1 XP, đổ lại
+        if (btnRerollDice != null) {
+            btnRerollDice.setOnClickListener(v -> {
+                if (canRerollCurrentTurn && player.getEnergy() >= 1) {
+                    player.modifyEnergy(-1);
+                    appendLog("🔄 Reroll! Spend 1 Energy (Remaining " + player.getEnergy() + " Energy)");
+
+                    // ════════════════════════════════════════════════════
+                    // Malicia (boss_09): Player takes 1 damage and 1 poison when rerolling.
+                    // ════════════════════════════════════════════════════
+                    if ("boss_09".equals(currentMonster.id)) {
+                        player.modifyHp(-1);
+                        player.modifyPoison(1);
                         playTakeDamageAnim(imgPlayer);
-                        showFloatingDamage(imgPlayer, totalDmg);
-
-                        appendLog("💥 Quái gây " + totalDmg + " DMG!");
-                        updatePlayerUI();
-
-                        if (player.isGameOver()) {
-                            handleGameOver();
-                        } else {
-                            handler.postDelayed(() -> { if (!isCombatEnded && isAdded()) startPlayerTurn(); }, 800);
-                        }
-                    });
-                }
-            }, result);
-        }, 500);
-    }
-
-    private void startPlayerTurn() {
-        if (isCombatEnded || !isAdded()) return;
-        appendLog("──────────────────");
-        appendLog("🗡️ Đến lượt BẠN chọn năng lượng:");
-        showActionButtons();
-
-        btnEnergy0.setEnabled(true);
-        btnEnergy1.setEnabled(player.getEnergy() >= 1);
-        btnEnergy2.setEnabled(player.getEnergy() >= 2);
-        btnEnergy3.setEnabled(player.getEnergy() >= 3);
-
-        updateButtonAppearance(btnEnergy0, true);
-        updateButtonAppearance(btnEnergy1, player.getEnergy() >= 1);
-        updateButtonAppearance(btnEnergy2, player.getEnergy() >= 2);
-        updateButtonAppearance(btnEnergy3, player.getEnergy() >= 3);
-
-        btnEnergy0.setOnClickListener(v -> executePlayerAttack(0, 0));
-        btnEnergy1.setOnClickListener(v -> executePlayerAttack(1, 3));
-        btnEnergy2.setOnClickListener(v -> executePlayerAttack(2, 5));
-        btnEnergy3.setOnClickListener(v -> executePlayerAttack(3, 9));
-    }
-
-    private void executePlayerAttack(int energyCost, int bonus) {
-        if (isCombatEnded) return;
-        if (energyCost > 0) player.modifyEnergy(-energyCost);
-        hideActionButtons();
-        updatePlayerUI();
-
-        int[] result = new int[1];
-        rollDice(() -> {
-            if (isCombatEnded || !isAdded()) return;
-            if (result[0] == 0) {
-                appendLog("❌ Bạn đánh TRƯỢT!");
-                handler.postDelayed(() -> { if (!isCombatEnded && isAdded()) monsterTurn(0); }, 800);
-            } else {
-                int totalDmg = result[0] + bonus;
-                attackAnimation(imgPlayer, imgMonster, true, () -> {
-                    if (isCombatEnded || !isAdded()) return;
-
-                    monsterCurrentHp -= totalDmg;
-
-                    // ANIMATION QUÁI VẬT BỊ THƯƠNG
-                    playTakeDamageAnim(imgMonster);
-                    showFloatingDamage(imgMonster, totalDmg);
-
-                    appendLog("💥 Bạn gây " + totalDmg + " DMG!");
-                    updateMonsterUI();
-
-                    if (monsterCurrentHp <= 0) {
-                        handleVictory();
-                    } else {
-                        handler.postDelayed(() -> { if (!isCombatEnded && isAdded()) monsterTurn(0); }, 800);
+                        showFloatingDamage(imgPlayer, 1);
+                        appendLog("😈 Malicia punishes your hesitation! You take 1 damage and 1 poison for rerolling.");
                     }
-                });
-            }
-        }, result);
-    }
+                    // ════════════════════════════════════════════════════
+                    // Umruss (mon_35): Player takes 1 poison when rerolling 2 dice
+                    // ════════════════════════════════════════════════════
+                    if ("mon_35".equals(currentMonster.id) && currentDiceCount == 2) {
+                        player.modifyPoison(1);
+                        appendLog("😈 Umruss punishes your hesitation! You take 1 poison for rerolling.");
+                    }
 
-    // ====================================================================
-    // HÀM XỬ LÝ THẮNG / BẠI (CHẠY ANIMATION CHẾT TẠI ĐÂY)
-    // ====================================================================
-
-    private void handleVictory() {
-        isCombatEnded = true;
-        appendLog("══════════════════");
-        appendLog("🎉 THẮNG! Quái bị tiêu diệt!");
-
-        // Bật animation gạch chéo máu lên thẻ của Quái vật
-        if (deathCrossMonster != null) {
-            deathCrossMonster.playDeathAnimation();
+                    updatePlayerUI();
+                    hideDiceButtons();
+                    // Use currentDiceCount so skill_20 (Tactics) reroll with 1 die shows 1 die on screen
+                    int rerollCount = currentDiceCount;
+                    MainActivity ma = (MainActivity) getActivity();
+                    if (ma != null) {
+                        playSound("sfx_btn_click");
+                        playSound("sfx_dice_roll");
+                        ma.triggerGlobalDiceRoll(rerollCount, results -> {
+                            try { ma.hideGlobalDice(); } catch (Exception ignored) {}
+                            playerTurnHelper.processDiceResult(results);
+                        });
+                    } else {
+                        // fallback
+                        if (rerollCount == 1) {
+                            int rd1 = random.nextInt(6) + 1;
+                            playerTurnHelper.processDiceResult(new int[]{rd1});
+                        } else {
+                            int rd1 = random.nextInt(6) + 1;
+                            int rd2 = random.nextInt(6) + 1;
+                            playerTurnHelper.processDiceResult(new int[]{rd1, rd2});
+                        }
+                    }
+                }
+            });
         }
-
-        MainActivity mainActivity = (MainActivity) getActivity();
-        if (mainActivity != null) mainActivity.monsterDiscardDeck.add(currentMonster);
-
-        player.modifyGold(currentMonster.lootGold);
-        player.addXp(currentMonster.exp);
-        updatePlayerUI();
-
-        // Chờ 2 giây để người chơi nhìn rõ dấu gạch chéo rồi mới thoát Fragment
-        handler.postDelayed(() -> {
-            if (isAdded()) {
-                getParentFragmentManager().setFragmentResult("door_resolved_key", new Bundle());
-                getParentFragmentManager().popBackStack();
-            }
-        }, 2000);
     }
 
-    private void handleGameOver() {
-        isCombatEnded = true;
-        appendLog("💀 BẠN ĐÃ BỊ HẠ GỤC!");
-
-        // Bật animation gạch chéo máu lên thẻ của Người chơi
-        if (deathCrossPlayer != null) {
-            deathCrossPlayer.playDeathAnimation();
+    /**
+     * Ẩn nút Accept / Reroll
+     */
+ void hideDiceButtons() {
+        if (layoutDiceButtons != null) {
+            layoutDiceButtons.setVisibility(View.GONE);
         }
+    }
 
-        // Chờ 2 giây rồi mới chuyển sang màn hình GameOver
-        handler.postDelayed(() -> {
-            if (isAdded()) {
-                GameOverFragment gameOverFragment = GameOverFragment.newInstance(false);
-                getParentFragmentManager().beginTransaction().replace(R.id.fragment_container, gameOverFragment).commit();
+    // ====================================================================
+    // PHẦN 4B: ANIMATION TẤN CÔNG
+    // ====================================================================
+
+    /**
+     * Animation tấn công nâng cao:
+     *  - Phase 1 (150ms): Lao tới mục tiêu nhanh, phóng to nhẹ + lunge xuống → AccelerateInterpolator
+     *  - Impact: gọi onHit (xử lý damage + hiệu ứng trúng đòn)
+     *  - Phase 2 (300ms): Bật trở lại vị trí gốc với OvershootInterpolator (rung lắc, tạo cảm giác đàn hồi)
+     */
+    void attackAnimation(View attacker, View defender, boolean isPlayerAttacking, Runnable onHit) {
+        // Khoảng cách lao tới (xa hơn để trông mạnh mẽ hơn)
+        float dashX = isPlayerAttacking ? 145f : -145f;
+        float lungeY = 12f; // nhún xuống nhẹ lúc lao ra
+
+        // Phase 1: Lao nhanh về phía defender — AccelerateInterpolator cho cảm giác phóng tốc
+        attacker.animate()
+                .translationX(dashX)
+                .translationY(lungeY)
+                .scaleX(1.15f)
+                .scaleY(1.15f)
+                .setDuration(150)
+                .setInterpolator(new AccelerateInterpolator(2f))
+                .withEndAction(() -> {
+                    // Impact — áp dụng damage & hiệu ứng trúng đòn
+                    if (onHit != null) onHit.run();
+
+                    // Phase 2: Bật trở về — OvershootInterpolator cho cảm giác đàn hồi
+                    attacker.animate()
+                            .translationX(0f)
+                            .translationY(0f)
+                            .scaleX(1f)
+                            .scaleY(1f)
+                            .setDuration(320)
+                            .setInterpolator(new OvershootInterpolator(2f))
+                            .start();
+                })
+                .start();
+    }
+
+    // ════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: Monster Turn
+    // ════════════════════════════════════════════════════
+    void monsterTurn(int bonusDamage) {
+        monsterTurnHelper.monsterTurn(bonusDamage);
+    }
+
+    void proceedMonsterAttack(int totalDmg) {
+        monsterTurnHelper.proceedMonsterAttack(totalDmg);
+    }
+
+    void performExplodingDiceRoll3D(int diceToRoll, int accumulatedDamage, Runnable onComplete, int[] finalResult) {
+        monsterTurnHelper.performExplodingDiceRoll3D(diceToRoll, accumulatedDamage, onComplete, finalResult);
+    }
+
+    void checkReaction_ShieldOfDraining(int totalDmg, Runnable next) {
+        monsterTurnHelper.checkReaction_ShieldOfDraining(totalDmg, next);
+    }
+
+    void checkReaction_Shuriken(Runnable next) {
+        monsterTurnHelper.checkReaction_Shuriken(next);
+    }
+
+    void checkReaction_Garlic(int totalDmg, Runnable next) {
+        monsterTurnHelper.checkReaction_Garlic(totalDmg, next);
+    }
+
+    // ====================================================================
+    // PHẦN 6: LOGIC LƯỢT NGƯỜI CHƠI (Player Turn)
+    // ====================================================================
+
+    /**
+     * Bắt đầu lượt của người chơi
+     */
+    void startPlayerTurn() {
+        playerTurnHelper.startPlayerTurn();
+    }
+
+    // ════════════════════════════════════════════════════════
+    // DELEGATE TO HELPER: handleVictory & handleGameOver
+    // ════════════════════════════════════════════════════════
+    void handleVictory() {
+        monsterTurnHelper.handleVictory();
+    }
+
+    void handleGameOver() {
+        monsterTurnHelper.handleGameOver();
+    }
+
+    // ====================================================================
+    // HELPER METHODS (UI utilities — logic is in helpers)
+    // ====================================================================
+
+    void hideActionButtons() {
+        if (btnEnergy0 != null) btnEnergy0.setVisibility(View.INVISIBLE);
+        if (btnEnergy1 != null) btnEnergy1.setVisibility(View.INVISIBLE);
+        if (btnPotion != null) btnPotion.setVisibility(View.INVISIBLE);
+        if (btnBerserk != null) btnBerserk.setVisibility(View.GONE);
+        if (btnLifeDrain != null) btnLifeDrain.setVisibility(View.GONE);
+        if (btnGreedy != null) btnGreedy.setVisibility(View.GONE);
+        if (btnPoisonDart != null) btnPoisonDart.setVisibility(View.GONE);
+        if (btnHolyGrenade != null) btnHolyGrenade.setVisibility(View.GONE);
+        if (btnAxeThrow != null) btnAxeThrow.setVisibility(View.GONE);
+        if (btnSpetum != null) btnSpetum.setVisibility(View.GONE);
+        if (btnUndeathPotion != null) btnUndeathPotion.setVisibility(View.GONE);
+        if (btnMagicAcorn != null) btnMagicAcorn.setVisibility(View.GONE);
+    }
+
+    void showActionButtons() {
+        // Staggered pop-in: Energy0 → Energy1 → Potion (80ms apart)
+        popInViewDelayed(btnEnergy0, 0);
+        popInViewDelayed(btnEnergy1, 80);
+        popInViewDelayed(btnPotion,  160);
+        // Skill buttons shown (and animated) conditionally in setupSkillButtons()
+    }
+ void updateButtonAppearance(Button btn, boolean enabled) {
+        if (enabled) {
+            btn.setAlpha(1.0f);
+        } else {
+            btn.setAlpha(0.4f); // Mờ đi khi disable
+        }
+    }
+
+    /**
+     * Centralized helper to play short SFX via MainActivity.soundManager
+     */
+    void playSound(String sfxName) {
+        try {
+            MainActivity ma = (MainActivity) getActivity();
+            if (ma != null && ma.soundManager != null) {
+                ma.soundManager.playSFX(sfxName);
             }
-        }, 2000);
+        } catch (Exception e) {
+            Log.w(TAG, "playSound failed: " + sfxName, e);
+        }
     }
 
-    // ====================================================================
-    // CÁC HÀM TIỆN ÍCH UI
-    // ====================================================================
-
-    private void hideActionButtons() {
-        btnEnergy0.setVisibility(View.INVISIBLE);
-        btnEnergy1.setVisibility(View.INVISIBLE);
-        btnEnergy2.setVisibility(View.INVISIBLE);
-        btnEnergy3.setVisibility(View.INVISIBLE);
+    /**
+     * Wrapper to request SoundManager to play combat BGM (pause env etc.)
+     */
+    void playCombatBGM(int[] bgmArray) {
+        try {
+            MainActivity ma = (MainActivity) getActivity();
+            if (ma != null && ma.soundManager != null) {
+                ma.soundManager.playCombatBGM(bgmArray);
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "playCombatBGM failed", e);
+        }
     }
 
-    private void showActionButtons() {
-        btnEnergy0.setVisibility(View.VISIBLE);
-        btnEnergy1.setVisibility(View.VISIBLE);
-        btnEnergy2.setVisibility(View.VISIBLE);
-        btnEnergy3.setVisibility(View.VISIBLE);
+    /**
+     * Wrapper to stop combat BGM (SoundManager will resume env BGM if applicable)
+     */
+    void stopCombatBGM() {
+        try {
+            MainActivity ma = (MainActivity) getActivity();
+            if (ma != null && ma.soundManager != null) {
+                ma.soundManager.stopCombatBGM();
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "stopCombatBGM failed", e);
+        }
     }
 
-    private void updateButtonAppearance(Button btn, boolean enabled) {
-        btn.setAlpha(enabled ? 1.0f : 0.4f);
+    /**
+     * Wrapper to stop all BGM (both env and combat)
+     */
+    void stopGlobalBGM() {
+        try {
+            MainActivity ma = (MainActivity) getActivity();
+            if (ma != null && ma.soundManager != null) {
+                ma.soundManager.stopBGM();
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "stopGlobalBGM failed", e);
+        }
     }
 
-    private void appendLog(String message) {
-        combatLogBuilder.append(message).append("\n");
-        if (tvCombatLog != null) tvCombatLog.setText(combatLogBuilder.toString());
-        if (scrollCombatLog != null) scrollCombatLog.post(() -> scrollCombatLog.fullScroll(View.FOCUS_DOWN));
+    /**
+     * Schedule a turn transition: shows announcement then runs next action after TURN_ANNOUNCE_DELAY
+     */
+    void scheduleNextTurn(long initialDelay, String announcement, Runnable nextTurnAction) {
+        handler.postDelayed(() -> {
+            if (isCombatEnded || !isAdded()) return;
+            showTurnAnnouncement(announcement);
+            handler.postDelayed(() -> {
+                if (isCombatEnded || !isAdded()) return;
+                if (nextTurnAction != null) nextTurnAction.run();
+            }, TURN_ANNOUNCE_DELAY);
+        }, initialDelay);
+    }
+
+    /**
+     * Centralized helper to set combat images (prefer "br_" prefixed assets) and attach tag for preview
+     */
+    void setCombatImage(ImageView imgView, String originalImageName) {
+        if (imgView == null || originalImageName == null || !isAdded()) return;
+        String pref = "br_";
+        String candidate = originalImageName.startsWith(pref) ? originalImageName : pref + originalImageName;
+        int resId = 0;
+        try {
+            resId = getResources().getIdentifier(candidate, "drawable", requireContext().getPackageName());
+        } catch (Exception ignored) {
+            resId = 0;
+        }
+        if (resId == 0) {
+            try {
+                resId = getResources().getIdentifier(originalImageName, "drawable", requireContext().getPackageName());
+            } catch (Exception ignored) { resId = 0; }
+        }
+        if (resId != 0) {
+            imgView.setImageResource(resId);
+            imgView.setTag(resId);
+        } else {
+            imgView.setTag(0);
+        }
+    }
+
+    /**
+     * Ghi log chiến đấu (chỉ Logcat, không hiển thị trên UI)
+     */
+    void appendLog(String message) {
         Log.d(TAG, "[LOG] " + message);
     }
 
@@ -580,30 +908,42 @@ public class CombatFragment extends Fragment {
     // VÙNG HIỆU ỨNG ANIMATION CHIẾN ĐẤU (FRUIT NINJA STYLE)
     // ====================================================================
 
-    private void playTakeDamageAnim(ImageView defender) {
-        SlashView slashView = null;
-
+    /**
+     * Hiệu ứng bị đánh: SlashView (vết chém) + Shake (rung lắc)
+     * Player bị đánh → ClawSlashView (3 vết cào đỏ, quái vật tấn công)
+     * Monster bị đánh → SlashView (vết chém xanh, player tấn công)
+     */
+    void playTakeDamageAnim(ImageView defender) {
         if (defender.getId() == R.id.imgPlayer) {
-            slashView = slashPlayer;
+            // Quái vật tấn công player → dùng ClawSlashView (3 vết cào đỏ)
+            if (clawSlashPlayer != null) {
+                clawSlashPlayer.setRotation(random.nextInt(40) - 20); // Xoay nhẹ ±20°
+                clawSlashPlayer.setScaleX(random.nextBoolean() ? 1f : -1f);
+                clawSlashPlayer.playSlash();
+
+                handler.postDelayed(() -> {
+                    if (isAdded() && clawSlashPlayer != null) {
+                        clawSlashPlayer.setVisibility(View.GONE);
+                    }
+                }, 400);
+            }
         } else if (defender.getId() == R.id.imgMonster) {
-            slashView = slashMonster;
+            // Player tấn công monster → dùng SlashView (vết chém xanh)
+            if (slashMonster != null) {
+                slashMonster.setRotation(random.nextInt(360));
+                slashMonster.setScaleX(random.nextBoolean() ? 1f : -1f);
+                slashMonster.setScaleY(random.nextBoolean() ? 1f : -1f);
+                slashMonster.playSlash();
+
+                handler.postDelayed(() -> {
+                    if (isAdded() && slashMonster != null) {
+                        slashMonster.setVisibility(View.GONE);
+                    }
+                }, 400);
+            }
         }
 
-        if (slashView != null) {
-            slashView.setRotation(random.nextInt(360));
-            slashView.setScaleX(random.nextBoolean() ? 1f : -1f);
-            slashView.setScaleY(random.nextBoolean() ? 1f : -1f);
-
-            slashView.playSlash();
-
-            handler.postDelayed(() -> {
-                if (isAdded() && slashPlayer != null && slashMonster != null) {
-                    slashPlayer.setVisibility(View.GONE);
-                    slashMonster.setVisibility(View.GONE);
-                }
-            }, 300); // Lưu ý: Nếu bạn đổi duration bên SlashView.java thì nhớ đổi số này theo nhé!
-        }
-
+        // Rung lắc nhân vật bị đánh
         ObjectAnimator shake = ObjectAnimator.ofFloat(
                 defender, "translationX",
                 0f, 25f, -25f, 25f, -25f, 15f, -15f, 6f, -6f, 0f
@@ -612,18 +952,19 @@ public class CombatFragment extends Fragment {
         shake.start();
     }
 
-    private void showFloatingDamage(View target, int damage) {
+    /**
+     * Hiển thị số sát thương bay lên từ đối tượng bị đánh
+     * Giai đoạn 1: Bật nảy lên rõ nét (800ms)
+     * Giai đoạn 2: Bay lên + mờ dần (600ms) rồi tự xóa
+     */
+    void showFloatingDamage(View target, int damage) {
         if (getContext() == null || getView() == null) return;
 
         TextView tvDamage = new TextView(getContext());
         tvDamage.setText("-" + damage);
-
-        // 1. Chữ màu đỏ tươi
         tvDamage.setTextColor(Color.parseColor("#FF0000"));
-        tvDamage.setTextSize(36f); // Chữ to hơn một chút cho uy lực
+        tvDamage.setTextSize(24f);
         tvDamage.setTypeface(null, Typeface.BOLD);
-
-        // 2. Viền màu trắng (Dùng thủ thuật đổ bóng màu trắng mạnh để tạo viền)
         tvDamage.setShadowLayer(8f, 0f, 0f, Color.WHITE);
 
         ViewGroup root = (ViewGroup) getView();
@@ -634,40 +975,257 @@ public class CombatFragment extends Fragment {
         int[] rootLocation = new int[2];
         root.getLocationInWindow(rootLocation);
 
-        float startX = location[0] - rootLocation[0] + (target.getWidth() / 4f);
-        float startY = location[1] - rootLocation[1] + (target.getHeight() / 3f);
+        boolean isPlayer = (target.getId() == R.id.imgPlayer);
+
+        float targetLeft    = location[0] - rootLocation[0];
+        float targetRight   = location[0] - rootLocation[0] + target.getWidth();
+        float targetCenterX = (targetLeft + targetRight) / 2f;
+        float targetCenterY = location[1] - rootLocation[1] + target.getHeight() / 2f;
+
+        // P0 — xuất phát từ GIỮA nhân vật
+        float startX = targetCenterX;
+        float startY = targetCenterY;
+
+        // P1 — Bezier control: nhảy ra ngoài và lên trên
+        // Player: nhảy sang phải | Monster: nhảy sang trái
+        float ctrlX = isPlayer ? startX + 600f : startX - 600f;
+        float ctrlY = startY - 1000f;
+
+        // P2 — kết thúc: rơi xuống đáy gần trung tâm
+        float endX  = isPlayer ? startX + 400f : startX - 400f;
+        float endY  = startY + 1000f;
+
         tvDamage.setX(startX);
         tvDamage.setY(startY);
+        tvDamage.setAlpha(1f);
 
-        // 3. HIỆU ỨNG 2 GIAI ĐOẠN (Giúp số dame lưu lại lâu hơn)
+        // 1 animator duy nhất 1400ms — Quadratic Bezier arc
+        ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        animator.setDuration(1400);
+        animator.setInterpolator(new android.view.animation.LinearInterpolator());
+        animator.addUpdateListener(anim -> {
+            float t  = anim.getAnimatedFraction();
+            float mt = 1f - t;
 
-        // Giai đoạn 1: Bật nảy lên rõ nét và giữ nguyên độ đậm trong 0.8 giây
-        tvDamage.animate()
-                .translationYBy(-100f)
-                .setDuration(800) // Hiện rõ trong 800ms
-                .setInterpolator(new DecelerateInterpolator())
-                .withEndAction(() -> {
-                    // Giai đoạn 2: Bay lên thêm 50 pixel nữa và từ từ mờ đi trong 0.6 giây
-                    tvDamage.animate()
-                            .translationYBy(-50f)
-                            .alpha(0f)
-                            .setDuration(600) // Mờ đi trong 600ms
-                            .withEndAction(() -> root.removeView(tvDamage)) // Xong thì tự xóa
-                            .start();
-                })
-                .start();
+            // Quadratic Bezier: B(t) = (1-t)²·P0 + 2(1-t)t·P1 + t²·P2
+            float curX = mt * mt * startX + 2f * mt * t * ctrlX + t * t * endX;
+            float curY = mt * mt * startY + 2f * mt * t * ctrlY + t * t * endY;
+            tvDamage.setX(curX);
+            tvDamage.setY(curY);
 
+            // Chữ: lớn đến đỉnh (t=0.35) rồi nhỏ dần
+            float textSize;
+            if (t < 0.35f) {
+                textSize = 24f + 24f * (t / 0.35f);          // 24sp → 48sp
+            } else {
+                textSize = 48f * (1f - (t - 0.35f) / 0.65f); // 48sp → 0
+            }
+            tvDamage.setTextSize(Math.max(textSize, 1f));
+
+            // Alpha: mờ dần từ 60% trở đi
+            tvDamage.setAlpha(t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f);
+        });
+        animator.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator a) {
+                try { root.removeView(tvDamage); } catch (Exception ignored) {}
+            }
+        });
+        animator.start();
     }
+
+    // ====================================================================
+    // HP BAR ANIMATION & COLOUR HELPERS
+    // ====================================================================
+
+    /**
+     * HP bar "damage drain" animation:
+     *
+     * ┌─ HP giảm ──────────────────────────────────────────────────────┐
+     * │ 1. Colored fill tụt NGAY về HP mới (tức thì)                  │
+     * │ 2. White ghost bar giữ nguyên ở HP cũ (thấy thanh trắng dôi)  │
+     * │ 3. Sau 180ms ghost bar tụt từ từ (550ms) về HP mới → biến mất │
+     * └────────────────────────────────────────────────────────────────┘
+     * ┌─ HP tăng ──────────────────────────────────────────────────────┐
+     * │ Colored fill chạy lên mượt 350ms, ghost giữ sync              │
+     * └────────────────────────────────────────────────────────────────┘
+     */
+    private void animateHpBar(ProgressBar bar, int toProgress) {
+        if (bar == null) return;
+        int fromProgress = bar.getProgress();
+
+        if (toProgress < fromProgress) {
+            // ── HP decreased ──────────────────────────────────────────
+            // Step 1: instantly drop colored fill to new HP
+            bar.setProgress(toProgress);
+            // Step 2: ghost bar stays at old HP value
+            bar.setSecondaryProgress(fromProgress);
+
+            // Step 3: after brief pause, slowly drain the ghost bar
+            handler.postDelayed(() -> {
+                if (!isAdded()) return;
+                ObjectAnimator ghostAnim = ObjectAnimator.ofInt(
+                        bar, "secondaryProgress", fromProgress, toProgress);
+                ghostAnim.setDuration(550);
+                ghostAnim.setInterpolator(new DecelerateInterpolator(1.2f));
+                ghostAnim.start();
+            }, 180);
+
+        } else {
+            // ── HP increased (heal) or no change ─────────────────────
+            // Smooth fill-up animation, ghost kept in sync behind
+            ObjectAnimator anim = ObjectAnimator.ofInt(bar, "progress", fromProgress, toProgress);
+            anim.setDuration(350);
+            anim.setInterpolator(new DecelerateInterpolator(1.5f));
+            anim.start();
+            bar.setSecondaryProgress(toProgress); // ghost in sync, invisible behind colored fill
+        }
+    }
+
+    /**
+     * Tint the progress fill based on HP percentage:
+     *   > 55 % → green  (#4CAF50)
+     *   > 28 % → orange (#FF9800)
+     *   ≤ 28 % → red    (#F44336)
+     * Uses setProgressTintList (API 21+) so it works without changing the drawable.
+     */
+    private void tintHpBar(ProgressBar bar, int current, int max) {
+        if (bar == null) return;
+        float pct = max > 0 ? (float) current / max : 0f;
+        int color;
+        if      (pct > 0.55f) color = 0xFF4CAF50; // Green
+        else if (pct > 0.28f) color = 0xFFFF9800; // Orange
+        else                  color = 0xFFF44336; // Red
+        bar.setProgressTintList(ColorStateList.valueOf(color));
+        // Giữ ghost bar (secondaryProgress) luôn trắng, không bị tint đổi màu
+        bar.setSecondaryProgressTintList(ColorStateList.valueOf(0xDDFFFFFF));
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Stop combat BGM when leaving (covers all exit paths: option quit, avoid, victory, game over)
+        stopCombatBGM();
+        // Xóa tất cả callback pending để tránh memory leak
         handler.removeCallbacksAndMessages(null);
         isCombatEnded = true;
+    }
 
-        if (webViewDice != null) {
-            webViewDice.loadUrl("about:blank");
-            webViewDice.destroy();
-            webViewDice = null;
+    // ====================================================================
+    // DICE RESULT DISPLAY & INTERACTION BLOCKING
+    // ====================================================================
+
+    /**
+     * Show dice result display for PLAYER rolls.
+     * @param isPlayerTurn true for player, shows "Dice Result:" label and individual dice values
+     * @param results raw dice array
+     * @param baseDamage calculated damage
+     */
+    void showDiceResultDisplay(boolean isPlayerTurn, int[] results, int baseDamage) {
+        if (tvDiceResultLabel == null || layoutDiceResultValues == null) return;
+
+        tvDiceResultLabel.setText("🎲 Dice Result:");
+        tvDiceResultLabel.setTextColor(Color.parseColor("#FFD700"));
+        tvDiceResultLabel.setVisibility(View.VISIBLE);
+        layoutDiceResultValues.setVisibility(View.VISIBLE);
+
+        if (results.length >= 1 && tvDiceValue1 != null) {
+            tvDiceValue1.setText(String.valueOf(results[0]));
+            tvDiceValue1.setVisibility(View.VISIBLE);
+            popInView(tvDiceValue1);
+        }
+        if (results.length >= 2 && tvDiceValue2 != null) {
+            tvDiceValue2.setText(String.valueOf(results[1]));
+            tvDiceValue2.setVisibility(View.VISIBLE);
+            popInView(tvDiceValue2);
+        } else if (tvDiceValue2 != null) {
+            tvDiceValue2.setVisibility(View.GONE);
         }
     }
+
+    /**
+     * Pop-in scale animation: scale 0 → 1.0 with OvershootInterpolator.
+     * Also sets visibility to VISIBLE.
+     * Package-accessible so CombatPlayerTurnHelper can call it.
+     */
+    void popInView(View v) {
+        if (v == null) return;
+        v.setVisibility(View.VISIBLE);
+        v.setScaleX(0f);
+        v.setScaleY(0f);
+        v.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(250)
+                .setInterpolator(new OvershootInterpolator(2.5f))
+                .start();
+    }
+
+    /**
+     * Delayed pop-in: sets visibility immediately (scale 0 so button is invisible),
+     * then plays the pop-in animation after [delayMs] ms.
+     * Use this for staggered button appearances.
+     */
+    void popInViewDelayed(View v, long delayMs) {
+        if (v == null) return;
+        v.setVisibility(View.VISIBLE);
+        v.setScaleX(0f);
+        v.setScaleY(0f);
+        if (delayMs <= 0) {
+            v.animate()
+                    .scaleX(1f).scaleY(1f)
+                    .setDuration(250)
+                    .setInterpolator(new OvershootInterpolator(2.5f))
+                    .start();
+        } else {
+            handler.postDelayed(() -> {
+                if (!isAdded() || v.getVisibility() != View.VISIBLE) return;
+                v.animate()
+                        .scaleX(1f).scaleY(1f)
+                        .setDuration(250)
+                        .setInterpolator(new OvershootInterpolator(2.5f))
+                        .start();
+            }, delayMs);
+        }
+    }
+
+    /**
+     * Show dice result display for MONSTER (exploding dice).
+     * Shows "Damage:" label and total hit count (number of 5s and 6s).
+     */
+    void showMonsterDiceResultDisplay(int totalHits) {
+        if (tvDiceResultLabel == null || layoutDiceResultValues == null) return;
+
+        tvDiceResultLabel.setText("💀 Damage:");
+        tvDiceResultLabel.setTextColor(Color.parseColor("#FF5555"));
+        tvDiceResultLabel.setVisibility(View.VISIBLE);
+        layoutDiceResultValues.setVisibility(View.VISIBLE);
+
+        if (tvDiceValue1 != null) {
+            tvDiceValue1.setText(String.valueOf(totalHits));
+            tvDiceValue1.setVisibility(View.VISIBLE);
+            popInView(tvDiceValue1);
+        }
+        if (tvDiceValue2 != null) {
+            tvDiceValue2.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Hide the dice result display.
+     */
+    void hideDiceResultDisplay() {
+        if (tvDiceResultLabel != null) tvDiceResultLabel.setVisibility(View.GONE);
+        if (layoutDiceResultValues != null) layoutDiceResultValues.setVisibility(View.GONE);
+    }
+
+    /**
+     * Block/unblock all user interaction during dice animation.
+     */
+    void setInteractionBlocked(boolean blocked) {
+        if (interactionBlocker != null) {
+            interactionBlocker.setVisibility(blocked ? View.VISIBLE : View.GONE);
+        }
+    }
+
 }

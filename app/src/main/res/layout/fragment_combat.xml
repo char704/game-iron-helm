@@ -4,326 +4,541 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/combat_background"
+    android:background="@drawable/background_combat_1"
     android:clickable="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:focusable="true"
+    android:textAlignment="center"
     tools:context=".CombatFragment">
 
+    <!-- Interaction blocker: covers entire screen during dice animation -->
+    <View
+        android:id="@+id/interactionBlocker"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ============ BÊN TRÁI: PLAYER ============ -->
+
+    <FrameLayout
+        android:id="@+id/layoutPlayer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:padding="6dp"
+        app:layout_constraintBottom_toTopOf="@id/layoutActions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.30">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Tên nhân vật -->
+            <TextView
+                android:id="@+id/tvPlayerName"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/background_title_name"
+                android:text="Player"
+                android:textAlignment="center"
+                android:textColor="#580666"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Ảnh nhân vật (phóng to) -->
+            <ImageView
+                android:id="@+id/imgPlayer"
+                android:layout_width="120dp"
+                android:layout_height="140dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="Player"
+                android:scaleType="fitEnd"
+                android:src="@drawable/br_character_moliclan" />
+
+            <!-- Thanh HP Player -->
+            <ProgressBar
+                android:id="@+id/pbPlayerHp"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="120dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@null"
+                android:max="100"
+                android:progress="100"
+                android:progressDrawable="@drawable/progress_hp_red"
+                android:progressTint="#4CAF50"
+                android:progressTintMode="src_in" />
+
+            <!-- Text HP Player -->
+            <TextView
+                android:id="@+id/tvPlayerHp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="HP: 15/15"
+                android:textColor="#FF5555"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <!-- SlashView overlay cho Player -->
+        <com.example.ironhelmmobile.SlashView
+            android:id="@+id/slashPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- ClawSlashView overlay cho Player (quái vật tấn công) -->
+        <com.example.ironhelmmobile.ClawSlashView
+            android:id="@+id/clawSlashPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- DeathCrossView overlay cho Player (match player image size) -->
+        <com.example.ironhelmmobile.DeathCrossView
+            android:id="@+id/deathCrossPlayer"
+            android:layout_width="120dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- ============ BÊN PHẢI: MONSTER ============ -->
+
+    <FrameLayout
+        android:id="@+id/layoutMonster"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:padding="6dp"
+        app:layout_constraintBottom_toTopOf="@id/layoutActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/layoutCenter"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.30">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Tên quái vật -->
+            <TextView
+                android:id="@+id/tvMonsterName"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/background_title_name"
+                android:text="Monster"
+                android:textAlignment="center"
+                android:textColor="#FF5555"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Ảnh quái vật (phóng to) -->
+            <ImageView
+                android:id="@+id/imgMonster"
+                android:layout_width="120dp"
+                android:layout_height="160dp"
+                android:contentDescription="Monster"
+                android:scaleType="fitEnd"
+                android:src="@drawable/br_enemy_bonelord" />
+
+            <ProgressBar
+                android:id="@+id/pbMonsterHp"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="120dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@null"
+                android:max="100"
+                android:progress="100"
+                android:progressDrawable="@drawable/progress_hp_red"
+                android:progressTint="#F44336"
+                android:progressTintMode="src_in" />
+
+            <!-- Text HP Monster -->
+            <TextView
+                android:id="@+id/tvMonsterHp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="HP: 10/10"
+                android:textColor="#FF5555"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <!-- Icon weakness (nằm riêng phía trên trái) -->
+        <ImageView
+            android:id="@+id/ivWeakness"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="40dp"
+            android:contentDescription="Weakness icon"
+            android:src="@drawable/icon_weakness_ice"
+            android:visibility="visible" />
+
+        <!-- SlashView overlay cho Monster -->
+        <com.example.ironhelmmobile.SlashView
+            android:id="@+id/slashMonster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- DeathCrossView overlay cho Monster (match monster image size) -->
+        <com.example.ironhelmmobile.DeathCrossView
+            android:id="@+id/deathCrossMonster"
+            android:layout_width="120dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- ============ GIỮA: XÚC XẮC 3D + COMBAT LOG ============ -->
+    <LinearLayout
+        android:id="@+id/layoutCenter"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="4dp"
+        app:layout_constraintBottom_toTopOf="@id/layoutActions"
+        app:layout_constraintEnd_toStartOf="@id/layoutMonster"
+        app:layout_constraintStart_toEndOf="@id/layoutPlayer"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.40">
+
+        <!-- Tiêu đề chiến đấu -->
+        <TextView
+            android:id="@+id/tvCombatTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="⚔ COMBAT ⚔"
+            android:textColor="#FFD700"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Icon tooltip: click to show monster effect -->
+        <ImageView
+            android:id="@+id/ivMonsterEffectTooltip"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:src="@drawable/icon_enemy_eff"
+            android:visibility="visible" />
+
+        <!-- Dice Result Display -->
+        <TextView
+            android:id="@+id/tvDiceResultLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Dice Result:"
+            android:textColor="#FFD700"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutDiceResultValues"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvDiceValue1"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/button_checkbox"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#FFD700"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDiceValue2"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/button_checkbox"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#FFD700"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+
+        <!-- Nút Accept / Reroll (inline, không dùng Dialog) -->
+        <LinearLayout
+            android:id="@+id/layoutDiceButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnAcceptDice"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_common2"
+                android:padding="0dp"
+                android:text="Accept"
+                android:textColor="#4CAF50"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnRerollDice"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_common2"
+                android:padding="0dp"
+                android:text="Reroll (1 energy)"
+                android:textColor="#2196F3"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ============ DƯỚI CÙNG: ACTION BUTTONS ============ -->
     <LinearLayout
         android:id="@+id/layoutActions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="#E6111111"
-        android:padding="12dp"
-        android:weightSum="4"
+        android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
+
+        <!-- Nút Greedy Strike (loot_55) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnGreedy"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="Greedy Strike"
+            android:textColor="#FFD700"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
+
+        <!-- Nút Energy 0 (bonus 0) -->
         <Button
             android:id="@+id/btnEnergy0"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="⚡0"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common2"
+            android:padding="0dp"
+            android:text="Fist (0 EN)"
             android:textColor="@color/white"
-            android:background="@drawable/button_background_dark"
-            android:layout_marginEnd="6dp" />
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
 
+        <!-- Nút Energy 1 (bonus +3) -->
         <Button
             android:id="@+id/btnEnergy1"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="⚡1 (+3)"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common2"
+            android:padding="0dp"
+            android:text="Weapon (1 EN)"
             android:textColor="@color/white"
-            android:background="@drawable/button_background_dark"
-            android:layout_marginEnd="6dp" />
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
 
+        <!-- Nút Potion (dùng trong combat) -->
         <Button
-            android:id="@+id/btnEnergy2"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="⚡2 (+5)"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:id="@+id/btnPotion"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="🍾 Potion"
             android:textColor="@color/white"
-            android:background="@drawable/button_background_dark"
-            android:layout_marginEnd="6dp" />
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
 
+        <!-- Nút Berserk (skill_08) — ẩn mặc định -->
         <Button
-            android:id="@+id/btnEnergy3"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="⚡3 (+9)"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:id="@+id/btnBerserk"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="💢 Berserk (2 HP)"
             android:textColor="@color/white"
-            android:background="@drawable/button_background_dark" />
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-    </LinearLayout>
+        <!-- Nút Life Drain (skill_17) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnLifeDrain"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="🩸 Life Drain (2 EN)"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:orientation="horizontal"
-        android:weightSum="100"
-        android:paddingHorizontal="4dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/layoutActions"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        <!-- Nút Poison Dart (loot_76) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnPoisonDart"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="🎯 Poison Dart"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-        <LinearLayout
-            android:id="@+id/layoutPlayer"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="30"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:paddingTop="12dp"
-            android:paddingBottom="4dp">
+        <!-- Nút Holy Hand Grenade (loot_28) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnHolyGrenade"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="⛪ Holy Grenade"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-            <TextView
-                android:id="@+id/tvPlayerName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Player"
-                android:textColor="#4FC3F7"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+        <!-- Nút Axe Throw (loot_21) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnAxeThrow"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="🪓 Throw Axe"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="6dp">
+        <!-- Nút Spetum Attack (loot_81) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnSpetum"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="🔱 Spetum"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-                <ImageView
-                    android:id="@+id/imgPlayer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="bottom|center_horizontal"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_launcher_foreground" />
+        <!-- Nút Undeath Potion (loot_44) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnUndeathPotion"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="Undeath Potion"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-                <com.example.ironhelmmobile.SlashView
-                    android:id="@+id/slashPlayer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone" />
-
-                <com.example.ironhelmmobile.DeathCrossView
-                    android:id="@+id/deathCrossPlayer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone" />
-            </FrameLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginTop="4dp">
-
-                <ProgressBar
-                    android:id="@+id/pbPlayerHp"
-                    style="@android:style/Widget.ProgressBar.Horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="12dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:max="100"
-                    android:progress="100"
-                    android:progressDrawable="@drawable/progress_hp_red" />
-
-                <TextView
-                    android:id="@+id/tvPlayerHp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="❤️ 15/15"
-                    android:textColor="#FF5555"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="4dp" />
-
-                <TextView
-                    android:id="@+id/tvPlayerEnergy"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⚡ 12"
-                    android:textColor="#FFD700"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="2dp" />
-
-                <TextView
-                    android:id="@+id/tvPlayerPoison"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="☠️ 0"
-                    android:textColor="#9C27B0"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layoutCenter"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="40"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingHorizontal="6dp">
-
-            <TextView
-                android:id="@+id/tvCombatTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⚔️ CHIẾN ĐẤU ⚔️"
-                android:textColor="#FFD700"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp" />
-
-            <ScrollView
-                android:id="@+id/scrollCombatLog"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="4dp"
-                android:background="#99000000"
-                android:padding="8dp">
-
-                <TextView
-                    android:id="@+id/tvCombatLog"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Chuẩn bị chiến đấu..."
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:lineSpacingExtra="3dp" />
-            </ScrollView>
-
-            <WebView
-                android:id="@+id/webViewDice"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:layout_marginBottom="12dp"
-                android:background="@android:color/transparent" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layoutMonster"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="30"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:paddingTop="12dp"
-            android:paddingBottom="4dp">
-
-            <TextView
-                android:id="@+id/tvMonsterName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Monster"
-                android:textColor="#FF5555"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="6dp">
-
-                <ImageView
-                    android:id="@+id/imgMonster"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="bottom|center_horizontal"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_launcher_foreground" />
-
-                <com.example.ironhelmmobile.SlashView
-                    android:id="@+id/slashMonster"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone" />
-
-                <com.example.ironhelmmobile.DeathCrossView
-                    android:id="@+id/deathCrossMonster"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone" />
-            </FrameLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginTop="4dp">
-
-                <ProgressBar
-                    android:id="@+id/pbMonsterHp"
-                    style="@android:style/Widget.ProgressBar.Horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="12dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:max="100"
-                    android:progress="100"
-                    android:progressDrawable="@drawable/progress_hp_red" />
-
-                <TextView
-                    android:id="@+id/tvMonsterHp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="❤️ 10/10"
-                    android:textColor="#FF5555"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="4dp" />
-
-                <TextView
-                    android:id="@+id/tvMonsterDamage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⚔️ DMG: 2"
-                    android:textColor="#FF8C00"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="2dp" />
-
-                <TextView
-                    android:id="@+id/tvMonsterWeakness"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🛡️ Weak: None"
-                    android:textColor="#AAAAAA"
-                    android:textSize="12sp"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
-
-        </LinearLayout>
+        <!-- Nút Magic Acorn (loot_73) — ẩn mặc định -->
+        <Button
+            android:id="@+id/btnMagicAcorn"
+            android:layout_width="100dp"
+            android:layout_height="36dp"
+            android:background="@drawable/button_common"
+            android:padding="0dp"
+            android:text="Magic Acorn"
+            android:textColor="#FFD700"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

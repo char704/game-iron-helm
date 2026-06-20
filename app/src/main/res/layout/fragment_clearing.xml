@@ -4,34 +4,162 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/clearing_background"
+    android:background="#1A1A1A"
     android:clickable="true"
     android:focusable="true"
     tools:context=".ClearingFragment">
 
-    <!-- Tiêu đề ở giữa màn hình -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <!-- ============ GUIDELINE chia đôi: Trái 40%, Phải 60% ============ -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="MÀN HÌNH BÃI TRỐNG"
-        android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4" />
+
+    <!-- ============ VÙNG BÊN TRÁI — Ảnh minh họa Plot (Thu nhỏ 2/3) ============ -->
+    <ImageView
+        android:id="@+id/imgPlotArt"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Plot Art"
+        android:scaleType="centerCrop"
+        android:src="@drawable/door_clearing"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Nút HOÀN THÀNH ở góc trên cùng bên phải -->
-    <Button
-        android:id="@+id/btnComplete"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="HOÀN THÀNH"
+    <!-- ============ VÙNG BÊN PHẢI — Cốt truyện & 2 Nút lựa chọn ============ -->
+
+    <!-- Nửa trên: Tiêu đề + Nội dung câu chuyện (ScrollView) -->
+    <ScrollView
+        android:id="@+id/scrollStory"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@+id/layoutChoices"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tiêu đề sự kiện (Data-Driven: set bằng code từ currentPlot.name) -->
+            <TextView
+                android:id="@+id/tvPlotName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Plot Event"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- Nội dung câu chuyện (Data-Driven: set bằng code từ currentPlot.description) -->
+            <TextView
+                android:id="@+id/tvPlotDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Description of the plot event..."
+                android:textColor="#CCCCCC"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Nửa dưới: 2 nút lựa chọn -->
+    <LinearLayout
+        android:id="@+id/layoutChoices"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical">
+
+        <!-- ═══ Nút 1: Lựa chọn 1 (Title + Subtitle từ bt1text / bt1cont) ═══ -->
+        <LinearLayout
+            android:id="@+id/btnPlotOption1"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:paddingStart="30dp">
+
+            <TextView
+                android:id="@+id/tvOption1Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Option 1"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvOption1Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Effect of option 1"
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- ═══ Nút 2: Lựa chọn 2 (Title + Subtitle từ bt2text / bt2cont) ═══ -->
+        <LinearLayout
+            android:id="@+id/btnPlotOption2"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:paddingStart="30dp">
+
+            <TextView
+                android:id="@+id/tvOption2Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Option 2"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvOption2Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Effect of option 2"
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -4,59 +4,167 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
+    android:background="@drawable/background_history"
     tools:context=".HistoryFragment">
 
-    <!-- Tiêu đề -->
+    <!-- ════════════════════════════════════════════
+         NÚT CLEAR — Góc trên bên trái
+         ════════════════════════════════════════════ -->
+    <Button
+        android:id="@+id/btnClearHistory"
+        android:layout_width="80dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/button_common2"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingHorizontal="16dp"
+        android:text="CLEAR"
+        android:textAlignment="viewStart"
+        android:textColor="#FFEB3B"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ════════════════════════════════════════════
+         NÚT CLOSE — Góc trên bên phải
+         ════════════════════════════════════════════ -->
+    <Button
+        android:id="@+id/btnCloseHistory"
+        android:layout_width="100dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/button_next"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingHorizontal="16dp"
+        android:text="CLOSE"
+        android:textAlignment="viewStart"
+        android:textColor="#FFEB3B"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ════════════════════════════════════════════
+         TIÊU ĐỀ + SUBTITLE
+         ════════════════════════════════════════════ -->
+
+    <!-- ════════════════════════════════════════════
+         TAB LAYOUT — HISTORY | LEADERBOARD
+         ════════════════════════════════════════════ -->
     <TextView
         android:id="@+id/tvHistoryTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="LỊCH SỬ HÀNH TRÌNH"
-        android:textColor="#FFB300"
-        android:textSize="24sp"
+        android:layout_marginTop="8dp"
+        android:text="JOURNEY HISTORY"
+        android:textColor="#FFD700"
+        android:textSize="28sp"
         android:textStyle="bold"
-        android:layout_marginTop="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnCloseHistory"
+        app:layout_constraintHorizontal_bias="0.692"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ScrollView chứa log lịch sử -->
-    <ScrollView
+    <TextView
+        android:id="@+id/tvHistorySubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Local match records"
+        android:textColor="#4FC3F7"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnCloseHistory"
+        app:layout_constraintHorizontal_bias="0.618"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvHistoryTitle" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutHistory"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="12dp"
-        android:paddingHorizontal="20dp"
-        app:layout_constraintBottom_toTopOf="@id/btnCloseHistory"
+        android:layout_height="40dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/background_line"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvHistoryTitle">
+        app:layout_constraintTop_toBottomOf="@id/tvHistorySubtitle"
+        app:layout_constraintWidth_max="400dp"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="#FFD700"
+        app:tabIndicatorHeight="3dp"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="#9C27B0"
+        app:tabTextColor="#F44336">
 
-        <TextView
-            android:id="@+id/tvHistoryLog"
-            android:layout_width="match_parent"
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="#CCCCCC"
-            android:textSize="13sp"
-            android:lineSpacingExtra="4dp" />
+            android:text="HISTORY" />
 
-    </ScrollView>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LEADERBOARD" />
 
-    <!-- Nút Đóng -->
-    <Button
-        android:id="@+id/btnCloseHistory"
-        android:layout_width="200dp"
-        android:layout_height="50dp"
-        android:layout_marginBottom="20dp"
-        android:text="ĐÓNG"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACHIEVEMENT" />
+
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- ════════════════════════════════════════════
+         TAB 0 — LOCAL HISTORY (bảng scoreboard)
+         ════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutHistory"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutHistory"
+        app:layout_constraintWidth_max="420dp" />
+
+    <!-- ════════════════════════════════════════════
+         TAB 1 — FIREBASE LEADERBOARD
+         ════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutLeaderboard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutHistory"
+        app:layout_constraintWidth_max="420dp" />
+
+    <!-- ════════════════════════════════════════════
+         TAB 2 — ACHIEVEMENT
+         ════════════════════════════════════════════ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAchievements"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingVertical="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutHistory"
+        app:layout_constraintWidth_max="420dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

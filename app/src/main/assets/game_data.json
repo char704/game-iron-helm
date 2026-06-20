@@ -8,8 +8,8 @@
       "energy": 11,
       "ration": 1,
       "gold": 3,
-      "trappings": ["trapp_07", "trapp_09"],
-      "skills": ["skill_01"],
+      "starting_items": ["loot_22", "loot_23"],
+      "skills": ["skill_06"],
       "weight_max": 10
     },
     {
@@ -20,8 +20,8 @@
       "energy": 10,
       "ration": 1,
       "gold": 3,
-      "trappings": ["trapp_06", "trapp_05"],
-      "skills": ["skill_02"],
+      "starting_items": ["loot_21", "loot_20"],
+      "skills": ["skill_01"],
       "weight_max": 11
     },
     {
@@ -32,8 +32,8 @@
       "energy": 12,
       "ration": 1,
       "gold": 3,
-      "trappings": ["trapp_12", "trapp_13"],
-      "skills": ["skill_03"],
+      "starting_items": ["loot_26", "loot_27"],
+      "skills": ["skill_02"],
       "weight_max": 9
     },
     {
@@ -44,10 +44,178 @@
       "energy": 12,
       "ration": 1,
       "gold": 2,
-      "trappings": ["trapp_04", "trapp_03"],
-      "skills": ["skill_06"],
+      "starting_items": ["loot_19", "loot_18"],
+      "skills": ["skill_03"],
+      "weight_max": 9
+    }, {
+      "id": "char_05",
+      "name": "Azra",
+      "image_name": "character_azra",
+      "hp": 13,
+      "energy": 12,
+      "ration": 2,
+      "gold": 4,
+      "starting_items": ["loot_81"],
+      "skills": ["skill_15"],
+      "weight_max": 12
+    },
+    {
+      "id": "char_06",
+      "name": "Azzlar",
+      "image_name": "character_azzlar",
+      "hp": 12,
+      "energy": 12,
+      "ration": 2,
+      "gold": 4,
+      "starting_items": ["loot_74"],
+      "skills": ["skill_19"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_07",
+      "name": "Brazwitz",
+      "image_name": "character_brazwitz",
+      "hp": 13,
+      "energy": 11,
+      "ration": 1,
+      "gold": 2,
+      "starting_items": ["loot_84", "loot_64"],
+      "skills": ["skill_20"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_08",
+      "name": "Eldra",
+      "image_name": "character_eldra",
+      "hp": 9,
+      "energy": 14,
+      "ration": 1,
+      "gold": 3,
+      "starting_items": ["loot_79", "loot_20"],
+      "skills": ["skill_17"],
+      "weight_max": 8
+    },
+    {
+      "id": "char_09",
+      "name": "Grimmly",
+      "image_name": "character_grimmly",
+      "hp": 14,
+      "energy": 10,
+      "ration": 2,
+      "gold": 7,
+      "starting_items": ["loot_75", "loot_68"],
+      "skills": ["skill_14"],
+      "weight_max": 9
+    },
+    {
+      "id": "char_10",
+      "name": "Grimwald",
+      "image_name": "character_grimwald",
+      "hp": 15,
+      "energy": 11,
+      "ration": 1,
+      "gold": 2,
+      "starting_items": ["loot_09"],
+      "skills": ["skill_12","skill_09"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_11",
+      "name": "Kiln-Olma",
+      "image_name": "character_kiln_olma",
+      "hp": 20,
+      "energy": 6,
+      "ration": 2,
+      "gold": 2,
+      "starting_items": ["loot_63"],
+      "skills": ["skill_18"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_12",
+      "name": "Mizlak the Beggar",
+      "image_name": "character_mizlakthebeggar",
+      "hp": 9,
+      "energy": 10,
+      "ration": 0,
+      "gold": 1,
+      "starting_items": ["loot_65","loot_69"],
+      "skills": [],
+      "weight_max":16
+    },
+    {
+      "id": "char_13",
+      "name": "Nanoc the Barbarian",
+      "image_name": "character_nanocthebarbarian",
+      "hp": 18,
+      "energy": 12,
+      "ration": 1,
+      "gold": 3,
+      "starting_items": ["loot_66"],
+      "skills": ["skill_01"],
+      "weight_max": 8
+    },
+    {
+      "id": "char_14",
+      "name": "Ozzlo",
+      "image_name": "character_ozzlo",
+      "hp": 17,
+      "energy": 10,
+      "ration": 1,
+      "gold": 2,
+      "starting_items": ["loot_60"],
+      "skills": ["skill_13"],
+      "weight_max": 12
+    },
+    {
+      "id": "char_15",
+      "name": "Qara",
+      "image_name": "character_qara",
+      "hp": 13,
+      "energy": 11,
+      "ration": 4,
+      "gold": 4,
+      "starting_items": ["loot_59"],
+      "skills": ["skill_16"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_16",
+      "name": "Skral",
+      "image_name": "character_skral",
+      "hp": 15,
+      "energy": 10,
+      "ration": 2,
+      "gold": 3,
+      "starting_items": ["loot_82", "loot_25"],
+      "skills": ["skill_21"],
+      "weight_max": 11
+    },
+    {
+      "id": "char_17",
+      "name": "Uln-Rolk",
+      "image_name": "character_uln_rolk",
+      "hp": 15,
+      "energy": 11,
+      "ration": 1,
+      "gold": 3,
+      "starting_items": ["loot_25"],
+      "skills": ["skill_04"],
+      "weight_max": 10
+    },
+    {
+      "id": "char_18",
+      "name": "Grubrot",
+      "image_name": "character_grubrot",
+      "hp": 13,
+      "energy": 18,
+      "ration": 1,
+      "gold": 3,
+      "starting_items": ["loot_79","loot_23"],
+      "skills": ["skill_02"],
       "weight_max": 8
     }
+
   ],
   "monsters": [
     {
@@ -59,21 +227,11 @@
       "reward_type": 1,
       "loot_gold": 1,
       "exp": 1,
-      "weakness": "ice"
+      "weakness": "ice",
+      "eff_1": "You may avoid this conflict by spending 1 gold. \nWhen you take damage from a Goblin, you lose 1 gold."
     },
     {
       "id": "mon_02",
-      "name": "Goblin",
-      "image_name": "enemy_goblin",
-      "hp": 2,
-      "base_damage": 1,
-      "reward_type": 1,
-      "loot_gold": 1,
-      "exp": 1,
-      "weakness": "ice"
-    },
-    {
-      "id": "mon_03",
       "name": "Orc Warrior",
       "image_name": "enemy_orcwarrior",
       "hp": 5,
@@ -81,10 +239,11 @@
       "reward_type": 1,
       "loot_gold": 1,
       "exp": 1,
-      "weakness": "fire"
+      "weakness": "fire",
+      "eff_1": "You may avoid this conflict by spending 2 gold."
     },
     {
-      "id": "mon_04",
+      "id": "mon_03",
       "name": "Undead Warrior",
       "image_name": "enemy_undeadwarrior",
       "hp": 5,
@@ -92,21 +251,23 @@
       "reward_type": 1,
       "loot_gold": 1,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "undead",
+      "eff_1": "When taking initial damage, you lose 1 blessing."
     },
     {
-      "id": "mon_05",
-      "name": "Cave Troll",
-      "image_name": "enemy_cavetroll",
+      "id": "mon_04",
+      "name": "Ice Troll",
+      "image_name": "enemy_icetroll",
       "hp": 8,
       "base_damage": 4,
       "reward_type": 2,
       "loot_gold": 1,
-      "exp": 1,
-      "weakness": "fire"
+      "exp": 2,
+      "weakness": "fire",
+      "eff_1": "You may avoid this conflict by spending 3 gold. When defeated, gain +1 additional XP."
     },
     {
-      "id": "mon_06",
+      "id": "mon_05",
       "name": "Wraith",
       "image_name": "enemy_wraith",
       "hp": 7,
@@ -114,32 +275,23 @@
       "reward_type": 2,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "undead",
+      "eff_1": "Both initial damage and counterstrikes steal 1 blessing from you."
+    },
+    {
+      "id": "mon_06",
+      "name": "Flying Snake",
+      "image_name": "enemy_flyingsnake",
+      "hp": 3,
+      "base_damage": 1,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "When taking initial damage, you gain 1 poison."
     },
     {
       "id": "mon_07",
-      "name": "Flying Snake",
-      "image_name": "enemy_flyingsnake",
-      "hp": 3,
-      "base_damage": 1,
-      "reward_type": 0,
-      "loot_gold": 0,
-      "exp": 1,
-      "weakness": "ice"
-    },
-    {
-      "id": "mon_08",
-      "name": "Flying Snake",
-      "image_name": "enemy_flyingsnake",
-      "hp": 3,
-      "base_damage": 1,
-      "reward_type": 0,
-      "loot_gold": 0,
-      "exp": 1,
-      "weakness": "ice"
-    },
-    {
-      "id": "mon_09",
       "name": "Consuming Mass",
       "image_name": "enemy_consumingmass",
       "hp": 7,
@@ -147,10 +299,11 @@
       "reward_type": 2,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "ice"
+      "weakness": "ice",
+      "eff_1": "If you miss an attack against this enemy, you lose your primary item."
     },
     {
-      "id": "mon_10",
+      "id": "mon_08",
       "name": "Fishman",
       "image_name": "enemy_fishman",
       "hp": 6,
@@ -158,94 +311,417 @@
       "reward_type": 1,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "ice"
+      "weakness": "ice",
+      "eff_1": "When you defeat this enemy, you gain 1 ration.Fish yummy."
+    },
+    {
+      "id": "mon_09",
+      "name": "Skinkling",
+      "image_name": "enemy_skinkling",
+      "hp": 1,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "If the Skinkling successfully hits you, you gain 1 poison."
+    },
+    {
+      "id": "mon_10",
+      "name": "Undead Archer",
+      "image_name": "enemy_undeadarcher",
+      "hp": 4,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "You cannot reduce damage from initial damage."
     },
     {
       "id": "mon_11",
-      "name": "Skinkling",
-      "image_name": "enemy_skinkling",
-      "hp": 1,
-      "base_damage": 0,
+      "name": "Wolf",
+      "image_name": "enemy_wolf",
+      "hp": 3,
+      "base_damage": 2,
       "reward_type": 1,
-      "loot_gold": 1,
+      "loot_gold": 0,
       "exp": 1,
-      "weakness": "fire"
+      "weakness": "fire",
+      "eff_1": "You may avoid this conflict by spending 1 ration. If you do, you gain 1 morality."
     },
     {
       "id": "mon_12",
-      "name": "Skinkling",
-      "image_name": "enemy_skinkling",
-      "hp": 1,
+      "name": "Zombie",
+      "image_name": "enemy_zombie",
+      "hp": 2,
       "base_damage": 0,
       "reward_type": 1,
-      "loot_gold": 1,
+      "loot_gold": 0,
       "exp": 1,
-      "weakness": "fire"
+      "weakness": "undead",
+      "eff_1": "Zombies do not deal initial damage. You always attack first."
     },
     {
       "id": "mon_13",
-      "name": "Undead Archer",
-      "image_name": "enemy_undeadarcher",
+      "name": "Assassin",
+      "image_name": "enemy_assassin",
       "hp": 4,
-      "base_damage": 2,
+      "base_damage": 1,
       "reward_type": 1,
       "loot_gold": 1,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "fire",
+      "eff_1": "If revealed by an ambush while unrevealed, the Assassin deals double initial damage."
     },
     {
       "id": "mon_14",
-      "name": "Undead Archer",
-      "image_name": "enemy_undeadarcher",
+      "name": "Blink",
+      "image_name": "enemy_blink",
+      "hp": 7,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "When you defeat this enemy, you gain 1 curse."
+    },
+    {
+      "id": "mon_15",
+      "name": "Blizzling",
+      "image_name": "enemy_blizzling",
+      "hp": 5,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "If this enemy deals 3 or more damage, you gain 1 poison."
+    },
+    {
+      "id": "mon_16",
+      "name": "Bone Lord",
+      "image_name": "enemy_bonelord",
+      "hp": 11,
+      "base_damage": 3,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When defeated, you gain blessings equal to your current morality."
+    },
+    {
+      "id": "mon_17",
+      "name": "Death Seer",
+      "image_name": "enemy_deathseer",
+      "hp": 7,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "Potions deal no damage to this enemy."
+    },
+    {
+      "id": "mon_18",
+      "name": "Embermander",
+      "image_name": "enemy_embermander",
+      "hp": 6,
+      "base_damage": 3,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "Each time you deal damage to this enemy, you take 1 damage."
+    },
+    {
+      "id": "mon_19",
+      "name": "Emberwasp",
+      "image_name": "enemy_emberwasp",
+      "hp": 3,
+      "base_damage": 0,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "This enemy does not deal damage. If it hits, you gain 1 poison and lose 1 energy."
+    },
+    {
+      "id": "mon_20",
+      "name": "Fire Bat",
+      "image_name": "enemy_firebat",
       "hp": 4,
+      "base_damage": 1,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "If this enemy successfully counterstrikes, you gain 2 poison."
+    },
+    {
+      "id": "mon_21",
+      "name": "Fire Troll",
+      "image_name": "enemy_firetroll",
+      "hp": 10,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 2,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "You may avoid this conflict by spending 2 ration. This enemy cannot take more than 4 damage per round."
+    },
+    {
+      "id": "mon_22",
+      "name": "Floating Skull",
+      "image_name": "enemy_floatingskull",
+      "hp": 5,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When you defeat this enemy, you gain 1 morality."
+    },
+    {
+      "id": "mon_23",
+      "name": "Frost Mimic",
+      "image_name": "enemy_frostmimic",
+      "hp": 9,
+      "base_damage": 3,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "You may avoid this conflict by spending 2 ration. If defeated, gain 1 potion."
+    },
+    {
+      "id": "mon_24",
+      "name": "Fungal Horror",
+      "image_name": "enemy_fungalhorror",
+      "hp": 6,
+      "base_damage": 3,
+      "reward_type": 0,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When performing an attack action (1 die), you gain 1 poison."
+    },
+    {
+      "id": "mon_25",
+      "name": "Giant Spider",
+      "image_name": "enemy_giantspider",
+      "hp": 6,
+      "base_damage": 2,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "Each time it hits you, your next attack costs +1 energy."
+    },
+    {
+      "id": "mon_26",
+      "name": "Grunkle",
+      "image_name": "enemy_grunkle",
+      "hp": 3,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "You cannot reroll any dice during this combat."
+    },
+    {
+      "id": "mon_27",
+      "name": "Ice Cube",
+      "image_name": "enemy_icecube",
+      "hp": 8,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "If it rolls 0 damage (no 5 or 6), it instead deals 3 damage."
+    },
+    {
+      "id": "mon_28",
+      "name": "Lizardkin",
+      "image_name": "enemy_lizardkin",
+      "hp": 6,
       "base_damage": 2,
       "reward_type": 1,
       "loot_gold": 1,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "ice",
+      "eff_1": "If this enemy deals damage, you lose 1 energy."
     },
     {
-      "id": "mon_15",
-      "name": "Wolf",
-      "image_name": "enemy_wolf",
-      "hp": 3,
+      "id": "mon_29",
+      "name": "Mimic",
+      "image_name": "enemy_mimic",
+      "hp": 6,
+      "base_damage": 2,
+      "reward_type": 0,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "You may avoid this conflict by spending 1 ration. If defeated, gain 1 potion."
+    },
+    {
+      "id": "mon_30",
+      "name": "Morlock",
+      "image_name": "enemy_morlock",
+      "hp": 5,
       "base_damage": 2,
       "reward_type": 1,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "fire"
-    },{
-      "id": "mon_16",
-      "name": "Wolf",
-      "image_name": "enemy_wolf",
-      "hp": 3,
+      "weakness": "fire",
+      "eff_1": "If you have a torch or lamp, this enemy’s HP becomes 1 before combat begins."
+    },
+    {
+      "id": "mon_31",
+      "name": "Possessed",
+      "image_name": "enemy_possessed",
+      "hp": 7,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "This enemy does not deal damage. If it hits, you lose 1 max HP instead."
+    },
+    {
+      "id": "mon_32",
+      "name": "Sentinel",
+      "image_name": "enemy_sentinel",
+      "hp": 8,
+      "base_damage": 3,
+      "reward_type": 1,
+      "loot_gold": 2,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "Each time you take damage from this enemy, you lose 1 max HP."
+    },
+    {
+      "id": "mon_33",
+      "name": "Tainted Priest",
+      "image_name": "enemy_taintedpriest",
+      "hp": 7,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "This enemy deals additional initial damage equal to your number of blessings."
+    },
+    {
+      "id": "mon_34",
+      "name": "Tainted Warrior",
+      "image_name": "enemy_taintedwarrior",
+      "hp": 6,
       "base_damage": 2,
       "reward_type": 1,
-      "loot_gold": 0,
+      "loot_gold": 1,
       "exp": 1,
-      "weakness": "fire"
+      "weakness": "undead",
+      "eff_1": "You may spend 1 blessing to avoid this conflict. If defeated, gain 1 blessing."
     },
     {
-      "id": "mon_17",
-      "name": "Zombie",
-      "image_name": "enemy_zombie",
-      "hp": 2,
-      "base_damage": 0,
+      "id": "mon_35",
+      "name": "Umruss",
+      "image_name": "enemy_umruss",
+      "hp": 8,
+      "base_damage": 2,
       "reward_type": 1,
-      "loot_gold": 0,
+      "loot_gold": 1,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "fire",
+      "eff_1": "If you reroll while rolling 2 dice, you gain 1 poison."
     },
     {
-      "id": "mon_18",
-      "name": "Zombie",
-      "image_name": "enemy_zombie",
-      "hp": 2,
-      "base_damage": 0,
+      "id": "mon_36",
+      "name": "Unblessed",
+      "image_name": "enemy_unblessed",
+      "hp": 9,
+      "base_damage": 2,
       "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When defeated, you gain 1 blessing and 1 morality."
+    },
+    {
+      "id": "mon_37",
+      "name": "Undead Mimic",
+      "image_name": "enemy_undeadmimic",
+      "hp": 11,
+      "base_damage": 2,
+      "reward_type": 0,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "undead",
+      "eff_1": "You may avoid this conflict by spending 1 blessing. If defeated, gain 1 potion."
+    },
+    {
+      "id": "mon_38",
+      "name": "Cave Troll",
+      "image_name": "enemy_cavetroll",
+      "hp": 8,
+      "base_damage": 5,
+      "reward_type": 2,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "This enemy has 5 base damage. You may avoid this conflict by spending 3 rations."
+    },
+    {
+      "id": "mon_39",
+      "name": "Octahedron",
+      "image_name": "enemy_octahedron",
+      "hp": 8,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "Fire",
+      "eff_1": "If you deal 1 or less damage, it explodes and deals 7 damage. Combat ends with no rewards."
+    },
+    {
+      "id": "mon_40",
+      "name": "Grey Ooze",
+      "image_name": "enemy_greyooze",
+      "hp": 11,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "This enemy takes 1 less damage from attacks. When it hits, you lose 1 energy."
+    },
+    {
+      "id": "mon_41",
+      "name": "Mummy",
+      "image_name": "enemy_mummy",
+      "hp": 5,
+      "base_damage": 1,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When hit, you lose 1 ration. If you cannot, lose 1 health instead."
+    },
+
+    {
+      "id": "mon_42",
+      "name": "Poison Cube",
+      "image_name": "enemy_poisoncube",
+      "hp": 8,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "At the start of each turn, both you and this enemy lose 1 health."
     }
   ],
   "doors": [
@@ -329,7 +805,7 @@
     {
       "id": "door_12",
       "name": "Mushroom Grove",
-      "image_name": "door_musbroomgrove",
+      "image_name": "door_mushroomgrove",
       "eff_1": "You have located a grove of young mushrooms.",
       "eff_2": "You find yourself standing in a grove of ripe mushrooms."
     },
@@ -349,159 +825,45 @@
     },
     {
       "id": "door_15",
-      "name": "Clearing",
-      "image_name": "door_clearing",
-      "eff_1": "Anything can happen in a clearing...",
-      "eff_2": "Anything can happen in a clearing..."
-    },
-    {
-      "id": "door_16",
       "name": "Altar",
       "image_name": "door_altar",
       "eff_1": "Sometimes a sanctuary is found in the least expected place. You drop at the altar and pray for _______?",
       "eff_2": "Sometimes a sanctuary is found in the least expected place. You drop at the altar and pray for _______?"
     },
     {
-      "id": "door_17",
+      "id": "door_16",
       "name": "Mystical Fountain",
       "image_name": "door_mysticalfountain",
       "eff_1": "Before you stands a grand fountain. You are drawn to it by a potent allure. Your eyes wide open, you cup your hand and ladle the warm liquid to your lips...",
       "eff_2": "Before you stands a grand fountain. You are drawn to it by a potent allure. Your eyes wide open, you cup your hand and ladle the warm liquid to your lips..."
     },
     {
-      "id": "door_18",
+      "id": "door_17",
       "name": "Archangel",
       "image_name": "door_archangel",
       "eff_1": "A flash of holy light causes you to freeze. When the brightness fades you see the form of a woman with large wings. She has come to judge your deeds. Check your placement on the morality tracker and refer to the chart below.",
       "eff_2": "A flash of holy light causes you to freeze. When the brightness fades you see the form of a woman with large wings. She has come to judge your deeds. Check your placement on the morality tracker and refer to the chart below."
-    }
-  ],
-  "trappings": [
-    {
-      "id": "trapp_01",
-      "name": "Shield",
-      "image_name": "trapping_shield",
-      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
-      "slot": "Off hand",
-      "price": 4,
-      "weight": 3
     },
     {
-      "id": "trapp_02",
-      "name": "Circlet",
-      "image_name": "trapping_circlet",
-      "eff_1": "Gain an additional 2 health when you drink a health potion.",
-      "slot": "Head",
-      "price": 3,
-      "weight": 1
+      "id": "door_18",
+      "name": "Clearing",
+      "image_name": "door_clearing",
+      "eff_1": "Anything can happen in a clearing...",
+      "eff_2": "Anything can happen in a clearing..."
     },
     {
-      "id": "trapp_03",
-      "name": "Leather Armor",
-      "image_name": "trapping_leatberarmor",
-      "eff_1": "Subtract 1 when taking initial damage.",
-      "slot": "Body",
-      "price": 3,
-      "weight": 2
+      "id": "door_19",
+      "name": "Clearing",
+      "image_name": "door_clearing",
+      "eff_1": "Anything can happen in a clearing...",
+      "eff_2": "Anything can happen in a clearing..."
     },
     {
-      "id": "trapp_04",
-      "name": "Short Bow",
-      "image_name": "trapping_shortbow",
-      "eff_1": "Deal 2 damage to your foe before taking initial damage. You must re-roll die results of 6.",
-      "slot": "Two hand",
-      "price": 3,
-      "weight": 1
-    },
-    {
-      "id": "trapp_05",
-      "name": "Torch",
-      "image_name": "trapping_torch",
-      "eff_1": "You may discard this card to reveal both dungeon cards and then choose one to resolve.",
-      "slot": "Accessories",
-      "price": 1,
-      "weight": 1
-    },
-    {
-      "id": "trapp_06",
-      "name": "Axe",
-      "image_name": "trapping_axe",
-      "eff_1": "You may discard this card to deal 3d6 damage without spending any energy.",
-      "slot": "Primary hand",
-      "price": 2,
-      "weight": 2
-    },
-    {
-      "id": "trapp_07",
-      "name": "Buckler",
-      "image_name": "trapping_buckler",
-      "eff_1": "Subtract 1 from initial damage. If you suffer a single hit of 4 or more damage, your buckler breaks.",
-      "slot": "Off hand",
-      "price": 2,
-      "weight": 1
-    },
-    {
-      "id": "trapp_08",
-      "name": "Dagger",
-      "image_name": "trapping_dagger",
-      "eff_1": "You must re-roll die results of 6 when a dagger is used as a primary weapon.",
-      "slot": "Primary hand",
-      "price": 2,
-      "weight": 1
-    },
-    {
-      "id": "trapp_09",
-      "name": "Robes",
-      "image_name": "trapping_robes",
-      "eff_1": "You may avoid 1 skirmish pẻ level.",
-      "slot": "Body",
-      "price": 2,
-      "weight": 1
-    },
-    {
-      "id": "trapp_10",
-      "name": "Rations",
-      "image_name": "trapping_rations",
-      "eff_1": "Discard immediately and gain 2 additional rations.",
-      "slot": "Accessories",
-      "price": 1,
-      "weight": 0
-    },
-    {
-      "id": "trapp_11",
-      "name": "Mace",
-      "image_name": "trapping_mace",
-      "eff_1": "When fighting an undead enemy you may re-roll die results of 1 and 2.",
-      "slot": "Primary hand",
-      "price": 3,
-      "weight": 2
-    },
-    {
-      "id": "trapp_12",
-      "name": "Wooden Staff",
-      "image_name": "trapping_woodenstaff",
-      "eff_1": "Add an additional 3 damage to all potion attacks.",
-      "slot": "Two hand",
-      "price": 3,
-      "weight": 1
-    },
-    {
-      "id": "trapp_13",
-      "name": "Door Wedge",
-      "image_name": "trapping_doorwedge",
-      "eff_1": "Discard to avoid an ambush or a skirmish.",
-      "slot": "Accessories",
-      "price": 1,
-      "weight": 1
-    },
-    {
-      "id": "trapp_14",
-      "name": "Iron Helm",
-      "image_name": "trapping_ironhelm",
-      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
-      "slot": "Head",
-      "price": 4,
-      "weight": 2
+      "id": "door_20",
+      "name": "Clearing",
+      "image_name": "door_clearing",
+      "eff_1": "Anything can happen in a clearing...",
+      "eff_2": "Anything can happen in a clearing..."
     }
   ],
   "loots": [
@@ -509,7 +871,7 @@
       "id": "loot_01",
       "name": "Cinder Blade",
       "image_name": "loot_cinderblade",
-      "eff_1": "Attack results of 6 deal 7 damage. +3 to the sum of your attack roll vs enemies weak to fire.",
+      "eff_1": "Your attack rolls deal +3 damage against enemies weak to Fire.",
       "slot": "Primary hand",
       "price": 5,
       "weight": 2
@@ -518,7 +880,7 @@
       "id": "loot_02",
       "name": "War Hammer",
       "image_name": "loot_warhammer",
-      "eff_1": "+3 to the sum of your attack roll vs undead enemies.",
+      "eff_1": "Your attack rolls deal +4 damage against Undead enemies.",
       "slot": "Two hand",
       "price": 5,
       "weight": 3
@@ -527,7 +889,7 @@
       "id": "loot_03",
       "name": "Elven Bow",
       "image_name": "loot_elvenbow",
-      "eff_1": "Dead 2 damage to your foe before taking initial damage.",
+      "eff_1": "Before taking initial damage, deal 4 damage to your enemy.",
       "slot": "Two hand",
       "price": 5,
       "weight": 2
@@ -536,7 +898,7 @@
       "id": "loot_04",
       "name": "Long Sword",
       "image_name": "loot_longsword",
-      "eff_1": "Die results of 6 dead an extra point of damage.",
+      "eff_1": "When rolling 1 die, results of 4–6 deal +1 additional damage.",
       "slot": "Primary hand",
       "price": 4,
       "weight": 2
@@ -545,7 +907,7 @@
       "id": "loot_05",
       "name": "Dagger",
       "image_name": "loot_dagger",
-      "eff_1": "You must re-roll die results of 6 when a dagger is used as a primary weapon.",
+      "eff_1": "Each time you take 2 or more damage, deal 1 damage to the enemy.",
       "slot": "Primary hand",
       "price": 2,
       "weight": 1
@@ -554,67 +916,58 @@
       "id": "loot_06",
       "name": "Magic Ring",
       "image_name": "loot_magicring",
-      "eff_1": "Once per dungeon level you may avoid an ambush.",
+      "eff_1": "You may avoid 1 ambush per dungeon level.",
       "slot": "Accessories",
       "price": 3,
       "weight": 1
     },
     {
       "id": "loot_07",
-      "name": "Health Potion",
-      "image_name": "loot_healthpotion",
-      "eff_1": "You may discard this card to gain 4 health.",
-      "slot": "Accessories",
-      "price": 1,
-      "weight": 1
-    },
-    {
-      "id": "loot_08",
       "name": "Scale Armor",
       "image_name": "loot_scalearmor",
-      "eff_1": "Subtract 2 from initial damage and counterstrikes.\nCannot use the Conceal or Shadow skill.",
+      "eff_1": "Reduce initial damage and counterstrike by 2. \n You cannot use Conceal or Shadow skill.",
       "slot": "Body",
       "price": 5,
       "weight": 3
     },
     {
-      "id": "loot_09",
+      "id": "loot_08",
       "name": "Shield",
       "image_name": "loot_shield",
-      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "eff_1": "Reduce both initial damage and counterstrike by 1.",
       "slot": "Off hand",
       "price": 4,
       "weight": 3
     },
     {
-      "id": "loot_10",
+      "id": "loot_09",
       "name": "Iron Helm",
       "image_name": "loot_ironhelm",
-      "eff_1": "Subtract 1 from both initial damage and counterstrikes.",
+      "eff_1": "Reduce both initial damage and counterstrike by 1.",
       "slot": "Head",
       "price": 4,
       "weight": 2
     },
     {
-      "id": "loot_11",
+      "id": "loot_10",
       "name": "Ice Back",
       "image_name": "loot_iceback",
-      "eff_1": "You may discard this card to deal 3d6 damage, while spending zero energy. +3 to the sum of your attack roll vs ememies weak to frost.",
+      "eff_1": "Your attack rolls deal +3 damage against enemies weak to Ice.",
       "slot": "Primary hand",
       "price": 5,
       "weight": 2
     },
     {
-      "id": "loot_12",
+      "id": "loot_11",
       "name": "Lamp",
       "image_name": "loot_lamp",
-      "eff_1": "Once per dungeon level you may reveal both dungeon cards and choose one.",
+      "eff_1": "Each time you avoid combat, gain 1 morality.",
       "slot": "Accessories",
       "price": 3,
       "weight": 1
     },
     {
-      "id": "loot_13",
+      "id": "loot_12",
       "name": "Explorer's Map",
       "image_name": "loot_explorer_smap",
       "eff_1": "Lose 1 less ration when lost in the labyrinth.",
@@ -623,49 +976,742 @@
       "weight": 1
     },
     {
-      "id": "loot_14",
+      "id": "loot_13",
       "name": "Cookbook",
       "image_name": "loot_cookbook",
-      "eff_1": "Gain 1 extra energy when you eat a ration at a campsite.",
+      "eff_1": "When eating a ration at camp, gain +2 additional energy.",
       "slot": "Accessories",
       "price": 3,
       "weight": 1
     },
     {
-      "id": "loot_15",
+      "id": "loot_14",
       "name": "Field Guide",
       "image_name": "loot_fieldguide",
-      "eff_1": "Gain an additional ration whenever you enter the mushroom grove.",
+      "eff_1": "Each time you enter a mushroom grove, gain +1 additional ration.",
       "slot": "Accessories",
       "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_15",
+      "name": "Ration",
+      "image_name": "loot_ration",
+      "eff_1": "Discard this card to gain +1 max health.",
+      "slot": "Accessories",
+      "price": 1,
       "weight": 1
     },
     {
       "id": "loot_16",
       "name": "Ration",
       "image_name": "loot_ration",
-      "eff_1": "You may discard this card to regain 2 energy.",
+      "eff_1": "Discard this card to gain +1 max health.",
       "slot": "Accessories",
       "price": 1,
       "weight": 1
     },
     {
       "id": "loot_17",
-      "name": "Ration",
-      "image_name": "loot_ration",
-      "eff_1": "You may discard this card to regain 2 energy.",
+      "name": "Circlet",
+      "image_name": "loot_circlet",
+      "eff_1": "When drinking a health potion, gain +2 additional health.",
+      "slot": "Head",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_18",
+      "name": "Leather Armor",
+      "image_name": "loot_leatherarmor",
+      "eff_1": "Reduce initial damage by 2.",
+      "slot": "Body",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_19",
+      "name": "Short Bow",
+      "image_name": "loot_shortbow",
+      "eff_1": "Deal 4 damage before initial damage. When rolling 1 die, you must reroll results of 5–6.",
+      "slot": "Two hand",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_20",
+      "name": "Torch",
+      "image_name": "loot_torch",
+      "eff_1": "When gaining 2 or more curse, gain only 1 curse instead.",
       "slot": "Accessories",
       "price": 1,
       "weight": 1
     },
     {
-      "id": "loot_18",
-      "name": "Mimic",
-      "image_name": "loot_mimic",
-      "eff_1": "Treasure chest....",
-      "slot": "misc",
+      "id": "loot_21",
+      "name": "Axe",
+      "image_name": "loot_axe",
+      "eff_1": "Discard this card to deal 2d6 damage without spending energy.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 2
+    },
+    {
+      "id": "loot_22",
+      "name": "Buckler",
+      "image_name": "loot_buckler",
+      "eff_1": "Reduce both initial damage and counterstrike by 1. If you take a single hit of 4 or more damage, it breaks.",
+      "slot": "Off hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_23",
+      "name": "Robes",
+      "image_name": "loot_robes",
+      "eff_1": "You may avoid 1 skirmish per dungeon level.",
+      "slot": "Body",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_24",
+      "name": "Ration",
+      "image_name": "loot_ration",
+      "eff_1": "Discard this card to gain +1 max health.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_25",
+      "name": "Mace",
+      "image_name": "loot_mace",
+      "eff_1": "Against Undead enemies, reroll results of 1–3 when rolling 1 die.",
+      "slot": "Primary hand",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_26",
+      "name": "Wooden Staff",
+      "image_name": "loot_woodenstaff",
+      "eff_1": "Potions used for attack deal +3 additional damage.",
+      "slot": "Two hand",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_27",
+      "name": "Door Wedge",
+      "image_name": "loot_doorwedge",
+      "eff_1": "Discard to avoid an ambush or skirmish.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_28",
+      "name": "Holy Hand Grenade",
+      "image_name": "loot_holyhandgrenade",
+      "eff_1": "Discard to deal 8 damage to an Undead enemy.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_29",
+      "name": "Keepsake",
+      "image_name": "loot_keepsake",
+      "eff_1": "While in your inventory, you gain +2 morality.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_30",
+      "name": "Lucky Charm",
+      "image_name": "loot_luckycharm",
+      "eff_1": "When gaining loot rewards, you have a 25% chance to gain 1 gold.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_31",
+      "name": "Madman's Helm",
+      "image_name": "loot_madman_shelm",
+      "eff_1": "Reduce initial damage by 1 and increase your attack damage by 1.",
+      "slot": "Head",
+      "price": 5,
+      "weight": 2
+    },
+    {
+      "id": "loot_32",
+      "name": "Mask of Mizlak",
+      "image_name": "loot_maskofmizlak",
+      "eff_1": "You may avoid conflicts with Undead enemies that have 7 or more base HP.",
+      "slot": "Head",
+      "price": 4,
+      "weight": 1
+    },
+    {
+      "id": "loot_33",
+      "name": "Mizlak's Journal",
+      "image_name": "loot_mizlak_sjournal",
+      "eff_1": "Bosses start combat with -5 HP and -1 base damage.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_34",
+      "name": "Mizlak's Stash",
+      "image_name": "loot_mizlak_sstash",
+      "eff_1": "When defeating an enemy with a weakness: \nIce → gain 1 gold; \nFire → heal 1 HP; \nUndead → gain 1 poison.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 0
+    },
+    {
+      "id": "loot_35",
+      "name": "Mortar and Pestle",
+      "image_name": "loot_mortar_and_pestle",
+      "eff_1": "When drinking a health potion, gain +1 additional health. When using a potion to attack, deal +2 additional damage.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_36",
+      "name": "Morthal's Orb",
+      "image_name": "loot_morthal_sorb",
+      "eff_1": "While your current health is 5 or less, your attacks deal +2 damage.",
+      "slot": "Accessories",
+      "price": 4,
+      "weight": 2
+    },
+    {
+      "id": "loot_37",
+      "name": "Olum's Shelter",
+      "image_name": "loot_olum_sshelter",
+      "eff_1": "Reduce both initial damage and counterstrikes by 1. Against enemies weak to Ice, reduce an additional 1 damage.",
+      "slot": "Off hand",
+      "price": 5,
+      "weight": 3
+    },
+    {
+      "id": "loot_38",
+      "name": "Olum's Slayer",
+      "image_name": "loot_olum_sslayer",
+      "eff_1": "When rolling 1 die, results of 5–6 deal +3 additional damage and you heal 2 health.",
+      "slot": "Primary hand",
+      "price": 7,
+      "weight": 2
+    },
+    {
+      "id": "loot_39",
+      "name": "Seer's Blade",
+      "image_name": "loot_seer_sblade",
+      "eff_1": "Your attacks gain +1 damage for each blessing you have (maximum +3).",
+      "slot": "Primary hand",
+      "price": 5,
+      "weight": 1
+    },
+    {
+      "id": "loot_40",
+      "name": "Shield of Draining",
+      "image_name": "loot_shieldofdraining",
+      "eff_1": "Once per dungeon level, you may block all initial damage and gain 5 health.",
+      "slot": "Off hand",
+      "price": 6,
+      "weight": 2
+    },
+    {
+      "id": "loot_41",
+      "name": "Shuriken",
+      "image_name": "loot_shuriken",
+      "eff_1": "Before taking initial damage, you may discard this card to deal d6 damage to the enemy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_42",
+      "name": "Talhoffer Buckler",
+      "image_name": "loot_talhofferbuckler",
+      "eff_1": "Reduce initial damage by 1 and gain +1 damage to your total attack roll.",
+      "slot": "Off hand",
+      "price": 4,
+      "weight": 2
+    },
+    {
+      "id": "loot_43",
+      "name": "Troll Dung",
+      "image_name": "loot_trolldung",
+      "eff_1": "This item has no effect.",
+      "slot": "Accessories",
+      "price": 0,
+      "weight": 1
+    },
+    {
+      "id": "loot_44",
+      "name": "Undeath Potion",
+      "image_name": "loot_undeathpotion",
+      "eff_1": "Discard this card to change an enemy’s weakness to Undead.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_45",
+      "name": "Whip",
+      "image_name": "loot_whip",
+      "eff_1": "When rolling 2 dice, if you miss, you still deal 2 damage and immediately reroll to attack again.",
+      "slot": "Primary hand",
+      "price": 5,
+      "weight": 1
+    },
+    {
+      "id": "loot_46",
+      "name": "Wrenna's Remedy",
+      "image_name": "loot_wrenna_sremedy",
+      "eff_1": "Discard to gain 4 health and 2 energy, then gain 1 poison.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_47",
+      "name": "Zogar's Signer",
+      "image_name": "loot_zogar_ssigner",
+      "eff_1": "Reduce the base damage of each encountered enemy by 1.",
+      "slot": "Accessories",
+      "price": 5,
+      "weight": 1
+    },
+    {
+      "id": "loot_48",
+      "name": "Cultist's Cloak",
+      "image_name": "loot_cultist_scloak",
+      "eff_1": "Once per dungeon level, you may avoid any conflict with an enemy that has 8 or less base HP.",
+      "slot": "Head",
+      "price": 6,
+      "weight": 2
+    },
+    {
+      "id": "loot_49",
+      "name": "Cursed Horn",
+      "image_name": "loot_cursedhorn",
+      "eff_1": "It's so beautiful! You cannot drop, or sell this item.",
+      "slot": "Accessories",
+      "price": 0,
+      "weight": 1
+    },
+    {
+      "id": "loot_50",
+      "name": "DeScepter",
+      "image_name": "loot_descepter",
+      "eff_1": "When you defeat an enemy, you may gain 2 health and 2 energy.",
+      "slot": "Primary hand",
+      "price": 7,
+      "weight": 2
+    },
+    {
+      "id": "loot_51",
+      "name": "Emerald",
+      "image_name": "loot_emerald",
+      "eff_1": "While this item is in your inventory, the merchant offers more goods for sale.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 0
+    },
+    {
+      "id": "loot_52",
+      "name": "Fate Coin",
+      "image_name": "loot_fatecoin",
+      "eff_1": "Each time you gain a curse, you gain 1 gold.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 0
+    },
+    {
+      "id": "loot_53",
+      "name": "Grasgol's Bow",
+      "image_name": "loot_grasgol_bow",
+      "eff_1": "Before taking initial damage, deal d6 damage to the enemy.",
+      "slot": "Two hand",
+      "price": 6,
+      "weight": 1
+    },
+    {
+      "id": "loot_54",
+      "name": "Grave Stomper",
+      "image_name": "loot_gravestomper",
+      "eff_1": "When you defeat an enemy, you lose 1 health and 1 energy, then gain +1 XP.",
+      "slot": "Primary hand",
+      "price": 4,
+      "weight": 2
+    },
+    {
+      "id": "loot_55",
+      "name": "Greedy Zweihander",
+      "image_name": "loot_greedyzweihander",
+      "eff_1": "You may roll 1 die to double your damage. If you do, lose 3 gold. This attack does not cost energy.",
+      "slot": "Two hand",
+      "price": 4,
+      "weight": 3
+    },
+    {
+      "id": "loot_56",
+      "name": "Grubrot's Fang",
+      "image_name": "loot_grubrot_sfang",
+      "eff_1": "When rolling 2 dice, if you miss, deal 5 damage instead.",
+      "slot": "Two hand",
+      "price": 6,
+      "weight": 2
+    },
+    {
+      "id": "loot_57",
+      "name": "Boots of Haste",
+      "image_name": "loot_bootsofhaste",
+      "eff_1": "Once per dungeon level, you may attack first during a skirmish.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_58",
+      "name": "Helgen's Elixir",
+      "image_name": "loot_helgen_selixer",
+      "eff_1": "Discard to gain 3 health and 3 energy, and remove 2 poison.",
+      "slot": "Accessories",
+      "price": 4,
+      "weight": 1
+    },
+    {
+      "id": "loot_59",
+      "name": "Alchemy Satchel",
+      "image_name": "loot_alchemysatchel",
+      "eff_1": "While this item is in your inventory, all potions have 0 weight.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_60",
+      "name": "Battle Axe",
+      "image_name": "loot_battleaxe",
+      "eff_1": "When rolling 1 die, a result of 1 deals 6 damage instead.",
+      "slot": "Two hand",
+      "price": 4,
+      "weight": 3
+    },
+    {
+      "id": "loot_61",
+      "name": "Brooch of Penance",
+      "image_name": "loot_broochofpenance",
+      "eff_1": "When praying at an altar, gain +1 additional blessing.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 1
+    },
+    {
+      "id": "loot_62",
+      "name": "Cutlass",
+      "image_name": "loot_cutlass",
+      "eff_1": "When rolling 1 die, automatically reroll results of 1.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 2
+    },
+    {
+      "id": "loot_63",
+      "name": "Dusk Shroom",
+      "image_name": "loot_duskshroom",
+      "eff_1": "Discard this card to gain 2 energy, 1 health, and 1 blessing.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_64",
+      "name": "Dwarven Blade",
+      "image_name": "loot_dwarvenblade",
+      "eff_1": "Your attacks deal +4 damage against Goblins, Mimics, Undead, Orcs, and Trolls.",
+      "slot": "Primary hand",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_65",
+      "name": "Faith Beads",
+      "image_name": "loot_faithbeads",
+      "eff_1": "When entering an altar, heal +2 HP.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_66",
+      "name": "Fanny Pack",
+      "image_name": "loot_fannypack",
+      "eff_1": "Each accessory you carry reduces your total weight by 1 (maximum reduction of 5).",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_67",
+      "name": "Fire Tome",
+      "image_name": "loot_firetome",
+      "eff_1": "You deal double damage when using a Spark Bomb.\n Your attacks gain +1 damage against enemies weak to Fire.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_68",
+      "name": "Flask",
+      "image_name": "loot_flask",
+      "eff_1": "Drink to gain 2 health. This item can be used once , but it can be refilled at camp.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_69",
+      "name": "Garlic",
+      "image_name": "loot_garlic",
+      "eff_1": "Discard this card to avoid a single attack damage from an Undead enemy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_70",
+      "name": "Hulnot's Brew",
+      "image_name": "loot_hulnot_sbrew",
+      "eff_1": "Discard this card to gain 4 energy.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_71",
+      "name": "Ice Tome",
+      "image_name": "loot_icetome",
+      "eff_1": "You deal double damage when using an Ice Shard. \nYour attacks gain +1 damage against enemies weak to Ice.",
+      "slot": "Accessories",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_72",
+      "name": "Large Backpack",
+      "image_name": "loot_largebackpack",
+      "eff_1": "Increase your maximum weight by 2. When resting at camp, gain 1 additional health.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 0
+    },
+    {
+      "id": "loot_73",
+      "name": "Magic Acorn",
+      "image_name": "loot_magicacorn",
+      "eff_1": "Discard this card to immediately defeat any non-boss enemy. Gain 2 XP but no gold or loot.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_74",
+      "name": "Moon Dagger",
+      "image_name": "loot_moondagger",
+      "eff_1": "Your attacks gain +1 damage for every 2 poison you have.",
+      "slot": "Primary hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_75",
+      "name": "Pilgrim's Staff",
+      "image_name": "loot_pilgrim_sstaff",
+      "eff_1": "Your attacks gain +1 damage for every 2 XP you have (maximum +3).",
+      "slot": "Two hand",
+      "price": 3,
+      "weight": 2
+    },
+    {
+      "id": "loot_76",
+      "name": "Poison Dart",
+      "image_name": "loot_poisondart",
+      "eff_1": "Discard this card to deal 3d6 damage to an enemy.",
+      "slot": "Accessories",
+      "price": 10,
+      "weight": 1
+    },
+    {
+      "id": "loot_77",
+      "name": "Potion of Luck",
+      "image_name": "loot_potionofluck",
+      "eff_1": "Discard this card and lose 2 XP to randomly gain either 2 skills or +2 max health.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_78",
+      "name": "Punch Daggers",
+      "image_name": "loot_punchdaggers",
+      "eff_1": "When rolling 2 dice, gain +2 damage regardless of result.",
+      "slot": "Two hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_79",
+      "name": "Raven Staff",
+      "image_name": "loot_ravenstaff",
+      "eff_1": "Whenever you would gain poison, lose 1 health instead.",
+      "slot": "Two hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_80",
+      "name": "Sharpening Stone",
+      "image_name": "loot_sharpeningstone",
+      "eff_1": "Discard and lose 2 XP to gain +4 maximum weight.",
+      "slot": "Accessories",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_81",
+      "name": "Spetum",
+      "image_name": "loot_spetum",
+      "eff_1": "You may spend 1 blessing to deal 2d6 damage.",
+      "slot": "Two hand",
+      "price": 4,
+      "weight": 3
+    },
+    {
+      "id": "loot_82",
+      "name": "Trophy",
+      "image_name": "loot_trophy",
+      "eff_1": "If you defeat an enemy by dealing exactly equal damage to its remaining health, gain +1 gold and +1 XP.",
+      "slot": "Off hand",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_83",
+      "name": "Witches' Bread",
+      "image_name": "loot_witches_bread",
+      "eff_1": "Discard this card and all your blessings. Gain health and energy equal to twice the number of blessings discarded.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_84",
+      "name": "Wool Cloak",
+      "image_name": "loot_woolcloak",
+      "eff_1": "The first time each dungeon level you would gain poison, ignore it and instead gain 2 energy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "loot_85",
+      "name": "Studded Coif",
+      "image_name": "loot_studdedcoif",
+      "eff_1": "Reduce counterstrike damage by 1. If you take a single hit of 4 or more damage, this item breaks.",
+      "slot": "Head",
+      "price": 2,
+      "weight": 1
+    },
+    {
+      "id": "loot_86",
+      "name": "Belt of Ogre Might",
+      "image_name": "loot_beltofogremight",
+      "eff_1": "Each time you take no damage from an enemy attack, you heal 2 health.",
+      "slot": "Accessories",
+      "price": 6,
+      "weight": 2
+    },
+    {
+      "id": "loot_87",
+      "name": "Bloodletter",
+      "image_name": "loot_bloodletter",
+      "eff_1": "Your attacks gain additional damage equal to half the current dungeon level (rounded up).",
+      "slot": "Two hand",
+      "price": 10,
+      "weight": 4
+    },
+    {
+      "id": "loot_88",
+      "name": "Divine Plate",
+      "image_name": "loot_divineplate",
+      "eff_1": "Reduce both initial damage and counterstrike damage by an amount equal to half your morality (rounded up).",
+      "slot": "Body",
+      "price": 9,
+      "weight": 4
+    },
+    {
+      "id": "loot_89",
+      "name": "Doombearer",
+      "image_name": "loot_doombearer",
+      "eff_1": "You cannot die while you still have energy. If you would be reduced to 0 health, lose 2 energy instead.",
+      "slot": "Off hand",
+      "price": 11,
+      "weight": 2
+    },
+    {
+      "id": "loot_90",
+      "name": "Dragon dung",
+      "image_name": "loot_dragondung",
+      "eff_1": "Discard to searching the pile, gain a random amount of 6–10 gold.",
+      "slot": "Accessories",
       "price": 8,
-      "weight": 5
+      "weight": 2
+    },
+    {
+      "id": "loot_91",
+      "name": "Golden Morel",
+      "image_name": "loot_goldenmorel",
+      "eff_1": "Consume to restore your health to full.",
+      "slot": "Accessories",
+      "price": 8,
+      "weight": 1
+    },
+    {
+      "id": "loot_92",
+      "name": "Heart of Capsule",
+      "image_name": "loot_heartofcapsule",
+      "eff_1": "Discard and lose 2 XP to increase your max health by 6.",
+      "slot": "Accessories",
+      "price": 8,
+      "weight": 1
+    },
+    {
+      "id": "loot_93",
+      "name": "Revenge",
+      "image_name": "loot_revenge",
+      "eff_1": "Each time you deal damage to an enemy, you heal 1 health.",
+      "slot": "Primary hand",
+      "price": 8,
+      "weight": 2
+    },
+    {
+      "id": "loot_94",
+      "name": "Star of Brahma",
+      "image_name": "loot_starofbrahma",
+      "eff_1": "Each time you take damage, deal 3 damage to the enemy.",
+      "slot": "Head",
+      "price": 12,
+      "weight": 2
     }
   ],
   "skills": [
@@ -673,73 +1719,127 @@
       "id": "skill_01",
       "name": "Parry",
       "image_name": "skill_parry",
-      "eff_1": "You may attempt to block all initial damage with your primary weapon."
+      "eff_1": "You may attempt to block all initial damage. Roll 1d6: 1 → lose weapon; 2–4 → fail; 5–6 → block all damage."
     },
     {
       "id": "skill_02",
       "name": "Alchemy",
       "image_name": "skill_alchemy",
-      "eff_1": "Gain 2 potions of your choice.\nWhenever you draw a new potion card you may draw one extra potion, pick one to keep, and then discard the other."
+      "eff_1": "Whenever you gain potions as a combat reward, gain +2 additional potions."
     },
     {
       "id": "skill_03",
       "name": "Conceal",
       "image_name": "skill_conceal",
-      "eff_1": "You may attempt to avoid a skirmish."
+      "eff_1": "You may attempt to avoid a skirmish. Roll 1d6: 1–2 → take 2 damage; 3–4 → fail; 5–6 → successfully avoid."
     },
     {
       "id": "skill_04",
       "name": "Divinity",
       "image_name": "skill_divinity",
-      "eff_1": "Whenever you gain energy, you may convert it to health.\nYou gain 2 blessings when you choose to pray at the altar."
+      "eff_1": "Each time you gain energy, gain 1 health. When praying at an altar, gain +1 additional blessing."
     },
     {
       "id": "skill_05",
       "name": "Shadow",
       "image_name": "skill_shadow",
-      "eff_1": "With a dagger in your primary hand, you may deal d6 damage before taking any initial damage during phase one of an ambush."
+      "eff_1": "At the start of combat, if using a one-handed weapon, deal 1–2 damage before initial damage."
     },
     {
       "id": "skill_06",
       "name": "Dodge",
       "image_name": "skill_dodge",
-      "eff_1": "Gain 1 less poison damage from the arrow trap."
+      "eff_1": "Reduce poison damage from arrow traps by 2 and reduce initial damage by 1."
     },
     {
       "id": "skill_07",
       "name": "Archery",
       "image_name": "skill_archery",
-      "eff_1": "When using a bow you may re-roll all die results of 1."
+      "eff_1": "When using a bow or staff, reroll results of 1 when rolling 1 die."
     },
     {
       "id": "skill_08",
       "name": "Berserk",
       "image_name": "skill_berserk",
-      "eff_1": "You may spend 2 health to add an additional die to your attack roll.\n&\nAdd 5 damage if you throw your axe."
+      "eff_1": "You may spend 2 health to roll 1d6 with +3 damage. If this attack defeats an enemy, heal 1 HP.\n&\n Add 5 damage if you throw your axe."
     },
     {
       "id": "skill_09",
       "name": "Appraise",
       "image_name": "skill_appraise",
-      "eff_1": "When selling goods at the merchant you earn 2 gold instead of 1.\nWhen buying from the merchant you pay half price rounded up."
+      "eff_1": "When selling, gain 2 gold instead of 1. When buying, pay half price (rounded up)."
     },
     {
       "id": "skill_10",
       "name": "Dual Wield",
       "image_name": "skill_dualwield",
-      "eff_1": "You may equip a dagger in your off-hand, gaining +2 to the sum of your attack rolls."
+      "eff_1": "If using different items in each hand, gain 2 energy at the start of combat."
     },
     {
       "id": "skill_11",
       "name": "Herbalism",
       "image_name": "skill_herbalism",
-      "eff_1": "+1 energy when you cook at a campsite.\nDrinking an antidote will cure all poison."
+      "eff_1": "Gain +2 energy when resting at camp. Antidotes remove all poison."
     },
     {
       "id": "skill_12",
       "name": "Shield Block",
       "image_name": "skill_shieldblock",
-      "eff_1": "Subtract an additional 1 point from initial damage when you have a shield or buckler equipped.\nYour buckler cannot be broken."
+      "eff_1": "When using a shield or buckler, reduce initial damage by an additional 2. \nBuckler and coif cannot break."
+    },
+    {
+      "id": "skill_13",
+      "name": "Weapon Mastery",
+      "image_name": "skill_weaponmastery",
+      "eff_1": "When using a two-handed weapon, gain +1 damage."
+    },
+    {
+      "id": "skill_14",
+      "name": "Dash",
+      "image_name": "skill_dash",
+      "eff_1": "Each time you avoid combat, gain 2 energy and 1 health."
+    },
+    {
+      "id": "skill_15",
+      "name": "Fortitude",
+      "image_name": "skill_fortitude",
+      "eff_1": "Gain +2 health when drinking health potions. \n At the end of each dungeon level, remove 2 poison."
+    },
+    {
+      "id": "skill_16",
+      "name": "Hawking",
+      "image_name": "skill_hawking",
+      "eff_1": "At the start of each level, gain 1 ration and 2 gold."
+    },
+    {
+      "id": "skill_17",
+      "name": "Life Drain",
+      "image_name": "skill_lifedrain",
+      "eff_1": "Spend 2 energy to deal d6 damage and heal equal to damage dealt.\n You cannot gain blessings."
+    },
+    {
+      "id": "skill_18",
+      "name": "Martial Arts",
+      "image_name": "skill_martialarts",
+      "eff_1": "When rolling 2 dice, gain +1 damage regardless of result."
+    },
+    {
+      "id": "skill_19",
+      "name": "Sixth Sense",
+      "image_name": "skill_sixthsense",
+      "eff_1": "When ambushed, reduce initial damage by 5. You can avoid any ambush by spend 2 energy."
+    },
+    {
+      "id": "skill_20",
+      "name": "Tactics",
+      "image_name": "skill_tactics",
+      "eff_1": "You may spend energy to reroll dice when using a 1-die attack."
+    },
+    {
+      "id": "skill_21",
+      "name": "Treasure Hunter",
+      "image_name": "skill_treasurehunter",
+      "eff_1": "Each time you gain gold from defeating an enemy, gain 1 energy."
     }
   ],
   "potions": [
@@ -765,7 +1865,7 @@
       "id": "potion_03",
       "name": "Holy Water",
       "image_name": "potion_holywater",
-      "eff_1": "You may discard this card to dead 2d6 damage.\n+5 damage to the undead.",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n+3 damage to the undead.",
       "slot": "Accessories",
       "price": 1,
       "weight": 1
@@ -774,7 +1874,7 @@
       "id": "potion_04",
       "name": "Ice Shard",
       "image_name": "potion_iceshard",
-      "eff_1": "You may discard this card to dead 2d6 damage.\n damage to foes weak vs Ice.",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n +3 damage to foes weak vs Ice.",
       "slot": "Accessories",
       "price": 1,
       "weight": 1
@@ -783,7 +1883,69 @@
       "id": "potion_05",
       "name": "Spark Bomb",
       "image_name": "potion_sparkbomb",
-      "eff_1": "You may discard this card to dead 2d6 damage.\n damage to foes weak vs fire.",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n +3 damage to foes weak vs fire.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_06",
+      "name": "Energy Potion",
+      "image_name": "potion_energypotion",
+      "eff_1": "You may discard this card to gain 2 energy.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },{
+      "id": "potion_07",
+      "name": "Health Potion",
+      "image_name": "potion_healthpotion",
+      "eff_1": "You may discard this card to gain 4 health.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_08",
+      "name": "Antidote",
+      "image_name": "potion_antidote",
+      "eff_1": "You may discard this card to remove 3 poison.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_09",
+      "name": "Holy Water",
+      "image_name": "potion_holywater",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n+3damage to the undead.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_10",
+      "name": "Ice Shard",
+      "image_name": "potion_iceshard",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n +3 damage to foes weak vs Ice.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_11",
+      "name": "Spark Bomb",
+      "image_name": "potion_sparkbomb",
+      "eff_1": "You may discard this card to dead 1d6 damage.\n +3 damage to foes weak vs fire.",
+      "slot": "Accessories",
+      "price": 1,
+      "weight": 1
+    },
+    {
+      "id": "potion_12",
+      "name": "Energy Potion",
+      "image_name": "potion_energypotion",
+      "eff_1": "You may discard this card to gain 2 energy.",
       "slot": "Accessories",
       "price": 1,
       "weight": 1
@@ -792,101 +1954,879 @@
   "plots": [
     {
       "id": "plot_01",
-      "name": "His Inn",
-      "image_name": "plot_hissinn",
-      "description": "You smell roasting meat and hear the sounds of laughter and clanking dishes. Of all the places to find a secret tavern. You enter the small door and are met with friendly gazes.",
-      "doom": 2
+      "name": "Abandoned Kitchen",
+      "image_name": "plot_abandonedkitchen",
+      "description": "You push open a pair of heavy swinging doors to discover what appears to be an ancient, massive subterranean kitchen. The stone ovens are cold and dead, and the chopping blocks are deeply stained with mysterious fluids. Despite centuries of neglect, there are still a few heavily sealed iron canisters tucked away in the back of the pantry that might actually contain edible, preserved ingredients. However, the rotting refuse piled in the corners has attracted a swarm of aggressive, oversized dungeon insects that are fiercely territorial.",
+      "curse": 1,
+      "bt1text": "Fight the bugs for the food",
+      "bt1cont": "Lose 2 health. Gain 3 rations.",
+      "bt2text": "Quickly scavenge what you can and flee",
+      "bt2cont": "Gain 1 ration."
     },
     {
       "id": "plot_02",
-      "name": "The Corpse",
-      "image_name": "plot_thecorpse",
-      "description": "You trip over the corpse of a fellow adventurer. As you stagger to your feet you realize the body belongs to a friend from years past.",
-      "doom": 1
+      "name": "Abomination Creature",
+      "image_name": "plot_abomination",
+      "description": "A deeply unnatural and twisted mass of mismatched limbs, clattering teeth, and blinking, unaligned eyes blocks the main thoroughfare. The horrific creature drags itself forward using several broken arms, constantly weeping a highly caustic, black tar-like substance from its various open sores. It emits a continuous, gurgling wail that sounds disturbingly like multiple human voices overlapping in constant agony. It is a pitiful, wretched existence, suffering immensely with every movement it makes toward you.",
+      "curse": 1,
+      "bt1text": "Grant it a swift death",
+      "bt1cont": "Lose 3 health. Gain 1 xp.",
+      "bt2text": "Harvest its tar",
+      "bt2cont": "Gain 1 potion. Lose 1 health."
     },
     {
       "id": "plot_03",
-      "name": "The Old Woman",
-      "image_name": "plot_theoldwoman",
-      "description": "You hear a moaning sound from the shadows and discover a lost old woman. She is frail and mutters on about losing something in the darkness.",
-      "doom": 2
+      "name": "Acid Trap",
+      "image_name": "plot_acidtrap",
+      "description": "You cautiously navigate the hallway, but a loose stone depresses with a sickening, mechanical click beneath your boot. The grinding of ancient gears echoes from above, and you look up in horror to see a row of hidden bronze vats slowly tipping over the edge of a recessed ceiling grate. A terrible hissing sound fills the air as thick, highly corrosive green acid begins to pour out directly toward your head. Diving forward blindly might expose you to toxic splashes that poison your system, while using your pack as a shield guarantees some items will be ruined.",
+      "curse": 1,
+      "bt1text": "Dive forward blindly",
+      "bt1cont": "Gain 2 poison.",
+      "bt2text": "Use your pack to shield yourself",
+      "bt2cont": "Random discard 1 item in inventory. Gain 1 xp."
     },
     {
       "id": "plot_04",
-      "name": "The Passageway",
-      "image_name": "plot_thepassageway",
-      "description": "You notice a strange rock protruding from the wall. You run your hand across it and suddenly the ground begins to shake. You stumble to the ground as dust fills the air.\nWhen you arise you notice a secret passageway where there was once wall.",
-      "doom": 1
+      "name": "Aggressive Bear",
+      "image_name": "plot_aggressivebear",
+      "description": "A massive, deeply scarred cave bear blocks your path, roaring with a terrifying ferocity that shakes the very dust from the ceiling. Its fur is matted with old blood and dirt, and broken arrows protrude from its thick hide, indicating it has violently survived many encounters with previous adventurers. It rears up on its hind legs, towering over you and preparing to deliver a crushing blow with its massive, razor-sharp claws. Running seems impossible; you must stand your ground or try to pacify the enraged beast with food.",
+      "curse": 1,
+      "bt1text": "Fight the monstrous bear",
+      "bt1cont": "Lose 3 health. Gain 2 ration.",
+      "bt2text": "Throw it your remaining food",
+      "bt2cont": "Lose 1 rations."
     },
     {
       "id": "plot_05",
-      "name": "The Traveler",
-      "image_name": "plot_thetraveler",
-      "description": "A cloaked figure approaches you. You place your hand on your weapon, fearing a conflict. However the old man reveals himself as a cleric and makes a gesture of peace. He places his hand on your shoulder and whispers to himself.",
-      "doom": 2
+      "name": "The Bandit",
+      "image_name": "plot_bandit",
+      "description": "A rugged, heavily scarred bandit drops unexpectedly from a hidden ledge above, landing nimbly on his feet with a rusted dagger already drawn and pointed at your throat. 'Give me every single coin you possess, or your life is forfeit!' he snarls aggressively. However, despite his fierce posture, you notice his hands are shaking, his eyes are sunken with exhaustion, and his leather armor is practically falling apart. It is clear he is driven to this ambush out of sheer, starving desperation rather than simple malice.",
+      "curse": 1,
+      "bt1text": "Give him a coin",
+      "bt1cont": "Lose all gold.",
+      "bt2text": "Fight back",
+      "bt2cont": "Lose 3 health. Gain 1 loot."
     },
     {
       "id": "plot_06",
-      "name": "The Shrine",
-      "image_name": "plot_theshrine",
-      "description": "In the clearing you find a towering shrine covered in vegetation. You are overwhelmed by a sense of power just as a gentle breeze rushes past you.",
-      "doom": 3
+      "name": "Swarm of Bats",
+      "image_name": "plot_batswarm",
+      "description": "The ceiling of this cavern is practically alive. A remarkably dense cloud of massive cave bats hangs inverted from the stalactites, packed so tightly together they look like a writhing carpet of black fur. They twitch and chitter constantly in their sleep, easily startled by sudden sounds or bright lights. Walking directly underneath their roost requires absolute silence and steady nerves; one wrong step or loud noise risks awakening the entire colony and triggering a terrifying, blinding swarm attack.",
+      "curse": 1,
+      "bt1text": "Walk through quietly",
+      "bt1cont": "Lose 2 energy.",
+      "bt2text": "Use a torch to scare them",
+      "bt2cont": "Lose 2 ration (used as fuel). Gain 1 xp."
     },
     {
       "id": "plot_07",
-      "name": "The Pigman",
-      "image_name": "plot_thepigman",
-      "description": "You are drawn to the sounds of a whimpering animal. You are amazed to find a very small pig-like creature with a human likeness caught in a snare trap.",
-      "doom": 1
+      "name": "Blade Swing Trap",
+      "image_name": "plot_bladetrap",
+      "description": "A rusted but still incredibly deadly pendulum blade swings violently back and forth, cutting through the air with a menacing *swoosh*. It guards the exact center of a crumbling, narrow stone bridge that spans a bottomless chasm. While the edge of the blade is stained with the dried blood of previous victims, the mechanical gears operating the trap look incredibly fragile and grind loudly against the stone. Perfect timing is required to cross unharmed, unless you can find a way to break the mechanism entirely.",
+      "curse": 1,
+      "bt1text": "Time your dash",
+      "bt1cont": "Lose 3 health.",
+      "bt2text": "Jam the mechanism",
+      "bt2cont": "Discard 1 random item. Gain 1 xp."
     },
     {
       "id": "plot_08",
-      "name": "The Prisoner",
-      "image_name": "plot_theprisoner",
-      "description": "You find yourself in the threshold of a small prison room. An orc guard is fast asleep at a table where a couple ple of gold coins rest. The sole prisoner spots you and silently points to the keys on the table.",
-      "doom": 3
+      "name": "The Blood Pool",
+      "image_name": "plot_bloodpool",
+      "description": "You step into a massive cavern where the floor slants downward, funneling into a massive, unnervingly still pool of thick, coagulated blood. The coppery stench is absolutely overpowering, making your eyes water and your stomach churn violently. Strangely, a small, pristine silver chest sits completely undisturbed on a raised stone pedestal right in the very center of the crimson lake. You feel an unnatural, maddening thirst compelling you to drink the foul liquid for corrupted vitality, or you can wade through the visceral sludge to reach the chest.",
+      "curse": 2,
+      "bt1text": "Wade through the blood",
+      "bt1cont": "Gain 1 morality",
+      "bt2text": "Try to drink it",
+      "bt2cont": "Gain 6 health. But gain 1 curse and 1 poison."
     },
     {
       "id": "plot_09",
+      "name": "Collapsed Cave",
+      "image_name": "plot_collapsedcave",
+      "description": "Your progress is abruptly halted as the tunnel ahead has completely caved in, leaving behind an impenetrable wall of massive boulders and heavy stone rubble. The air here is thick with choking dust, suggesting the collapse happened very recently. As you turn to find an alternate route, you distinctly hear a faint, rhythmic tapping sound coming from somewhere on the other side of the debris. Someone—or something—is trapped alive in the darkness, hoping against hope to be heard.",
+      "curse": 1,
+      "bt1text": "Clear the rubble",
+      "bt1cont": "Lose 3 energy. Gain 1 morality and 1 loot.",
+      "bt2text": "Turn back",
+      "bt2cont": "Notthing happans."
+    },
+    {
+      "id": "plot_10",
+      "name": "Column of Fire",
+      "image_name": "plot_columnoffire",
+      "description": "Before stands a column of fire that reaches up into the ceiling of the cave. To your surprise it begins to speak to you. 'I am hungry for flesh and bone. Fill me up, and reward you'll own.'",
+      "curse": 3,
+      "bt1text": "Feed the fire",
+      "bt1cont": "Lose 1 xp and 1 energy. Gain 1 loot and 1 gold",
+      "bt2text": "Ignore the voices in your head",
+      "bt2cont": "You pretend you heard nothing and continue on your way."
+    },
+    {
+      "id": "plot_11",
+      "name": "Strange Crow Mask",
+      "image_name": "plot_crowmask",
+      "description": "A tall, eerily still figure stands at the crossroads, cloaked completely in black feathers and wearing a terrifyingly detailed plague doctor's crow mask. The long, curved beak points directly at you. From beneath the dark folds of his cloak, he produces a pair of glass vials—one glowing a vibrant crimson, the other a sickly, pulsating green. 'The toll for the crossing is a roll of the cosmic dice,' he croaks, his voice muffled and metallic. 'Drink deep, and let fate decide your continuing journey.'",
+      "curse": 1,
+      "bt1text": "Drink a random vial",
+      "bt1cont": "Gain 2 potion and 1 curse.",
+      "bt2text": "Refuse the strange offering",
+      "bt2cont": "Gain 1 blessing."
+    },
+    {
+      "id": "plot_12",
+      "name": "The Demon",
+      "image_name": "plot_demon",
+      "description": "The air grows agonizingly hot, and the smell of brimstone burns your throat. Emerging from a fissure in the floor is a towering, crimson-skinned demon wreathed in hellfire. Its eyes are solid pits of black obsidian, and it grins revealing rows of razor-sharp teeth. Instead of attacking immediately, the infernal creature unrolls a glowing parchment contract. 'I can grant you the power to survive this wretched place,' the demon purrs with a voice like velvet over broken glass. 'All I ask for in return is a tiny sliver of your humanity.'",
+      "curse": 3,
+      "bt1text": "Sign the demonic contract",
+      "bt1cont": "Lose 3 morality. Gain 1 random skills and 3 gold.",
+      "bt2text": "Deny the demon and fight",
+      "bt2cont": "Lose 3 health. Gain 1 xp."
+    },
+    {
+      "id": "plot_13",
+      "name": "Door with Plants",
+      "image_name": "plot_doorwithplants",
+      "description": "You encounter a massive wooden door that has been completely overgrown with incredibly thick, bioluminescent blue vines and strange, pulsating purple flowers. The aggressive plant life seems to react to your proximity, the vines slithering and tightening their grip on the iron handles like a nest of defensive snakes. The flowers exhale a sweet, highly intoxicating pollen that makes your head spin and your vision blur. You can either attempt to hack your way through the living overgrowth, or try to carefully burn the plants away.",
+      "curse": 1,
+      "bt1text": "Hack through the vines",
+      "bt1cont": "Lose 2 health and 1 energy. Gain 1 xp.",
+      "bt2text": "Burn them away",
+      "bt2cont": "Lose 1 ration. Gain 1 potion."
+    },
+    {
+      "id": "plot_14",
+      "name": "Drunk Warrior",
+      "image_name": "plot_drunkwarrior",
+      "description": "Leaning heavily against a barrel of fermented cave-fungus ale is a massive, heavily bearded warrior. He is completely, hopelessly inebriated, singing loud, off-key tavern songs that echo dangerously down the monster-infested halls. His incredibly expensive, beautifully forged broadsword lies discarded in the dirt at his feet. He drunkenly raises a tankard in your direction, slurring an invitation to sit and share a drink with him. He is completely defenseless, making him an easy mark for a thief, but a friendly drinking companion might lift your spirits.",
+      "curse": 1,
+      "bt1text": "Share a drink with him",
+      "bt1cont": "Lose 1 ration. Gain 1 morality.",
+      "bt2text": "Steal his expensive weapon",
+      "bt2cont": "Lose 2 morality. Gain 2 loot."
+    },
+    {
+      "id": "plot_15",
+      "name": "Flooded Cave",
+      "image_name": "plot_floodedcave",
+      "description": "The floor drops away into a submerged chamber, filled waist-deep with dark, freezing, stagnant water. A layer of pale, luminescent algae floats on the surface, casting a sickly green light across the damp walls. Through the murky depths, directly in the center of the flooded depression, you can just make out the heavy brass bindings of a sunken wooden chest. The freezing temperatures will surely sap your strength if you wade in, but the promise of undisturbed loot is highly tempting.",
+      "curse": 1,
+      "bt1text": "Wade in and retrieve it",
+      "bt1cont": "Lose 2 health and 2 energy. Gain 2 loot.",
+      "bt2text": "Stay dry",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_16",
+      "name": "Fobbinden Knowledge",
+      "image_name": "plot_fobbindenknowledge",
+      "description": "Steps lead you up to a marble platform with four pillars. In the center rests a large golden urn with a remains of a fallen monk. Offerings lay scattered about the base of the urn.",
+      "curse": 1,
+      "bt1text": "Leave an offering",
+      "bt1cont": "Random discard 1 item in inventory to gain 1 blessing. Gain 1 morality.",
+      "bt2text": "Who will miss this?",
+      "bt2cont": "Lose 1 morality. Gain 1 loot cards."
+    },
+    {
+      "id": "plot_17",
+      "name": "Forgotten Cage",
+      "image_name": "plot_forgottencage",
+      "description": "Suspended over a bottomless abyss by a single, fraying chain is a rusted iron cage. Inside, a reanimated zombie shuffles mindlessly against the bars, moaning softly. Around the undead creature's rotting neck hangs a massive, incredibly ornate golden key that sparkles brightly even in the dim light. The cage's rusted hinges look like they could break at any moment. You can ignore the precarious trap entirely, or run away fast in sheer panic to distance yourself from the imminent collapse.",
+      "curse": 2,
+      "bt1text": "Run away fast",
+      "bt1cont": "Lose 3 energy and gain 1 xp.",
+      "bt2text": "Ignore the precarious trap",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_18",
+      "name": "Forgotten Cave",
+      "image_name": "plot_forgottencave",
+      "description": "By slipping behind a thundering subterranean waterfall, you discover a perfectly serene, untouched grotto hidden completely away from the horrors of the dungeon. Patches of incredibly soft, emerald-green moss illuminate the chamber with a warm, comforting glow. Small pools of crystal-clear water reflect the light, and rare, medicinal fungi grow undisturbed along the walls. The air here is fresh and pure, making it an impossibly perfect, safe sanctuary to tend to your wounds and catch your breath in peace.",
+      "curse": 2,
+      "bt1text": "Rest in the grotto",
+      "bt1cont": "Gain 2 energy and 2 health.",
+      "bt2text": "Forage for supplies",
+      "bt2cont": "Gain 1 ration and 1 potion."
+    },
+    {
+      "id": "plot_19",
+      "name": "The Ghoul",
+      "image_name": "plot_ghoul",
+      "description": "The sickening sound of tearing flesh echoes from a dark recess. You turn the corner to find a pale, emaciated ghoul hunched over the fresh corpse of a lesser dungeon monster, ravenously devouring its organs. The creature pauses, its elongated, bloody jaw hanging slack as its glowing yellow eyes lock onto you. It realizes that warm, living flesh would make a far superior meal. You can strike now while it is still distracted by its current feast, or quietly back away before its unnatural hunger fully takes hold.",
+      "curse": 1,
+      "bt1text": "Ambush the distracted ghoul",
+      "bt1cont": "Lose 1 health and gain 2 poison. Gain 1 xp.",
+      "bt2text": "Slowly back away",
+      "bt2cont": "Lose 1 energy."
+    },
+    {
+      "id": "plot_20",
+      "name": "Giant Spider",
+      "image_name": "plot_giantspider",
+      "description": "A massive, eight-legged arachnid the size of a draft horse lowers itself silently from the shadowy ceiling on a thick, glistening strand of silk. Its multiple eyes reflect your torchlight with predatory intelligence as it readies its venomous fangs. Strung up in the sticky webbing just behind the monstrous spider are several human-sized cocoons. Horrifyingly, one of the tightly wrapped bundles is still wriggling weakly, indicating that whoever is trapped inside hasn't yet succumbed to the venom.",
+      "curse": 1,
+      "bt1text": "Cut the victim free",
+      "bt1cont": "Lose 3 health. Gain 2 morality.",
+      "bt2text": "Loot the dead cocoons",
+      "bt2cont": "Lose 1 morality. Gain 2 gold."
+    },
+    {
+      "id": "plot_21",
+      "name": "Hidden Storage",
+      "image_name": "plot_hiddenstorage",
+      "description": "While feeling along the damp cave wall for a hidden mechanism, your fingers brush against a loose brick. Pushing it inwards triggers a soft click, and a section of the wall slides back to reveal a meticulously organized, completely dry storage cache left behind by some long-forgotten adventurers' guild. The shelves are neatly lined with sealed clay jars of preserved food, sturdy lockboxes, and pristine medical supplies. It is a desperately needed stroke of good luck, offering a rare moment of safety and resupply in this miserable dungeon.",
+      "curse": 3,
+      "bt1text": "Resupply from the cache",
+      "bt1cont": "Gain 2 rations and 1 potion.",
+      "bt2text": "Search for hidden gold",
+      "bt2cont": "Gain 2 gold and 1 loot."
+    },
+    {
+      "id": "plot_22",
+      "name": "Hooded Boatman",
+      "image_name": "plot_hoodedboatman",
+      "description": "The tunnel opens up onto the shores of a vast, unnervingly still subterranean lake. Gliding silently out of the mist is a long wooden skiff, piloted by a tall, completely silent figure draped in a ragged grey shroud. The Boatman does not speak, but simply extends a bony, pale hand toward you as the boat gently bumps against the shore. The implication is perfectly clear: he demands a toll in gold to ferry you across the freezing, treacherous waters safely.",
+      "curse": 1,
+      "bt1text": "Pay the toll",
+      "bt1cont": "Lose 2 gold. Gain 1 morality",
+      "bt2text": "Swim across",
+      "bt2cont": "Lose 2 energy and 1 health."
+    },
+    {
+      "id": "plot_23",
+      "name": "The Labyrinth",
+      "image_name": "plot_labyrinth",
+      "description": "You step through an archway and instantly find yourself completely disoriented within a dizzying, shifting labyrinth of mirrored glass and impossibly smooth stone walls. Every corridor looks identical to the last, and your own footsteps echo back at you from a dozen different deceptive angles. The magical maze is actively trying to confuse you, slowly draining your mental stamina as you wander aimlessly. You can try to methodically map your way out using precious resources, or blindly sprint through the changing paths in a desperate panic.",
+      "curse": 1,
+      "bt1text": "Methodically map the path",
+      "bt1cont": "Lose 1 ration and 2 energy. Gain 1 xp.",
+      "bt2text": "Sprint blindly through the maze",
+      "bt2cont": "Lose 3 health."
+    },
+    {
+      "id": "plot_24",
+      "name": "The Last Survivor",
+      "image_name": "plot_lastsurvivor",
+      "description": "Slumped heavily against the cold cavern wall is a seasoned, heavily armored warrior who has clearly fought his final battle. He is bleeding profusely from a massive, fatal wound in his chest. As you draw near, he coughs up blood, his shaking hand unclenching to offer you his masterwork blade. 'Take my steel, stranger,' he gasps, his vision fading. 'My journey ends here. Don't let me die in this miserable pit for nothing... use it to see the sun again.'",
+      "curse": 1,
+      "bt1text": "Comfort him in his final moments",
+      "bt1cont": "Lose 1 energy. Gain 1 morality.",
+      "bt2text": "Just take the loot",
+      "bt2cont": "Lose 2 morality. Gain 1 loot."
+    },
+    {
+      "id": "plot_25",
+      "name": "Lost Noble",
+      "image_name": "plot_lostnoble",
+      "description": "A man dressed in what were once ridiculously expensive, finely tailored velvet clothes stumbles toward you out of the gloom. He is covered in filth, bruised, and clearly out of his element. With trembling hands, he frantically pulls a heavy gold signet ring from his finger and offers it to you. 'Please, by the Gods, lead me out of this hellish place,' he begs, his voice cracking with desperation. 'I am a lord of the upper city, and I will reward you handsomely upon my return!'",
+      "curse": 1,
+      "bt1text": "Guide him",
+      "bt1cont": "Lose 2 ration and 1 energy. Gain 1 morality and 2 gold.",
+      "bt2text": "Take the ring and run",
+      "bt2cont": "Lose 2 morality. Gain 4 gold."
+    },
+    {
+      "id": "plot_26",
+      "name": "Mystery Aura",
+      "image_name": "plot_mysteryaura",
+      "description": "You step into an eerily circular chamber that is completely empty save for a shimmering, iridescent column of pure, concentrated magical energy pulsing softly in the exact center. The bizarre aura bends the light around it, shifting through unnatural colors that defy human description. A profound sense of otherworldly peace washes over you, mingling with a creeping, existential dread. Stepping into the light might empower your spirit beyond mortal limits, or it could just as easily unravel the very fabric of your mind and soul.",
+      "curse": 1,
+      "bt1text": "Step into the strange aura",
+      "bt1cont": "Gain 1 loot and gain 1 curse.",
+      "bt2text": "Avoid the magical anomaly",
+      "bt2cont": "Lose 1 energy."
+    },
+    {
+      "id": "plot_27",
+      "name": "The Old Mirror",
+      "image_name": "plot_oldmirror",
+      "description": "Standing completely out of place against the raw, damp cave wall is an ornate, towering mirror framed in tarnished silver. The glass is covered in centuries of dust, yet when you step in front of it, your reflection stares back with startling clarity. However, a chill runs down your spine as you realize your reflection's eyes are completely hollow and black, and it is grinning a sinister smile that you are not making. An aura of dark magic radiates heavily from the glass.",
+      "curse": 2,
+      "bt1text": "Stare into the void",
+      "bt1cont": "Lose 2 morality.Gain 1 loot and 1 gold",
+      "bt2text": "Smash the glass",
+      "bt2cont": "Gain 1 curse. Gain 1 morality."
+    },
+    {
+      "id": "plot_28",
+      "name": "Plague Beast",
+      "image_name": "plot_plaguebeast",
+      "description": "A grotesque, heavily bloated creature that looks like a mound of decaying flesh effectively blocks the only doorway leading out of the chamber. It wheezes heavily with every breath, continuously exhaling a thick, greenish cloud of concentrated sickness that wilts the very fungi growing on the walls nearby. The beast seems too massive and stubbornly planted to simply push aside with brute strength. You must decide whether to risk your health and severe poisoning to purge the abomination, or hold your breath and blindly sprint past.",
+      "curse": 2,
+      "bt1text": "Purge the beast",
+      "bt1cont": "Gain 3 poison. Gain 1 xp and 1 potion.",
+      "bt2text": "Run past it",
+      "bt2cont": "Lose 1 energy."
+    },
+    {
+      "id": "plot_29",
+      "name": "The Pristine Vault",
+      "image_name": "plot_pristinevault",
+      "description": "By sheer luck, you manage to press the exact sequence of hidden runes on a seemingly ordinary brick wall. With a deep, satisfying rumble, the stone grinds open to reveal a magnificent, completely untouched treasure vault. Unlike the rest of this wretched dungeon, the air here is pure, and there are no hidden traps, monsters, or poisonous miasmas waiting in the shadows. The room offers two distinct treasures. On the left lies a massive, glittering mound of gold coins and ancient artifacts spilling from an overturned chest. On the right, a beautifully carved marble pedestal emits a warm, heavenly glow, holding a crystal vial of holy water. The heavy stone door is already beginning to slowly close behind you; you only have enough time to secure one of the treasures before the vault is sealed forever.",
+      "curse": 2,
+      "bt1text": "Scoop up the gold and artifacts",
+      "bt1cont": "Gain 3 gold and 1 loot.",
+      "bt2text": "Embrace the holy aura and take the vial",
+      "bt2cont": "Gain 2 blessings and 1 potion."
+    },
+    {
+      "id": "plot_30",
+      "name": "Swarm of Rats",
+      "image_name": "plot_ratswarm",
+      "description": "A sudden, overwhelming wave of squeaking noise floods the corridor just before a literal carpet of massive, red-eyed rats pours out from the surrounding cracks. There are hundreds of them, swarming over your boots in a chaotic frenzy of teeth and claws. They aren't trying to eat you alive, but rather they aggressively gnaw at your bags and pockets, desperately trying to get into your hard-earned rations. Pushing through the chaotic sea of rodents without losing your footing or your food will be a difficult struggle.",
+      "curse": 1,
+      "bt1text": "Sacrifice food to distract them",
+      "bt1cont": "Lose 1 ration.",
+      "bt2text": "Stomp your way through",
+      "bt2cont": "Lose 1 health. Lose 1 energy."
+    },
+    {
+      "id": "plot_31",
+      "name": "Ritual Table",
+      "image_name": "plot_ritualtable",
+      "description": "You enter a perfectly circular room dominating by a heavy stone slab. The altar is covered in thick layers of dried blood, carved runes of forbidden gods, and several unlit black candles. Resting directly in the center of the gruesome table is a pristine, terrifyingly beautiful obsidian dagger that seems to pulse softly with malevolent, dark energy. The air here feels heavy and suffocating, waiting in absolute silence for a sacrifice. Offering your own blood might grant you dark experience at the cost of your soul and vitality.",
+      "curse": 2,
+      "bt1text": "Perform a blood sacrifice",
+      "bt1cont": "Lose 1 health. Lose 2 morality. Gain 2xp",
+      "bt2text": "Take the dagger",
+      "bt2cont": "Gain 1 curse. Gain 1 loot."
+    },
+    {
+      "id": "plot_32",
+      "name": "The Scar Merchant",
+      "image_name": "plot_scarmerchant",
+      "description": "A hunched figure draped in a heavy, moth-eaten cloak beckons you from the suffocating shadows of a dark corner. The air around him smells faintly of sulfur and old blood. Slowly, he parts his robes to reveal an inner lining lined with stolen trinkets, rusted daggers, and a softly bubbling vial that emits a faint violet glow. 'Trade is the only true law down here in the dark,' he rasps with a voice like grinding stones.",
+      "curse": 1,
+      "bt1text": "Trade for his wares",
+      "bt1cont": "Lose 4 gold. Gain 1 loot and 1 potion.",
+      "bt2text": "Refuse the merchant",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_33",
+      "name": "Secret Door",
+      "image_name": "plot_secretdoor",
+      "description": "As you run your hands along the damp cavern wall, you feel a distinct, cold draft coming from a nearly invisible, hairline crack in the stone. Pushing hard against the seemingly solid rock reveals a cleverly hidden, pivoting door that opens into a secret passage. The narrow tunnel promises a shortcut or hidden treasures, but its walls and floor are thickly lined with razor-sharp, mutated brambles that will undoubtedly tear at your flesh and armor if you attempt to squeeze your way through.",
+      "curse": 1,
+      "bt1text": "Squeeze through",
+      "bt1cont": "Lose 3 energy . Gain 1 loot and 1 gold.",
+      "bt2text": "Ignore it",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_34",
+      "name": "Small Sewer",
+      "image_name": "plot_smallsewer",
+      "description": "A rusted iron grate has been pried open, revealing a foul-smelling, claustrophobic drainage pipe that slopes sharply downward. The smell of rot and decay is overpowering, turning your stomach instantly. According to your bearings, this disgusting channel offers a significant shortcut to the lower levels, allowing you to bypass several dangerous monster territories. Finding another way around will require a long detour that consumes precious rations and risks further physical injury.",
+      "curse": 1,
+      "bt1text": "Take the shortcut",
+      "bt1cont": "Lose 3 energy. Gain 1 xp.",
+      "bt2text": "Find another way",
+      "bt2cont": "Lose 1 ration.If cannot lose 3 health"
+    },
+    {
+      "id": "plot_35",
+      "name": "The Specter",
+      "image_name": "plot_specter",
+      "description": "The temperature plummets rapidly, freezing the moisture in the air into glittering frost. A translucent, weeping specter glides effortlessly through the solid rock walls, her ghostly form casting a sorrowful blue glow over the corridor. She reaches out with freezing, intangible fingers, mourning a life violently taken centuries ago. Her chilling wails tug at your sanity, and you feel an icy grip tightening around your very soul. You can attempt to lay her spirit to rest with a sacred rite, or steel your mind and quickly push past her ethereal form.",
+      "curse": 1,
+      "bt1text": "Perform a cleansing rite",
+      "bt1cont": "Lose 2 energy. Gain 1 morality and 1 curse.",
+      "bt2text": "Steel your mind and push past",
+      "bt2cont": "Lose 1 health."
+    },
+    {
+      "id": "plot_36",
+      "name": "Spirit Well",
+      "image_name": "plot_spiritwell",
+      "description": "You discover a perfectly circular stone well in the center of an unnervingly quiet room. A glowing, ethereal entity made of swirling blue mist hovers just above the dark water. The spirit has no face, yet it seems to stare right through your armor and into your very soul. It bypasses your ears entirely and whispers directly into the center of your mind, its voice echoing like a dripping faucet: 'Trade the physical for the spiritual, traveler. Give unto the deep, and be rewarded. Or drink the waters to renew your failing energy.'",
+      "curse": 1,
+      "bt1text": "Drop gold into the well",
+      "bt1cont": "Lose 2 gold. Gain 1 blessing.",
+      "bt2text": "Drink the glowing water",
+      "bt2cont": "Gain 4 energy. Lose 1 health."
+    },
+    {
+      "id": "plot_37",
+      "name": "Stone Tomb Door",
+      "image_name": "plot_stonetombdoor",
+      "description": "A massive, incredibly heavy stone door blocks your progress, beautifully carved with ancient, long-forgotten hieroglyphs depicting a wealthy king being entombed with his most prized earthly possessions. The edges of the door are sealed tightly with dried mortar, and shifting it will require a massive expenditure of physical strength and endurance. While cracking open the resting place of a sovereign promises great riches, the blatant desecration of such a sacred site will surely leave a permanent, heavy stain upon your character's soul.",
+      "curse": 1,
+      "bt1text": "Push the heavy stone door",
+      "bt1cont": "Lose 2 energy and 2 morality. Gain 3 gold and 1 loot.",
+      "bt2text": "Respect the dead and leave",
+      "bt2cont": "Gain 1 morality."
+    },
+    {
+      "id": "plot_38",
+      "name": "The Assailant",
+      "image_name": "plot_theassailant",
+      "description": "You hear a faint rustling behind you and turn just as something hard strikes you in the face.\nLose 1 health. If you're still alive, continue.\nYou stagger backwards and blink the pain away as a disheveled young man brandishing a large rock rushes towards you for another go. You disarm him easily and throw him to the ground. As he babbles nonsense, you raise the rock above your head and take in the sight of him. He appears to have been lost down here for weeks.",
+      "curse": 1,
+      "bt1text": "Finish the job",
+      "bt1cont": "Gain 2 gold.",
+      "bt2text": "Show Mercy",
+      "bt2cont": "Gain 1 blessing and gain 1 morality."
+    },
+    {
+      "id": "plot_39",
+      "name": "The Bell",
+      "image_name": "plot_thebell",
+      "description": "Suspended from the cavern's high ceiling by a thick, heavily oxidized chain hangs an ancient, massive iron bell. The metal is etched with forgotten runes that seem to subtly shift when you aren't looking directly at them. As you stand beneath it, a strange, almost hypnotic ringing echoes in your mind, filling you with a sudden and deeply compelling urge to strike it. Every instinct tells you that ringing this bell will drastically alter your fate, for better or worse.",
+      "curse": 1,
+      "bt1text": "Ring the bell",
+      "bt1cont": "Gain 2 blessing and 1 curse.",
+      "bt2text": "Ignore the urge",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_40",
+      "name": "The Bone Pile",
+      "image_name": "plot_thebonepile",
+      "description": "In the center of the clearing there is a large pile of bones. They are stacked in such a way that you assume someone, or something, placed them this way.",
+      "curse": 1,
+      "bt1text": "Search through the pile",
+      "bt1cont": "Gain 1 potion and 2 gold. Lose 1 energy and lose 1 morality.",
+      "bt2text": "Ignore the pile of bones",
+      "bt2cont": "Gain 2 morality."
+    },
+    {
+      "id": "plot_41",
+      "name": "The Corpse",
+      "image_name": "plot_thecorpse",
+      "description": "You trip over the corpse of a fellow adventurer. As you stagger to your feet you realize the body belongs to a friend from years past.",
+      "curse": 1,
+      "bt1text": "Bury the body",
+      "bt1cont": "Lose 1 energy and gain 1 morality.",
+      "bt2text": "Take the money and run",
+      "bt2cont": "Lose 1 morality and gain 1 loot."
+    },
+    {
+      "id": "plot_42",
+      "name": "The Old Bridge",
+      "image_name": "plot_theoldbridge",
+      "description": "A large chasm spans the clearing and there is no way around it except for an old rope bridge. On closer examination you wonder if it can hold your weight?",
+      "curse": 1,
+      "bt1text": "Lighten your load",
+      "bt1cont": "If your weight is 8 or more, discard 1 random items in your inventory.",
+      "bt2text": "Test the ropes",
+      "bt2cont": "Lose 2 health and 1 energy."
+    },
+    {
+      "id": "plot_43",
+      "name": "The Old Elm",
+      "image_name": "plot_theoldelm",
+      "description": "In the middle of the clearing stands a mighty old elm tree. A hole in the cave ceiling throws moonlight through its branches and casts shadows across the cavern floor.",
+      "curse": 1,
+      "bt1text": "Rest under the Elm",
+      "bt1cont": "Gain 3 energy.",
+      "bt2text": "Search around the Elm",
+      "bt2cont": "Gain 2 rations"
+    },
+    {
+      "id": "plot_44",
+      "name": "The Old Goblin",
+      "image_name": "plot_theoldgoblin",
+      "description": "In the clearing you spy an old goblin woman attempting to lower a bucket down into a well. She is dressed like a shaman, but appears to be struggling to operate the well.",
+      "curse": 1,
+      "bt1text": "Assist the old goblin",
+      "bt1cont": "Lose 2 energy. Gain 2 morality.",
+      "bt2text": "Rob the old hag",
+      "bt2cont": "Gain 1 potion and 2 gold. Lose 2 morality."
+    },
+    {
+      "id": "plot_45",
+      "name": "The Old Woman",
+      "image_name": "plot_theoldwoman",
+      "description": "You hear a moaning sound from the shadows and discover a lost old woman. She is frail and mutters on about losing something in the darkness.",
+      "curse": 1,
+      "bt1text": "Help her escape the dungeon",
+      "bt1cont": "Lose 1 ration and 1 energy . Gain 1 morality and 1 blessing.",
+      "bt2text": "Leave her and search instead",
+      "bt2cont": "Lose 1 morality.Gain 1 loot"
+    },
+    {
+      "id": "plot_46",
+      "name": "The Prisoner",
+      "image_name": "plot_theprisoner",
+      "description": "You find yourself in the threshold of a small prison room. An orc guard is fast asleep at a table where a couple of gold coins rest. The sole prisoner spots you and silently points to the keys on the table.",
+      "curse": 3,
+      "bt1text": "Free the prisoner",
+      "bt1cont": "Lose 1 energy and 3 health. Gain 1 morality,1 loot and 2 gold",
+      "bt2text": "Take money and run",
+      "bt2cont": "Gain 2 gold. Lose 1 morality."
+    },
+    {
+      "id": "plot_47",
+      "name": "The Trapped Stag",
+      "image_name": "plot_thetrappedstag",
+      "description": "You hear the noises of an animal in distress long before your eyes can make out what is going on. A white stag is in the clearing and it looks as if his rear leg is caught in between two rocks. He notices you and freezes.",
+      "curse": 1,
+      "bt1text": "Release the animal",
+      "bt1cont": "Gain 2 morality and 1 blessing.",
+      "bt2text": "Time for a feast",
+      "bt2cont": "Gain 3 health and 2 energy. Lose 2 morality."
+    },
+    {
+      "id": "plot_48",
       "name": "The Wolf",
       "image_name": "plot_thewolf",
       "description": "Your eyes meet those of a frail looking wolf crouched in the cover of shadows. It looks like the wolf is starving as it cannot even muster the strength to growl.",
-      "doom": 2
+      "curse": 1,
+      "bt1text": "Feed the wolf",
+      "bt1cont": "Lose 1 ration and 2 health. Gain 1 morality.",
+      "bt2text": "Ignore the wolf",
+      "bt2cont": "Lose 1 morality."
+    },
+    {
+      "id": "plot_49",
+      "name": "The Wicked One",
+      "image_name": "plot_thewickedone",
+      "description": "You are met in the clearing by a shadowy figure. As you reach for your weapon, the figure extends his hand upwards in a gesture of peace. You keep some distance between yourself and the cloaked figure as he speaks. 'It must be such a burden to carry those blessings from the dying Gods. I can carry them for you.'",
+      "curse": 2,
+      "bt1text": "Sell your blessings",
+      "bt1cont": "Lose 2 blessings and gain 2 potion.",
+      "bt2text": "Walk away",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_50",
+      "name": "Three Cultists",
+      "image_name": "plot_threecultists",
+      "description": "In a hollowed-out cavern reeking of incense and sulfur, three dark cultists kneel in a perfect circle around a pulsing, violet pentagram. They are chanting rhythmically in a harsh, guttural language that makes your ears bleed slightly. In the center of their summoning circle floats a dark, mesmerizing grimoire crackling with wild, untamed magic. If they complete their ritual, something terrible will surely enter this world. You can interrupt the dangerous ceremony with violence, or you can flee as fast as you can, preserving your soul but exhausting yourself in the process.",
+      "curse": 2,
+      "bt1text": "Interrupt the dark ritual",
+      "bt1cont": "Lose 1 health. Gain 1 skill and lose 2 morality.",
+      "bt2text": "Ignore them and run away",
+      "bt2cont": "Lose 2 energy and gain 1 blessing."
+    },
+    {
+      "id": "plot_51",
+      "name": "The Thugs' Feast",
+      "image_name": "plot_thugsfeast",
+      "description": "The unmistakable smell of a cookfire leads you to a grim scene: two hulking, heavily scarred brutes are huddled together over a terrified, completely defenseless traveler whom they have bound in thick ropes. They are casually sharpening their cleavers, making sickening jokes about which part to roast first. As you peer from behind a stalagmite, the captive traveler manages to turn his head and locks eyes with you. Tears stream down his dirt-streaked face as he silently pleads for his life.",
+      "curse": 1,
+      "bt1text": "Intervene and fight",
+      "bt1cont": "Lose 3 health and gain 1 Poison. Gain 2 morality.",
+      "bt2text": "Keep moving on",
+      "bt2cont": "Lose 1 morality.."
+    },
+    {
+      "id": "plot_52",
+      "name": "The Torturer",
+      "image_name": "plot_torturer",
+      "description": "You carefully peek into a brightly lit, blood-stained chamber to see a heavily muscled, masked torturer methodically cleaning a rack of horrific spiked instruments. Slumped unconscious in the iron chains against the back wall is a severely beaten prisoner. The torturer hums a cheerful tune as he works, completely unaware of your stealthy presence at the doorway. You have a fleeting opportunity to launch a surprise attack to liberate the doomed captive, but the sheer size and brutal weaponry of the executioner make it a very deadly proposition.",
+      "curse": 2,
+      "bt1text": "Slay the torturer to free the prisoner",
+      "bt1cont": "Lose 3 health. Gain 2 morality and 2 gold.",
+      "bt2text": "Sneak away quietly",
+      "bt2cont": "Lose 1 morality."
+    },
+    {
+      "id": "plot_53",
+      "name": "Wall Worm",
+      "image_name": "plot_wallworm",
+      "description": "The seemingly solid stone wall beside you suddenly bursts outward in an explosion of gravel and dust. A massive, fleshy pale worm erupts from the newly formed burrow, blindly snapping its massive, scythe-like mandibles in your direction as blind instinct drives it to hunt. Thick, acidic slime drips from its maw. Stuck fast in the gelatinous ooze right near the edge of its newly dug tunnel is a shiny, perfectly cut gemstone, completely untouched by the creature's digestive fluids.",
+      "curse": 1,
+      "bt1text": "Fight for the gem",
+      "bt1cont": "Gain 2 poison. Gain 2 gold.",
+      "bt2text": "Sneak past carefully",
+      "bt2cont": "Lose 1 energy."
+    },
+    {
+      "id": "plot_54",
+      "name": "Wastewater Pit",
+      "image_name": "plot_wastewaterpit",
+      "description": "The corridor ends abruptly at a massive, bubbling pit of highly toxic, neon-green wastewater. The foul-smelling liquid spits acidic sludge into the air, burning small holes into the stone ceiling above. Floating precariously in the center of the hazardous, churning pool is the half-dissolved skeletal remain of a former adventurer, their bony fingers still tightly clutching a high-quality leather pouch that appears miraculously resistant to the harsh acid. Reaching it requires a dangerous leap of faith and extreme balance.",
+      "curse": 1,
+      "bt1text": "Risk the acid to get the pouch",
+      "bt1cont": "Lose 3 health. Gain 2 potion.",
+      "bt2text": "Walk away safely",
+      "bt2cont": "Nothing happens."
+    },
+    {
+      "id": "plot_55",
+      "name": "Winged Beast Ambush",
+      "image_name": "plot_wingedambush",
+      "description": "Suddenly, a terrifying shriek shatters the cavern's silence as a massive, leathery winged beast drops from the pitch-black ceiling directly onto your shoulders. Its jagged claws tear into your armor, and its foul, carrion-scented breath washes over your face as it attempts to pin you to the jagged stone floor. You have only a split second to react to this deadly ambush—either draw your weapon and fight back with everything you have, or attempt to shake the beast off and sprint blindly into the dark corridors ahead.",
+      "curse": 2,
+      "bt1text": "Fight off the ambush",
+      "bt1cont": "Lose 4 health. Gain 1 loot and 1 xp.",
+      "bt2text": "Flee into the dark",
+      "bt2cont": "Lose 1 energy and 1 health."
     }
   ],
   "bosses": [
     {
       "id": "boss_01",
       "name": "Lich",
-      "image_name": "enemy_lich",
+      "image_name": "bosses_lich",
       "hp": 20,
       "base_damage": 4,
-      "reward_type": 2,
+      "reward_type": 1,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "toxic"
+      "weakness": "undead",
+      "eff_1": "When the Lich hits with his attack, he steals 2 energy."
     },
     {
       "id": "boss_02",
       "name": "Lurker",
-      "image_name": "enemy_lurker",
+      "image_name": "bosses_lurker",
       "hp": 22,
       "base_damage": 5,
-      "reward_type": 2,
+      "reward_type": 1,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "ice"
+      "weakness": "ice",
+      "eff_1": "Attacks from the Lurker ignore all defensive bonuses from shields and bucklers. When this boss has 7 or less health remaining, it deals double damage."
     },
     {
       "id": "boss_03",
       "name": "Naga",
-      "image_name": "enemy_naga",
+      "image_name": "bosses_naga",
       "hp": 21,
       "base_damage": 3,
-      "reward_type": 2,
+      "reward_type": 1,
       "loot_gold": 0,
       "exp": 1,
-      "weakness": "fire"
+      "weakness": "fire",
+      "eff_1": "Each time you are hit by the Naga, you gain 2 poison."
+    },
+    {
+      "id": "boss_04",
+      "name": "Crystal Drake",
+      "image_name": "bosses_crystaldrake",
+      "hp": 23,
+      "base_damage": 5,
+      "reward_type": 2,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "Each time you deal damage to the Crystal Drake with a normal attack, you take 2 damage."
+    },
+    {
+      "id": "boss_05",
+      "name": "Cyclops",
+      "image_name": "bosses_cyclops",
+      "hp": 22,
+      "base_damage": 6,
+      "reward_type": 1,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "fire",
+      "eff_1": "If the Cyclops deals 5 or more damage in a single hit, your primary weapon is destroyed."
+    },
+    {
+      "id": "boss_06",
+      "name": "Fire Elemental",
+      "image_name": "bosses_fireelemental",
+      "hp": 24,
+      "base_damage": 4,
+      "reward_type": 1,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "If the Fire Elemental deals 4 or more damage in a single hit, your body armor is destroyed. Each round, take 1 damage if you don't have body armor."
+    },
+    {
+      "id": "boss_07",
+      "name": "Galnok",
+      "image_name": "bosses_galnok",
+      "hp": 20,
+      "base_damage": 3,
+      "reward_type": 2,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "When Galnok rerolls for a critical attack, he rolls 2 dice instead of 1 as normal."
+    },
+    {
+      "id": "boss_08",
+      "name": "Hive Mother",
+      "image_name": "bosses_hivemother",
+      "hp": 23,
+      "base_damage": 5,
+      "reward_type": 2,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "ice",
+      "eff_1": "Each time you take damage, the Hive Mother heals 2 health."
+    },
+    {
+      "id": "boss_09",
+      "name": "Malicia",
+      "image_name": "bosses_malicia",
+      "hp": 20,
+      "base_damage": 5,
+      "reward_type": 2,
+      "loot_gold": 3,
+      "exp": 1,
+      "weakness": "undead",
+      "eff_1": "Each time you reroll, you take 1 damage and 1 poison."
+    },
+    {
+      "id": "boss_10",
+      "name": "Zogar",
+      "image_name": "bosses_zogar",
+      "hp": 24,
+      "base_damage": 7,
+      "reward_type": 3,
+      "loot_gold": 5,
+      "exp": 1,
+      "weakness": "",
+      "eff_1": "Zogar is immune to potion damage. If you deal more than 7 damage or less than 2 damage to Zogar, you take 1 damage."
+    }
+  ],
+
+  "mini_bosses": [
+    {
+      "id": "miniboss_01",
+      "name": "Goblin King",
+      "image_name": "minibosses_goblinking",
+      "hp": 13,
+      "base_damage": 4,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 2,
+      "weakness": "fire",
+      "eff_1": "At the start of each round, you lose 1 gold. If you cannot, you take 1 damage instead. "
+    },
+    {
+      "id": "miniboss_02",
+      "name": "Fire Scorpion",
+      "image_name": "minibosses_firescorpion",
+      "hp": 13,
+      "base_damage": 3,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 2,
+      "weakness": "ice",
+      "eff_1": "At the start of combat, you gain poison equal to the number of skills you have (maximum 5). ."
+    },
+    {
+      "id": "miniboss_03",
+      "name": "Tundress",
+      "image_name": "minibosses_tundress",
+      "hp": 9,
+      "base_damage": 4,
+      "reward_type": 1,
+      "loot_gold": 1,
+      "exp": 2,
+      "weakness": "fire",
+      "eff_1": ": Each time you take damage from Tundress, you lose 1 XP. If you cannot, lose 1 health instead. "
+    },
+    {
+      "id": "miniboss_04",
+      "name": "Death Knight",
+      "image_name": "minibosses_deathknight",
+      "hp": 12,
+      "base_damage": 2,
+      "reward_type": 1,
+      "loot_gold": 0,
+      "exp": 2,
+      "weakness": "undead",
+      "eff_1": "Each time you take damage from the Death Knight, you gain 1 curse. "
+    },
+    {
+      "id": "miniboss_05",
+      "name": "Dreadtrodon",
+      "image_name": "minibosses_dreadtrodon",
+      "hp": 13,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 2,
+      "weakness": "ice",
+      "eff_1": "This enemy’s base damage is increased by an amount equal to your morality."
+    },
+    {
+      "id": "miniboss_06",
+      "name": "Abonimation",
+      "image_name": "minibosses_abonimation",
+      "hp": 15,
+      "base_damage": 2,
+      "reward_type": 2,
+      "loot_gold": 0,
+      "exp": 2,
+      "weakness": "undead",
+      "eff_1": "If you deal 2 or less damage to the Abomination, it heals 3 health. "
+    }
+  ],
+  "Environments": [
+    {
+      "id": "environment_01",
+      "name": "The Sanctum",
+      "image_name": "environments_thesanctum",
+      "description": "A sense of calm rushes into your spirit, as your eyes behold a majestic oak in a clearing.",
+      "bad effect": "",
+      "good effect": "Immediately gain 1 blessing after draw this environments.If you resolve the treasure card on this level you gain a potion in addition to any other reward.If you resolve the altar on this level you gain 3 health in addition to any other reward.All enemies on this level that you defeat gain you an additional blessing."
+    },
+    {
+      "id": "environment_02",
+      "name": "The Shadow",
+      "image_name": "environments_theshadow",
+      "description": "You open your eyes as wide as you can in an attempt to collect as much light as possible.",
+      "bad effect": "Whenever you draw an ambush card as your first card, you must resolve the card, but it must be resolved as if it were drawn as the second card.",
+      "good effect": "If you resolve the treasure card on this level you gain an additional 2 gold. When you defeat any enemy on this level you gain a potion in addition to whatever other treasure they have."
+    },
+    {
+      "id": "environment_03",
+      "name": "The Deathgrotto",
+      "image_name": "environments_thedeathgrotto",
+      "description": "A chill runs up your spine as you find yourself in the murky catacombs, lined with the lost souls of the distant past.",
+      "bad effect": "All enemies with undead weakness on this level add +2 to their all damage during combat. You may not gain any thing from the Altar door on this level.",
+      "good effect": "All undead enemies on this level that you defeat gain you an additional gold."
+    },
+    {
+      "id": "environment_04",
+      "name": "The Frostglen",
+      "image_name": "environments_thefrostglen",
+      "description": "Your breath turns to frozen mist and your skin tightens as you enter a vast frozen valley.",
+      "bad effect": "All enemies on this level that are weak to fire add +2 to their damage during combat. You may not search for food when at the campsite and the mushroom grove does not contain rations.",
+      "good effect": "If you resolve the treasure card on this level you gain an additional potion. All enemies on this level that you defeat, that are weak to fire, gain you an additional gold."
+    },
+    {
+      "id": "environment_05",
+      "name": "The Plateaus",
+      "image_name": "environments_theplateaus",
+      "description": "A steady stiff breeze cuts across you as you gaze out at a vast maze of ledges.",
+      "bad effect": "If you resolve the labyrinth door on this level, you must discard an additional ration to escape.",
+      "good effect": "If you resolve the altar card on this level you gain health equal to your morality. If you face the boss on this level, you gain +2 damage to the sum of your attacks."
+    },
+    {
+      "id": "environment_06",
+      "name": "The Parched",
+      "image_name": "environments_theparched",
+      "description": "Your throat goes dry from the scorching heat as your feet shuffle through the ashy floor.",
+      "bad effect": "All enemies on this level that are weak to ice add +2 to their all damage during combat. You may not search for food when at the campsite and the mushroom grove door does not gain rations.",
+      "good effect": "You gain 2 additional blessing when you pray for a blessing at the altar. All enemies on this level that you defeat, that are weak to ice, gain you an additional gold."
+    },
+    {
+      "id": "environment_07",
+      "name": "The Abandoned",
+      "image_name": "environments_theabandoned",
+      "description": "The echo of distant dripping water is the only sound you can hear in this long forgotten mineshaft. Where did everyone go?",
+      "bad effect": "The arrow trap deals 2 damage to your health, as well as poisoning you. Treat the merchant card as an ambush card.",
+      "good effect": "If you resolve the treasure card on this level you gain an additional gold. If you resolve the altar on this level you gain a gold in addition to any other reward. All enemies on this level that you defeat gain you an additional gold."
+    },
+    {
+      "id": "environment_08",
+      "name": "The Bogland",
+      "image_name": "environments_thebogland",
+      "description": "Dense fog fills the air and a piercing stench hovers on this level of the dungeon.",
+      "bad effect": "All enemies on this level add +1 to their damage during combat.",
+      "good effect": "When searching at the campsite, you will gain 1 additional ration. If you encounter the mushroom grove you will gain 1 additional ration."
+    },
+    {
+      "id": "environment_09",
+      "name": "The Watch",
+      "image_name": "environments_thewatch",
+      "description": "The ground is spongy beneath your feet and the air stings your senses, but far worse are the numerous eyes tracking your movement.",
+      "bad effect": "Immediately gain 1 curse. If you resolve the camp door, you gain 1 curse.",
+      "good effect": "If you resolve the treasure door card on this level you gain 1 blessing."
     }
   ]
 }

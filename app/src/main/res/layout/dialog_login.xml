@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_login_card"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
+
+        <!-- ===== TIÊU ĐỀ ===== -->
+        <TextView
+            android:id="@+id/tvLoginTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="SIGN IN"
+            android:textColor="#FFD54F"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- ===== TRẠNG THÁI HIỆN TẠI ===== -->
+        <TextView
+            android:id="@+id/tvCurrentStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Not logged in"
+            android:textAlignment="center"
+            android:textColor="#AAAAAA"
+            android:textSize="11sp"
+            android:textStyle="normal"
+            android:visibility="gone" />
+
+        <!-- ===== INPUT DISPLAY NAME (ẩn mặc định) ===== -->
+        <EditText
+            android:id="@+id/edtDisplayName"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_event"
+            android:fontFamily="sans-serif"
+            android:hint="Display Name"
+            android:inputType="textPersonName"
+            android:maxLength="20"
+            android:paddingHorizontal="12dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            android:visibility="visible"
+            app:backgroundTint="@null" />
+
+        <!-- ===== INPUT EMAIL (ẩn mặc định) ===== -->
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_event"
+            android:fontFamily="sans-serif"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="12dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            android:visibility="visible"
+            app:backgroundTint="@null" />
+
+        <!-- ===== INPUT PASSWORD (ẩn mặc định) ===== -->
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/button_event"
+            android:fontFamily="sans-serif"
+            android:hint="Password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="12dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            android:visibility="visible"
+            app:backgroundTint="@null" />
+
+        <!-- ===== NÚT ĐĂNG NHẬP EMAIL ===== -->
+        <Button
+            android:id="@+id/btnLoginEmail"
+            android:layout_width="140dp"
+            android:layout_height="38dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/button_common"
+            android:fontFamily="sans-serif"
+            android:text="LOGIN"
+            android:textColor="#FFA500"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            app:backgroundTint="@null" />
+
+        <!-- ===== NÚT ĐĂNG KÝ ===== -->
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="140dp"
+            android:layout_height="38dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/button_common"
+            android:fontFamily="sans-serif"
+            android:text="REGISTER"
+            android:textColor="#FFA500"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            app:backgroundTint="@null" />
+
+        <!-- ===== ĐƯỜNG PHÂN CÁCH ===== -->
+        <View
+            android:id="@+id/viewSeparator"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="10dp"
+            android:background="#444444" />
+
+        <!-- ===== NÚT CHƠI ANONYMOUS ===== -->
+        <Button
+            android:id="@+id/btnPlayGuest"
+            android:layout_width="140dp"
+            android:layout_height="38dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button_common2"
+            android:fontFamily="sans-serif"
+            android:text="PLAY AS GUEST"
+            android:textColor="#CCCCCC"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            app:backgroundTint="@null" />
+
+        <!-- ===== NÚT QUAY LẠI (ẩn mặc định) ===== -->
+        <TextView
+            android:id="@+id/tvBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="← Back"
+            android:textColor="#999999"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:visibility="gone" />
+
+        <!-- ===== NÚT ĐĂNG XUẤT (Ẩn mặc định) ===== -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="140dp"
+            android:layout_height="38dp"
+            android:background="@drawable/button_common2"
+            android:fontFamily="sans-serif"
+            android:text="LOG OUT"
+            android:textColor="#FF5555"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
+
+        <!-- ===== LOADING ===== -->
+        <ProgressBar
+            android:id="@+id/progressLogin"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="4dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

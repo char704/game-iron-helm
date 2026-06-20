@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/inventoryRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_inventory"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="10dp">
+
+    <!-- Guideline: 62% left, 38% right -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  LEFT PANEL                                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/leftPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Overweight warning at the top of left panel -->
+        <TextView
+            android:id="@+id/tvOverweightWarning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="⚠ OVERWEIGHT! Drop some items"
+            android:textColor="#FF6B6B"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Top separator -->
+        <View
+            android:id="@+id/separatorTop"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/separator_gold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOverweightWarning" />
+
+        <!-- Equipment strip with slots on the left and weight info on the right -->
+        <LinearLayout
+            android:id="@+id/equipmentArea"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/separatorTop">
+
+            <!-- Slots (kept left-aligned) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/slotHead"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/slot_border_premium">
+
+                    <ImageView
+                        android:id="@+id/imgSlotHead"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:background="#99000000"
+                        android:gravity="center"
+                        android:text="Head"
+                        android:textColor="#C8B088"
+                        android:textSize="7sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slotBody"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/slot_border_premium">
+
+                    <ImageView
+                        android:id="@+id/imgSlotBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:background="#99000000"
+                        android:gravity="center"
+                        android:text="Body"
+                        android:textColor="#C8B088"
+                        android:textSize="7sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slotPrimary"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/slot_border_premium">
+
+                    <ImageView
+                        android:id="@+id/imgSlotPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:background="#99000000"
+                        android:gravity="center"
+                        android:text="Main"
+                        android:textColor="#C8B088"
+                        android:textSize="7sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slotOff"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/slot_border_premium">
+
+                    <ImageView
+                        android:id="@+id/imgSlotOff"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:background="#99000000"
+                        android:gravity="center"
+                        android:text="Off"
+                        android:textColor="#C8B088"
+                        android:textSize="7sp" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- flexible spacer -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Weight icon + numeric value on the right -->
+            <LinearLayout
+                android:id="@+id/weightContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="7dp">
+
+                <ImageView
+                    android:id="@+id/imgWeightIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/icon_weight"
+                    android:contentDescription="Weight"
+                    android:tooltipText="Current carrying capacity" />
+
+                <TextView
+                    android:id="@+id/tvWeightValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="0/14"
+                    android:textColor="#AD21C5"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Mid separator -->
+        <View
+            android:id="@+id/separatorMid"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/separator_gold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/equipmentArea" />
+
+        <!-- Tab layout for inventory categories -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayoutInventory"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="4dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/separatorMid"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="#E8C868"
+            app:tabIndicatorHeight="2dp"
+            app:tabMode="fixed"
+            app:tabSelectedTextColor="#E8C868"
+            app:tabTextColor="#8A7A60" />
+
+        <!-- Inventory grid will be placed below the tabs (RecyclerView declared later refers to this id) -->
+        <!-- Inventory Grid (main focus — fills remaining space of left panel) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvInventoryGrid"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="32dp"
+            android:clipToPadding="false"
+            android:paddingBottom="4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tabLayoutInventory" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  RIGHT PANEL (Item Details)                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/detailsPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Item image (large, prominent like reference) -->
+        <ImageView
+            android:id="@+id/detailsIcon"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_weight="2"
+            android:contentDescription="Item Icon"
+            android:scaleType="centerInside" />
+
+        <!-- Gold separator -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/separator_gold" />
+
+        <!-- Item name (large, fantasy serif font) -->
+        <TextView
+            android:id="@+id/detailsName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Item Name"
+            android:textColor="#DE9427"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Item type -->
+        <TextView
+            android:id="@+id/detailsType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:textColor="#792987"
+            android:textSize="11sp"
+            android:textStyle="italic" />
+
+        <!-- Description (scrollable) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:fadingEdge="vertical"
+            android:fillViewport="true">
+
+            <TextView
+                android:id="@+id/detailsDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="7dp"
+                android:layout_marginRight="7dp"
+                android:fontFamily="serif"
+                android:lineSpacingExtra="3dp"
+                android:text="Effect description..."
+                android:textColor="#5D201C"
+                android:textSize="12sp" />
+        </ScrollView>
+
+        <!-- Gold separator -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/separator_gold" />
+
+        <!-- Action Buttons (Use / Drop) -->
+        <LinearLayout
+            android:id="@+id/layoutActionButtons"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="10dp"
+            android:layout_weight="0.5"
+            android:gravity="center|top"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <Button
+                android:id="@+id/btnUse"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_use"
+                android:fontFamily="serif"
+                android:text="Use"
+                android:textColor="#FFEB3B"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnDrop"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_drop"
+                android:fontFamily="serif"
+                android:text="Drop"
+                android:textColor="#FFEB3B"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Placeholder when no item selected -->
+    <TextView
+        android:id="@+id/tvDetailPlaceholder"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:text="Select an item\nto view details"
+        android:textColor="#8A7A60"
+        android:textSize="13sp"
+        android:textStyle="italic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/guidelineVertical"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

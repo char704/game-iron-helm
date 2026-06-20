@@ -4,34 +4,161 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/treasure_background"
+    android:background="#1A1A1A"
     android:clickable="true"
     android:focusable="true"
     tools:context=".TreasureFragment">
 
-    <!-- Tiêu đề ở giữa màn hình -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <!-- ============ GUIDELINE chia đôi: Trái 40%, Phải 60% ============ -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="MÀN HÌNH KHO BÁU"
-        android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4" />
+
+    <!-- ============ VÙNG BÊN TRÁI — Ảnh minh họa (Thu nhỏ 2/3) ============ -->
+    <ImageView
+        android:id="@+id/imgTreasureArt"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="Treasure Art"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_door_treasure"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Nút HOÀN THÀNH ở góc trên cùng bên phải -->
-    <Button
-        android:id="@+id/btnComplete"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="HOÀN THÀNH"
+    <!-- ============ VÙNG BÊN PHẢI — Cốt truyện & 2 Nút lựa chọn ============ -->
+
+    <!-- Nửa trên: Tiêu đề + Nội dung câu chuyện -->
+    <ScrollView
+        android:id="@+id/scrollStory"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@+id/layoutChoices"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tiêu đề sự kiện -->
+            <TextView
+                android:id="@+id/tvTreasureTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Treasure"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- Nội dung câu chuyện (thay đổi theo isRevealed) -->
+            <TextView
+                android:id="@+id/tvTreasureStory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="You have found a treasure chest..."
+                android:textColor="#CCCCCC"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Nửa dưới: 2 nút lựa chọn -->
+    <LinearLayout
+        android:id="@+id/layoutChoices"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical">
+
+        <!-- ═══ Nút 1: Option 1 ═══ -->
+        <LinearLayout
+            android:id="@+id/btnTreasureOption1"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="8dp">
+
+            <TextView
+                android:id="@+id/tvOption1Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="..."
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvOption1Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="..."
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- ═══ Nút 2: Option 2 (có thể ẩn bằng GONE) ═══ -->
+        <LinearLayout
+            android:id="@+id/btnTreasureOption2"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/button_event"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvOption2Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="..."
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvOption2Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="..."
+                android:textColor="#80CBC4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

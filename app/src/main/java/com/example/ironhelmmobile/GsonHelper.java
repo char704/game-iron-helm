@@ -16,7 +16,7 @@ import java.lang.reflect.Type;
  * GsonHelper - Cung cấp instance Gson đã được cấu hình
  * để xử lý đúng các class kế thừa Card (polymorphism)
  *
- * Vấn đề: Player.inventory là List<Card> chứa nhiều kiểu con (TrappingData, SkillData, LootData...)
+ * Vấn đề: Player.inventory là List<Card> chứa nhiều kiểu con (LootData, SkillData, PotionData...)
  * Gson mặc định KHÔNG biết kiểu con khi deserialize abstract class.
  * => Cần thêm trường "_card_type" vào JSON để phân biệt.
  */
@@ -41,7 +41,7 @@ public class GsonHelper {
 
     /**
      * CardAdapter - Custom serializer/deserializer cho class cha Card
-     * Khi serialize: Thêm trường "_card_type" = tên class con (ví dụ: "TrappingData")
+     * Khi serialize: Thêm trường "_card_type" = tên class con (ví dụ: "LootData")
      * Khi deserialize: Đọc "_card_type" để biết cần tạo đúng kiểu con nào
      */
     private static class CardAdapter implements JsonSerializer<GameDataModels.Card>,
@@ -73,8 +73,7 @@ public class GsonHelper {
 
             // Map tên class sang kiểu cụ thể
             switch (typeName) {
-                case "TrappingData":
-                    return rawGson.fromJson(json, GameDataModels.TrappingData.class);
+                case "TrappingData": // backward compat: old saves had TrappingData
                 case "LootData":
                     return rawGson.fromJson(json, GameDataModels.LootData.class);
                 case "SkillData":
@@ -89,6 +88,8 @@ public class GsonHelper {
                     return rawGson.fromJson(json, GameDataModels.DoorData.class);
                 case "CharacterData":
                     return rawGson.fromJson(json, GameDataModels.CharacterData.class);
+                case "BossData":
+                    return rawGson.fromJson(json, GameDataModels.BossData.class);
                 default:
                     throw new JsonParseException("Không nhận dạng được kiểu Card: " + typeName);
             }

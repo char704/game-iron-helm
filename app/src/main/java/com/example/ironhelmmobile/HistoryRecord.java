@@ -2,50 +2,32 @@ package com.example.ironhelmmobile;
 
 /**
  * HistoryRecord - POJO lưu trữ kỷ lục một ván đấu đã kết thúc
- * Dùng để serialize/deserialize qua Gson khi hiển thị Lịch sử
+ * Chỉ lưu các cột hiển thị trên leaderboard (không lưu trạng thái game chi tiết)
  */
 public class HistoryRecord {
 
-    public boolean isWin;
+    public String playerName;
     public String characterName;
+    public String bossName;
     public int dungeonLevel;
-    public int hp;
-    public int maxHp;
-    public int poison;
-    public int gold;
-    public int ration;
-    public int xp;
-    public int blessing;
-    public int doom;
-    public int morality;
+    public boolean isWin;
+    public int totalScore;
     public long timestamp;
 
-    /**
-     * Constructor rỗng cho Gson deserialization
-     */
-    public HistoryRecord() {
-    }
+    /** Constructor rỗng cho Gson deserialization */
+    public HistoryRecord() {}
 
     /**
-     * Constructor chính - tạo record từ Player khi game over
-     *
-     * @param player Đối tượng Player tại thời điểm game over
-     * @param isWin  true nếu thắng, false nếu thua
+     * Constructor chính - tạo record khi game over với các giá trị đã tính sẵn
      */
-    public HistoryRecord(Player player, boolean isWin) {
+    public HistoryRecord(String playerName, String characterName, String bossName,
+                         int dungeonLevel, boolean isWin, int totalScore) {
+        this.playerName = playerName;
+        this.characterName = characterName;
+        this.bossName = bossName;
+        this.dungeonLevel = dungeonLevel;
         this.isWin = isWin;
-        this.characterName = player.getName();
-        this.dungeonLevel = player.dungeonLevel;
-        this.hp = player.getCurrentHp();
-        this.maxHp = player.getMaxHp();
-        this.poison = player.getPoison();
-        this.gold = player.getGold();
-        this.ration = player.getRation();
-        this.xp = player.getXp();
-        this.blessing = player.getBlessing();
-        this.doom = player.getDoom();
-        this.morality = player.getMorality();
+        this.totalScore = totalScore;
         this.timestamp = System.currentTimeMillis();
     }
 }
-

@@ -1,75 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000"
-    tools:context=".GameOverFragment">
+    android:background="@drawable/background_gameover">
 
-    <!-- Tiêu đề THẮNG / THUA -->
+    <!-- ════════════════════════════════════════════
+         NÚT VỀ MENU — Góc trên bên phải
+         ════════════════════════════════════════════ -->
+    <Button
+        android:id="@+id/btnBackToMenu"
+        android:layout_width="150dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/button_next"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingHorizontal="16dp"
+        android:text="BACK TO MENU"
+        android:textAlignment="viewStart"
+        android:textColor="#E7BC3B"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ════════════════════════════════════════════
+         TIÊU ĐỀ + SUBTITLE — Giữa phía trên
+         ════════════════════════════════════════════ -->
     <TextView
         android:id="@+id/tvGameOverTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:text="GAME OVER"
         android:textColor="#FF5555"
-        android:textSize="40sp"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:layout_marginTop="40dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnBackToMenu"
+        app:layout_constraintHorizontal_bias="0.6"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Subtitle (ví dụ: "Bạn đã bị đánh bại!" / "Chiến thắng vẻ vang!") -->
-    <TextView
-        android:id="@+id/tvGameOverSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text=""
-        android:textColor="#AAAAAA"
-        android:textSize="16sp"
-        android:layout_marginTop="8dp"
+    <!-- ════════════════════════════════════════════
+         TAB LAYOUT — 2 tab: TỔNG KẾT | BẢNG XẾP HẠNG
+         ════════════════════════════════════════════ -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutGameOver"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/background_line"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvGameOverTitle" />
+        app:layout_constraintTop_toBottomOf="@id/tvGameOverTitle"
+        app:layout_constraintWidth_max="400dp"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="#FFD700"
+        app:tabIndicatorHeight="3dp"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="#E91E63"
+        app:tabTextColor="#4CAF50">
 
-    <!-- ScrollView chứa chi tiết chỉ số -->
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SUMMARY" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LEADERBOARD" />
+
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- ════════════════════════════════════════════
+         NỘI DUNG TAB 0 — TỔNG KẾT ĐIỂM (SCROLLABLE)
+         ════════════════════════════════════════════ -->
     <ScrollView
+        android:id="@+id/layoutResult"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="16dp"
-        android:paddingHorizontal="32dp"
-        app:layout_constraintBottom_toTopOf="@id/btnBackToMenu"
+        android:layout_marginTop="4dp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvGameOverSubtitle">
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutGameOver"
+        app:layout_constraintWidth_max="360dp">
 
-        <TextView
-            android:id="@+id/tvStats"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="#DDDDDD"
-            android:textSize="15sp"
-            android:lineSpacingExtra="6dp" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="12dp">
+
+            <!-- Bảng điểm chi tiết -->
+            <TableLayout
+                android:id="@+id/tableScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:stretchColumns="0" />
+
+            <!-- Đường kẻ -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:background="#555555" />
+
+            <!-- Tổng điểm -->
+            <TextView
+                android:id="@+id/tvTotalScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="6dp"
+                android:text="TOTAL SCORE: 0"
+                android:textColor="#FFD700"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Xếp hạng nghỉ hưu -->
+            <TextView
+                android:id="@+id/tvRetirementRank"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="italic" />
+
+        </LinearLayout>
 
     </ScrollView>
 
-    <!-- Nút Về Menu Chính -->
-    <Button
-        android:id="@+id/btnBackToMenu"
-        android:layout_width="220dp"
-        android:layout_height="50dp"
-        android:layout_marginBottom="32dp"
-        android:text="VỀ MENU CHÍNH"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
+
+    <!-- ════════════════════════════════════════════
+         NỘI DUNG TAB 1 — BẢNG XẾP HẠNG (placeholder)
+         ════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutScoreboard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutGameOver"
+        app:layout_constraintWidth_max="400dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="4dp"
+            android:text="No data available...\n(Waiting for Database update)"
+            android:textAlignment="center"
+            android:textColor="#666666"
+            android:textSize="16sp" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

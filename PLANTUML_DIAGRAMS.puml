@@ -1,0 +1,986 @@
+@startuml Iron_Helm_Use_Case
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Player" as player
+actor "System" as sys
+
+rectangle "Iron Helm Mobile System" {
+
+  ' ============= MAIN MENU =============
+  package "Main Menu" {
+    usecase "Start New Game" as UC_Start
+    usecase "Continue Game" as UC_Continue
+    usecase "View Achievements" as UC_Achievements
+    usecase "View Card Library" as UC_Library
+    usecase "View History" as UC_History
+    usecase "View Tutorial" as UC_Tutorial
+    usecase "Settings" as UC_Settings
+    usecase "Exit Game" as UC_Exit
+  }
+
+  ' ============= SETUP PHASE =============
+  package "Setup Phase" {
+    usecase "Choose Character" as UC_SelectChar
+    usecase "Choose Boss Target" as UC_SelectBoss
+    usecase "Toggle Environment System" as UC_ToggleEnv
+    usecase "Initialize Decks" as UC_InitDecks
+  }
+
+  ' ============= DUNGEON EXPLORATION =============
+  package "Dungeon Loop (Core Gameplay)" {
+    usecase "Explore Dungeon" as UC_Loop
+
+    ' HUD & Management
+    usecase "View HUD Stats" as UC_HUD
+    usecase "Manage Inventory" as UC_Inventory
+    usecase "Equip Items" as UC_Equip
+    usecase "Use Consumables" as UC_UseItem
+    usecase "Discard Items" as UC_DiscardItem
+    usecase "View Discard Pile" as UC_ViewDiscard
+    usecase "Game Options" as UC_Options
+    usecase "Adjust Music/SFX" as UC_Audio
+    usecase "Save Game" as UC_Save
+    usecase "Quit to Menu" as UC_Quit
+
+    ' Door Drawing
+    usecase "Draw 2 Door Cards" as UC_Draw
+    usecase "Ignore 1st Card (-1 Energy)" as UC_Ignore
+    usecase "Select Door" as UC_SelectDoor
+    usecase "Flip Door Animation" as UC_FlipDoor
+    usecase "Resolve Encounter" as UC_Resolve
+  }
+
+  ' ============= EVENT TYPES =============
+  package "Encounter Events" {
+    usecase "Combat Event" as UC_Combat
+    usecase "Merchant Event" as UC_Merchant
+    usecase "Camp Event" as UC_Camp
+    usecase "Treasure Event" as UC_Treasure
+    usecase "Altar Event" as UC_Altar
+    usecase "Trap Event" as UC_Trap
+    usecase "Labyrinth Event" as UC_Labyrinth
+    usecase "Fountain Event" as UC_Fountain
+    usecase "Mushroom Grove Event" as UC_Mushroom
+    usecase "Archangel Event" as UC_Archangel
+    usecase "False Idol Event" as UC_FalseIdol
+    usecase "Plot Story Event" as UC_Plot
+  }
+
+  ' ============= COMBAT SYSTEM =============
+  package "Combat System" {
+    usecase "Engage Combat" as UC_EngageCombat
+    usecase "Player Turn" as UC_PlayerTurn
+    usecase "Choose Energy Cost" as UC_ChooseEnergy
+    usecase "Roll Dice (3D)" as UC_RollDice
+    usecase "Calculate Damage" as UC_CalcDamage
+    usecase "Apply Skills/Buffs" as UC_ApplyBuff
+    usecase "Damage Monster" as UC_DamageMonster
+    usecase "Monster Turn" as UC_MonsterTurn
+    usecase "Check Reactions" as UC_CheckReaction
+    usecase "Apply Defense" as UC_ApplyDefense
+    usecase "Damage Player" as UC_DamagePlayer
+    usecase "Use Combat Potion" as UC_CombatPotion
+    usecase "Activate Special Skill" as UC_SpecialSkill
+  }
+
+  ' ============= VICTORY & REWARDS =============
+  package "Victory & Rewards" {
+    usecase "Player Victory" as UC_Victory
+    usecase "Show Chest Reveal" as UC_ChestReveal
+    usecase "Tap to Open Chest" as UC_TapChest
+    usecase "Show Reward Dialog" as UC_ShowReward
+    usecase "Draw Loot Cards" as UC_DrawLoot
+    usecase "Draw Potion Cards" as UC_DrawPotion
+    usecase "Choose Skill Reward" as UC_ChooseSkill
+    usecase "Claim Rewards" as UC_ClaimReward
+    usecase "Check Weight Limit" as UC_CheckWeight
+  }
+
+  ' ============= END OF LEVEL =============
+  package "Level Transition" {
+    usecase "End of Dungeon Level" as UC_EndLevel
+    usecase "Consume Ration" as UC_ConsumeRation
+    usecase "Apply Level Skills" as UC_LevelSkills
+    usecase "Draw Environment" as UC_DrawEnv
+    usecase "Reshuffle Door Deck" as UC_Reshuffle
+    usecase "Check Curse Threshold" as UC_CheckCurse
+    usecase "Auto-Save Game" as UC_AutoSave
+  }
+
+  ' ============= BOSS FIGHT =============
+  package "Boss Fight" {
+    usecase "Trigger Boss Fight" as UC_TriggerBoss
+    usecase "Show Boss Intro" as UC_BossIntro
+    usecase "Display Boss Weakness" as UC_BossWeakness
+    usecase "Fight Final Boss" as UC_FightBoss
+    usecase "Fight Mini-Boss" as UC_FightMiniBoss
+    usecase "Boss Victory" as UC_BossVictory
+    usecase "Boss Defeat" as UC_BossDefeat
+  }
+
+  ' ============= GAME OVER =============
+  package "Game Ending" {
+    usecase "Process Game Over" as UC_GameOver
+    usecase "Calculate Total Score" as UC_CalcScore
+    usecase "Show Animated Score" as UC_AnimScore
+    usecase "Display Final Stats" as UC_FinalStats
+    usecase "Save History Record" as UC_SaveHistory
+    usecase "Upload to Firebase" as UC_UploadFirebase
+    usecase "Clear Current Save" as UC_ClearSave
+    usecase "Check Win Achievements" as UC_CheckWinAch
+    usecase "Return to Menu" as UC_ReturnMenu
+  }
+
+  ' ============= ACHIEVEMENT SYSTEM =============
+  package "Achievement System (Cross-cutting)" {
+    usecase "Track Monster Kills" as UC_TrackKills
+    usecase "Track Boss Kills" as UC_TrackBoss
+    usecase "Track Damage Dealt" as UC_TrackDamage
+    usecase "Track Stats" as UC_TrackStats
+    usecase "Unlock Achievement" as UC_UnlockAch
+    usecase "Show Achievement Toast" as UC_ShowAchToast
+    usecase "Check Completionist" as UC_CheckCompletionist
+  }
+}
+
+' ==================== RELATIONSHIPS ====================
+
+' --- PLAYER → MENU ---
+player --> UC_Start
+player --> UC_Continue
+player --> UC_Achievements
+player --> UC_Library
+player --> UC_History
+player --> UC_Tutorial
+player --> UC_Settings
+player --> UC_Exit
+
+' --- START GAME FLOW ---
+UC_Start ..> UC_SelectChar : <<include>>
+UC_SelectChar ..> UC_SelectBoss : <<include>>
+UC_SelectChar ..> UC_ToggleEnv : <<extend>>
+UC_SelectChar ..> UC_InitDecks : <<include>>
+UC_InitDecks ..> UC_Loop : <<include>>
+
+' --- CONTINUE GAME ---
+UC_Continue ..> UC_Loop : <<include>>
+
+' --- DUNGEON LOOP MANAGEMENT ---
+UC_Loop ..> UC_HUD : <<include>>
+UC_Loop <.. UC_Inventory : <<extend>>
+UC_Inventory ..> UC_Equip : <<include>>
+UC_Inventory ..> UC_UseItem : <<include>>
+UC_Inventory ..> UC_DiscardItem : <<include>>
+
+UC_Loop <.. UC_ViewDiscard : <<extend>>
+UC_Loop <.. UC_Options : <<extend>>
+UC_Options ..> UC_Audio : <<include>>
+UC_Options ..> UC_Save : <<include>>
+UC_Options ..> UC_Quit : <<include>>
+
+' --- DOOR DRAWING & RESOLUTION ---
+UC_Loop ..> UC_Draw : <<include>>
+UC_Draw <.. UC_Ignore : <<extend>>
+UC_Draw ..> UC_SelectDoor : <<include>>
+UC_SelectDoor ..> UC_FlipDoor : <<include>>
+UC_FlipDoor ..> UC_Resolve : <<include>>
+
+' --- EVENT BRANCHING ---
+UC_Resolve <.. UC_Combat : <<extend>>
+UC_Resolve <.. UC_Merchant : <<extend>>
+UC_Resolve <.. UC_Camp : <<extend>>
+UC_Resolve <.. UC_Treasure : <<extend>>
+UC_Resolve <.. UC_Altar : <<extend>>
+UC_Resolve <.. UC_Trap : <<extend>>
+UC_Resolve <.. UC_Labyrinth : <<extend>>
+UC_Resolve <.. UC_Fountain : <<extend>>
+UC_Resolve <.. UC_Mushroom : <<extend>>
+UC_Resolve <.. UC_Archangel : <<extend>>
+UC_Resolve <.. UC_FalseIdol : <<extend>>
+UC_Resolve <.. UC_Plot : <<extend>>
+
+' --- COMBAT FLOW ---
+UC_Combat ..> UC_EngageCombat : <<include>>
+UC_EngageCombat ..> UC_PlayerTurn : <<include>>
+UC_PlayerTurn ..> UC_ChooseEnergy : <<include>>
+UC_PlayerTurn ..> UC_RollDice : <<include>>
+UC_PlayerTurn ..> UC_CalcDamage : <<include>>
+UC_PlayerTurn ..> UC_ApplyBuff : <<include>>
+UC_PlayerTurn ..> UC_DamageMonster : <<include>>
+UC_PlayerTurn <.. UC_CombatPotion : <<extend>>
+UC_PlayerTurn <.. UC_SpecialSkill : <<extend>>
+
+UC_EngageCombat ..> UC_MonsterTurn : <<include>>
+UC_MonsterTurn ..> UC_CheckReaction : <<include>>
+UC_MonsterTurn ..> UC_ApplyDefense : <<include>>
+UC_MonsterTurn ..> UC_DamagePlayer : <<include>>
+
+' --- VICTORY & REWARDS ---
+UC_DamageMonster <.. UC_Victory : <<extend>>
+UC_Victory ..> UC_ChestReveal : <<include>>
+UC_ChestReveal ..> UC_TapChest : <<include>>
+UC_TapChest ..> UC_ShowReward : <<include>>
+UC_ShowReward ..> UC_DrawLoot : <<include>>
+UC_ShowReward ..> UC_DrawPotion : <<include>>
+UC_ShowReward <.. UC_ChooseSkill : <<extend>>
+UC_ShowReward ..> UC_ClaimReward : <<include>>
+UC_ClaimReward ..> UC_CheckWeight : <<include>>
+
+' --- END OF LEVEL ---
+UC_Draw <.. UC_EndLevel : <<extend>>
+UC_EndLevel ..> UC_ConsumeRation : <<include>>
+UC_EndLevel ..> UC_ApplyLevelSkills : <<include>>
+UC_EndLevel ..> UC_DrawEnv : <<include>>
+UC_EndLevel ..> UC_Reshuffle : <<include>>
+UC_EndLevel ..> UC_CheckCurse : <<include>>
+UC_EndLevel ..> UC_AutoSave : <<include>>
+
+' --- BOSS FIGHT TRIGGER ---
+UC_CheckCurse <.. UC_TriggerBoss : <<extend>>
+UC_TriggerBoss ..> UC_BossIntro : <<include>>
+UC_BossIntro ..> UC_BossWeakness : <<include>>
+UC_TriggerBoss ..> UC_FightBoss : <<include>>
+UC_CheckCurse <.. UC_FightMiniBoss : <<extend>>
+
+UC_FightBoss <.. UC_BossVictory : <<extend>>
+UC_FightBoss <.. UC_BossDefeat : <<extend>>
+
+' --- GAME OVER ---
+UC_BossVictory ..> UC_GameOver : <<include>>
+UC_BossDefeat ..> UC_GameOver : <<include>>
+UC_DamagePlayer <.. UC_GameOver : <<extend>>
+
+UC_GameOver ..> UC_CalcScore : <<include>>
+UC_GameOver ..> UC_AnimScore : <<include>>
+UC_GameOver ..> UC_FinalStats : <<include>>
+UC_GameOver ..> UC_SaveHistory : <<include>>
+UC_GameOver ..> UC_UploadFirebase : <<include>>
+UC_GameOver ..> UC_ClearSave : <<include>>
+UC_GameOver ..> UC_CheckWinAch : <<include>>
+UC_GameOver ..> UC_ReturnMenu : <<include>>
+
+' --- ACHIEVEMENT TRACKING ---
+UC_DamageMonster ..> UC_TrackKills : <<include>>
+UC_BossVictory ..> UC_TrackBoss : <<include>>
+UC_CalcDamage ..> UC_TrackDamage : <<include>>
+UC_ClaimReward ..> UC_TrackStats : <<include>>
+
+UC_TrackKills ..> UC_UnlockAch : <<include>>
+UC_TrackBoss ..> UC_UnlockAch : <<include>>
+UC_TrackDamage ..> UC_UnlockAch : <<include>>
+UC_TrackStats ..> UC_UnlockAch : <<include>>
+
+UC_UnlockAch ..> UC_ShowAchToast : <<include>>
+UC_UnlockAch ..> UC_CheckCompletionist : <<include>>
+
+' --- SYSTEM AUTOMATED ACTIONS ---
+sys --> UC_InitDecks : Shuffle 14 decks
+sys --> UC_RollDice : Calculate 3D physics
+sys --> UC_CalcDamage : Sum dice + bonuses
+sys --> UC_MonsterTurn : AI decision
+sys --> UC_DrawLoot : Random from deck
+sys --> UC_CheckWeight : Validate capacity
+sys --> UC_ConsumeRation : Auto consume
+sys --> UC_CheckCurse : Threshold check
+sys --> UC_CalcScore : Score formula
+sys --> UC_TrackKills : Cumulative counter
+sys --> UC_UnlockAch : Check thresholds
+sys --> UC_AutoSave : Serialize state
+
+@enduml
+
+' ==============================================================================
+' SEQUENCE DIAGRAM 1: START NEW GAME FLOW
+' ==============================================================================
+
+@startuml Iron_Helm_Start_Game_Sequence
+actor Player
+participant "MenuFragment" as Menu
+participant "CharacterSelectFragment" as CharSelect
+participant "MainActivity" as MA
+participant "GameMainFragment" as GMF
+
+Player -> Menu : Click "New Game"
+activate Menu
+
+Menu -> CharSelect : Navigate to Character Select
+activate CharSelect
+deactivate Menu
+
+CharSelect -> Player : Display Heroes & Bosses
+Player -> CharSelect : Select Knight
+Player -> CharSelect : Select Dragon Boss
+Player -> CharSelect : Toggle Environment ON
+Player -> CharSelect : Click "START"
+
+CharSelect -> MA : Create Player from CharacterData
+activate MA
+
+MA -> MA : Store selectedBossId
+MA -> MA : initDecks()\nShuffle 14 decks
+
+MA -> GMF : Navigate to GameMainFragment
+activate GMF
+deactivate CharSelect
+
+GMF -> MA : Request 2 doors
+MA -> GMF : Return 2 DoorData
+
+GMF -> GMF : Display doors on table
+GMF -> MA : Play Environment BGM
+GMF -> Player : Show game screen
+deactivate MA
+deactivate GMF
+
+@enduml
+
+' ==============================================================================
+' SEQUENCE DIAGRAM 2: COMBAT TURN WITH DICE
+' ==============================================================================
+
+@startuml Iron_Helm_Combat_Turn_Sequence
+actor Player
+participant "CombatFragment" as CF
+participant "MainActivity" as MA
+participant "WebView\n(3D Dice)" as WV
+participant "AchievementManager" as AM
+participant "GameMainFragment" as GMF
+
+Player -> CF : Click "Attack (Energy 1)"
+activate CF
+
+CF -> CF : Validate energy >= 1
+CF -> MA : triggerGlobalDiceRoll(2, false)
+activate MA
+
+MA -> WV : setVisibility(VISIBLE)
+activate WV
+MA -> WV : evaluateJavascript("rollDice(2, false)")
+
+WV -> WV : Three.js physics simulation
+WV -> Player : Display falling dice
+Player -> WV : Watch animation
+
+WV -> MA : AndroidBridge.onDiceRolled("3,5")
+deactivate WV
+MA -> MA : Parse results: [3, 5]
+
+MA -> CF : callback.onDiceResult([3, 5])
+deactivate MA
+
+CF -> CF : Calculate damage\n= 3+5 = 8\n+ Weapon(+2)\n+ Blessing(+1)\n= 11 total
+
+CF -> Player : Show SlashView animation
+CF -> Player : Show floating "-11" damage
+
+CF -> CF : monster.hp -= 11
+
+CF -> AM : checkPlayerDamage(11, monsterHpBefore, maxHp)
+activate AM
+AM -> AM : Check "Heavy Strike" (>=10) ✓
+AM -> AM : unlockAchievement(HEAVY_STRIKE)
+AM -> Player : Show toast "Heavy Strike Unlocked!"
+deactivate AM
+
+CF -> CF : Check monster.hp <= 0?
+alt Monster Still Alive
+    CF -> CF : Start Monster Turn
+    CF -> MA : triggerGlobalDiceRoll(enemyDice, true)
+    note right: Red dice for enemy
+else Monster Dead
+    CF -> CF : Show death animation
+    CF -> Player : Show ChestRevealDialog
+end
+
+deactivate CF
+
+@enduml
+
+' ==============================================================================
+' SEQUENCE DIAGRAM 3: REWARD FLOW
+' ==============================================================================
+
+@startuml Iron_Helm_Reward_Sequence
+actor Player
+participant "CombatFragment" as CF
+participant "ChestRevealDialog" as Chest
+participant "RewardDialog" as Reward
+participant "MainActivity" as MA
+participant "GameMainFragment" as GMF
+
+CF -> CF : Monster HP = 0
+CF -> CF : Calculate rewards\nbased on rewardType
+
+CF -> Chest : Show ChestRevealDialog\n(lootCount=1, potionCount=1,\ngold=15, xp=5)
+activate Chest
+
+Chest -> Player : Display chest (Lottie progress=0%)
+Player -> Chest : Tap chest
+Chest -> Chest : progress += 25%
+Chest -> Player : Animate to 25%
+
+Player -> Chest : Tap x3 more
+Chest -> Chest : progress = 100%
+Chest -> Player : Play open animation
+
+Chest -> Reward : dismiss() and show RewardDialog
+deactivate Chest
+activate Reward
+
+Reward -> MA : drawLoot(1)
+activate MA
+MA -> MA : lootDrawDeck.remove(0)
+MA -> Reward : Return LootData
+deactivate MA
+
+Reward -> MA : drawPotion(1)
+activate MA
+MA -> MA : potionDrawDeck.remove(0)
+MA -> Reward : Return PotionData
+deactivate MA
+
+Reward -> Player : Display cards in ScrollView\n+ Gold icons\n+ XP icons
+
+Player -> Reward : Click "CLAIM REWARDS"
+
+Reward -> MA : player.addToInventory(cards)
+activate MA
+Reward -> MA : player.modifyGold(+15)
+Reward -> MA : player.modifyXp(+5)
+
+MA -> MA : Check weight limit
+alt Weight OK
+    MA -> Reward : Success
+else Overweight
+    MA -> Reward : Overweight error
+    Reward -> Player : Force open Inventory to discard
+end
+deactivate MA
+
+Reward -> GMF : popEventWithTransition()
+deactivate Reward
+activate GMF
+
+GMF -> GMF : Door transition animation
+GMF -> GMF : updateHUD()
+GMF -> Player : Show updated stats
+GMF -> GMF : drawNewDoors()
+deactivate GMF
+
+@enduml
+
+' ==============================================================================
+' STATE MACHINE DIAGRAM: GAME SESSION LIFECYCLE
+' ==============================================================================
+
+@startuml Iron_Helm_State_Machine
+[*] --> MainMenu
+
+MainMenu --> CharacterSelect : New Game
+MainMenu --> DungeonLoop : Continue Game (load save)
+MainMenu --> Achievements : View Achievements
+MainMenu --> History : View History
+MainMenu --> [*] : Exit
+
+CharacterSelect --> DungeonLoop : Confirm & Start
+
+state DungeonLoop {
+  [*] --> Drawing2Doors
+
+  Drawing2Doors --> DoorSelected : Player selects
+  Drawing2Doors --> Options : Open Options
+  Options --> Drawing2Doors : Close
+
+  DoorSelected --> FlippingCard : Animate flip
+  FlippingCard --> EventResolution : Read event type
+
+  state EventResolution {
+    [*] --> DetermineEvent
+    DetermineEvent --> CombatEvent : "skirmish"/"ambush"
+    DetermineEvent --> MerchantEvent : "merchant"
+    DetermineEvent --> CampEvent : "camp"
+    DetermineEvent --> TreasureEvent : "treasure"
+    DetermineEvent --> OtherEvents : [10+ more types]
+
+    CombatEvent --> [*] : Victory/Defeat
+    MerchantEvent --> [*] : Exit shop
+    CampEvent --> [*] : Rest/Train done
+    TreasureEvent --> [*] : Chest claimed
+    OtherEvents --> [*] : Event resolved
+  }
+
+  EventResolution --> CheckDeckEmpty : Event resolved
+
+  CheckDeckEmpty --> Drawing2Doors : Deck has cards
+  CheckDeckEmpty --> EndOfLevel : Deck empty
+
+  EndOfLevel --> CheckCurse : Reshuffle done
+
+  CheckCurse --> BossFight : Curse >= 10
+  CheckCurse --> MiniBossFight : Curse >= 5 (once)
+  CheckCurse --> Drawing2Doors : Continue normal
+
+  MiniBossFight --> Drawing2Doors : Victory
+  MiniBossFight --> GameOver : Defeat
+}
+
+state BossFight {
+  [*] --> BossIntro
+  BossIntro --> BossCombat : Enter boss room
+
+  state BossCombat {
+    [*] --> PlayerTurnBoss
+    PlayerTurnBoss --> MonsterTurnBoss : Still alive
+    MonsterTurnBoss --> PlayerTurnBoss : Still alive
+    PlayerTurnBoss --> [*] : Monster dead
+    MonsterTurnBoss --> [*] : Player dead
+  }
+
+  BossCombat --> [*] : Combat ended
+}
+
+DungeonLoop --> GameOver : Player HP = 0
+BossFight --> GameOver : Win/Loss
+
+state GameOver {
+  [*] --> CalculateScore
+  CalculateScore --> DisplayStats
+  DisplayStats --> SaveHistory
+  SaveHistory --> UploadFirebase
+  UploadFirebase --> [*]
+}
+
+GameOver --> MainMenu : Return to menu
+MainMenu --> [*]
+
+@enduml
+
+' ==============================================================================
+' CLASS DIAGRAM: CORE MODELS
+' ==============================================================================
+
+@startuml Iron_Helm_Class_Diagram
+
+abstract class Card {
+  # id : String
+  # name : String
+  # imageName : String
+  + getWeight() : int
+  + getEquipSlot() : String
+}
+
+class LootData {
+  + eff_1 : String
+  + slot : String
+  + price : int
+  + weight : int
+}
+
+class SkillData {
+  + eff_1 : String
+  + eff_2 : String
+}
+
+class PotionData {
+  + eff_1 : String
+  + slot : String
+  + price : int
+}
+
+class MonsterData {
+  + hp : int
+  + baseDamage : int
+  + rewardType : int
+  + lootGold : int
+  + exp : int
+  + weakness : String
+  + eff_1 : String
+}
+
+class DoorData {
+  + eff_1 : String
+  + eff_2 : String
+}
+
+class BossData {
+  + hp : int
+  + baseDamage : int
+  + weakness : String
+  + rewardType : int
+}
+
+class EnvironmentData {
+  + eff_1 : String
+  + backgroundTint : String
+}
+
+Card <|-- LootData
+Card <|-- SkillData
+Card <|-- PotionData
+Card <|-- MonsterData
+Card <|-- DoorData
+Card <|-- BossData
+Card <|-- EnvironmentData
+
+class EquipmentState {
+  + head : Card
+  + body : Card
+  + primaryHand : Card
+  + offHand : Card
+}
+
+class Player {
+  - characterId : String
+  - name : String
+  - currentHp : int
+  - maxHp : int
+  - energy : int
+  - gold : int
+  - ration : int
+  - poison : int
+  - blessing : int
+  - curse : int
+  - morality : int
+  - xp : int
+  - dungeonLevel : int
+  - inventory : List<Card>
+  + equipment : EquipmentState
+  + modifyHp(delta : int)
+  + modifyGold(delta : int)
+  + modifyEnergy(delta : int)
+  + addToInventory(item : Card)
+  + removeFromInventory(item : Card)
+  + equipItem(item : Card, slot : String)
+  + hasSkill(skillId : String) : boolean
+  + getCurrentWeight() : int
+}
+
+Player "1" *-- "1" EquipmentState
+Player "1" *-- "many" Card : inventory
+
+class GameState {
+  + currentPlayer : Player
+  + doorDrawDeck : List<DoorData>
+  + doorDiscardDeck : List<DoorData>
+  + monsterDrawDeck : List<MonsterData>
+  + monsterDiscardDeck : List<MonsterData>
+  + lootDrawDeck : List<LootData>
+  + lootDiscardDeck : List<LootData>
+  + skillDrawDeck : List<SkillData>
+  + skillDiscardDeck : List<SkillData>
+  + potionDrawDeck : List<PotionData>
+  + potionDiscardDeck : List<PotionData>
+  + bossDrawDeck : List<BossData>
+  + bossDiscardDeck : List<BossData>
+  + minibossDrawDeck : List<MonsterData>
+  + minibossDiscardDeck : List<MonsterData>
+  + environmentDrawDeck : List<EnvironmentData>
+  + environmentDiscardDeck : List<EnvironmentData>
+  + useEnvironmentSystem : boolean
+}
+
+GameState "1" *-- "1" Player
+
+class MainActivity {
+  + soundManager : SoundManager
+  + masterData : GameData
+  + currentPlayer : Player
+  + selectedBossId : String
+  + doorDrawDeck : List<DoorData>
+  + doorDiscardDeck : List<DoorData>
+  + [26 more deck fields...]
+  + globalDiceWebView : WebView
+  + currentEnvironment : EnvironmentData
+  + useEnvironmentSystem : boolean
+  + initDecks()
+  + saveGame()
+  + loadGame() : boolean
+  + handleEndOfDungeon()
+  + triggerGlobalDiceRoll(count, callback)
+  + moveItemToDiscard(item)
+  + drawEnvironmentForNewLevel()
+}
+
+class AchievementManager <<Singleton>> {
+  - {static} instance : AchievementManager
+  - toastQueue : Queue<Runnable>
+  - isShowingToast : boolean
+  + {static} getInstance() : AchievementManager
+  + unlockAchievement(context, id)
+  + checkWinAchievements(context, player, isWin)
+  + checkStatAchievements(context, player)
+  + addMonsterKill(context, count)
+  + addUniqueBossKill(context, bossId)
+  - showAchievementToast(context, title, icon)
+}
+
+class SoundManager {
+  - envPlayer : MediaPlayer
+  - combatPlayer : MediaPlayer
+  - soundPool : SoundPool
+  - sfxMap : Map<String, Integer>
+  - isMusicEnabled : boolean
+  + loadAllSFX()
+  + playSFX(sfxName : String)
+  + playEnvironmentBGM(bgmArray : int[])
+  + playCombatBGM(combatArray : int[])
+  + stopCombatBGM()
+  + releaseAll()
+}
+
+class FirebaseManager <<Singleton>> {
+  - {static} instance : FirebaseManager
+  - mAuth : FirebaseAuth
+  - mFirestore : FirebaseFirestore
+  + {static} getInstance() : FirebaseManager
+  + loginWithEmail(email, pwd, callback)
+  + loginAnonymously(callback)
+  + saveGameResult(record, callback)
+  + fetchLeaderboard(limit, callback)
+}
+
+MainActivity "1" *-- "1" SoundManager
+MainActivity "1" *-- "1" Player
+MainActivity ..> GameState : saves/loads
+MainActivity ..> AchievementManager : uses
+MainActivity ..> FirebaseManager : uses
+
+@enduml
+
+' ==============================================================================
+' COMPONENT DIAGRAM: SYSTEM ARCHITECTURE
+' ==============================================================================
+
+@startuml Iron_Helm_Component_Diagram
+
+package "Android Device" {
+
+  component [MainActivity] as MA {
+    [Global Services]
+    [Deck Manager]
+    [State Holder]
+  }
+
+  component [SoundManager] {
+    [BGM Player]
+    [SFX Pool]
+  }
+
+  component [WebView 3D Dice] {
+    [Three.js]
+    [Physics Engine]
+  }
+
+  package "Fragments" {
+    component [MenuFragment]
+    component [GameMainFragment] {
+      [HUD Manager]
+      [Door Manager]
+      [Event Router]
+    }
+
+    package "Event Fragments" {
+      component [CombatFragment]
+      component [MerchantFragment]
+      component [TreasureFragment]
+      component [CampFragment]
+      component [AltarFragment]
+      component [Others...]
+    }
+  }
+
+  component [AchievementManager]
+  component [FirebaseManager]
+
+  database "SharedPreferences" {
+    [Save Data]
+    [Achievements]
+    [Settings]
+  }
+
+  file "Assets" {
+    [game_data.json]
+    [BGM/SFX files]
+    [dice_3d.html]
+  }
+}
+
+cloud "Firebase Cloud" {
+  database "Firestore" {
+    [users/{uid}/]
+    [leaderboard/]
+  }
+  component [Authentication]
+  component [Analytics]
+}
+
+MA --> SoundManager : uses
+MA --> [WebView 3D Dice] : triggers
+MA --> [Global Services]
+MA --> [MenuFragment] : hosts
+MA --> [GameMainFragment] : hosts
+
+[GameMainFragment] --> [CombatFragment] : spawns
+[GameMainFragment] --> [MerchantFragment] : spawns
+[GameMainFragment] --> [TreasureFragment] : spawns
+[GameMainFragment] --> [CampFragment] : spawns
+
+[CombatFragment] --> MA : access player
+[CombatFragment] --> [WebView 3D Dice] : request roll
+[CombatFragment] --> AchievementManager : track events
+
+MA --> [SharedPreferences] : save/load
+MA --> [Assets] : load data
+AchievementManager --> [SharedPreferences] : track progress
+
+FirebaseManager --> [Firestore] : sync data
+FirebaseManager --> Authentication : login
+FirebaseManager --> Analytics : track events
+
+@enduml
+
+' ==============================================================================
+' ACTIVITY DIAGRAM: COMBAT FLOW
+' ==============================================================================
+
+@startuml Iron_Helm_Combat_Activity
+
+start
+
+:Enter Combat;
+:Draw Monster from Deck;
+:Calculate Bonus HP/Damage;
+:Display Monster;
+
+repeat
+
+  partition "Player Turn" {
+    :Choose Energy Cost (0/1/2);
+    :Validate Energy Available;
+
+    if (Energy sufficient?) then (yes)
+      :Deduct Energy;
+      :Trigger 3D Dice Roll;
+      :Wait for Dice Results;
+      :Calculate Total Damage;
+      :Apply Weapon Bonus;
+      :Apply Skill Bonuses;
+      :Apply Blessing;
+
+      if (Is Boss & Weakness matched?) then (yes)
+        :Apply +50% Damage;
+      endif
+
+      :Show Slash Animation;
+      :Show Floating Damage;
+      :Reduce Monster HP;
+
+      :Check Achievement (Heavy Strike);
+
+      if (Monster HP <= 0?) then (yes)
+        :Monster Dies;
+        :Show Death Animation;
+        :Play Death SFX;
+        :Track Monster Kill;
+        stop
+      endif
+
+    else (no)
+      :Show "Not enough energy";
+    endif
+  }
+
+  partition "Monster Turn" {
+    :AI Calculates Attack;
+    :Roll Enemy Dice (Red);
+    :Calculate Monster Damage;
+
+    :Check Player Reactions;
+    note right
+      - Shield of Draining: -2 damage
+      - Counter Strike: Deal 3 back
+      - Garlic vs Vampire: Nullify
+    end note
+
+    if (Reactions active?) then (yes)
+      :Apply Reaction Effects;
+    endif
+
+    :Apply Player Defense;
+
+    if (Defense bypassed?) then (no)
+      :Reduce Damage by Armor;
+    endif
+
+    :Show Claw/Damage Animation;
+    :Reduce Player HP;
+    :Update HUD with Flash;
+
+    :Check Achievement (Brutal Impact);
+
+    if (Player HP <= 0?) then (yes)
+      :Player Dies;
+      :Show Death Cross;
+      :Game Over;
+      stop
+    endif
+  }
+
+repeat while (Combat continues?)
+
+@enduml
+
+' ==============================================================================
+' DEPLOYMENT DIAGRAM
+' ==============================================================================
+
+@startuml Iron_Helm_Deployment
+
+node "Android Device" {
+
+  artifact "IronHelmMobile.apk" {
+    component MainActivity
+    component "50+ Fragments"
+    component "3 Managers"
+    component "Custom Views"
+  }
+
+  database "Local Storage" {
+    [SharedPreferences]
+  }
+
+  folder "Assets" {
+    [game_data.json]
+    [dice_3d.html]
+    [BGM/SFX files]
+  }
+
+  component "Firebase SDK" {
+    [firebase-auth]
+    [firebase-firestore]
+    [firebase-analytics]
+  }
+}
+
+cloud "Firebase Cloud" {
+  database "Firestore" {
+    [users collection]
+    [leaderboard collection]
+  }
+
+  node "Authentication Service"
+  node "Analytics Service"
+}
+
+[IronHelmMobile.apk] --> [Local Storage] : save/load
+[IronHelmMobile.apk] --> [Assets] : load resources
+[IronHelmMobile.apk] --> [Firebase SDK] : uses
+
+[Firebase SDK] --> [Firestore] : HTTPS
+[Firebase SDK] --> [Authentication Service] : HTTPS
+[Firebase SDK] --> [Analytics Service] : HTTPS
+
+@enduml
+
+

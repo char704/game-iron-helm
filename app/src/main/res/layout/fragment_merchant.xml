@@ -1,37 +1,349 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/merchant_background"
+    android:background="@drawable/background_door_merchant"
     android:clickable="true"
     android:focusable="true"
-    tools:context=".MerchantFragment">
+    android:orientation="horizontal"
+    android:padding="8dp"
+    android:weightSum="10">
 
-    <!-- Tiêu đề ở giữa màn hình -->
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="MÀN HÌNH THƯƠNG NHÂN"
-        android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- VÙNG BÊN TRÁI (Weight 3) — NPC Thương nhân             -->
+    <!-- ═══════════════════════════════════════════════════════ -->
 
-    <!-- Nút HOÀN THÀNH ở góc trên cùng bên phải -->
-    <Button
-        android:id="@+id/btnComplete"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="HOÀN THÀNH"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- VÙNG Ở GIỮA (Weight 4) — Kệ hàng / Inventory          -->
+    <!-- ═══════════════════════════════════════════════════════ -->
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="3"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="8dp">
 
+        <!-- Tiêu đề nhỏ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Merchant"
+            android:textColor="#E79A2A"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Ảnh thương nhân -->
+        <ImageView
+            android:id="@+id/imgMerchant"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_merchant"
+            android:contentDescription="Merchant"
+            android:scaleType="fitCenter" />
+
+        <!-- Bóng thoại chào mừng -->
+        <TextView
+            android:id="@+id/tvMerchantSpeech"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_speech_bubble"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="Welcome to the shop!"
+            android:textColor="#3E2723"
+            android:textSize="11sp"
+            android:textStyle="italic" />
+
+        <!-- Hiển thị gold -->
+        <TextView
+            android:id="@+id/tvMerchantGold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Gold: 0"
+            android:textColor="#FFD700"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Nút RỜI ĐI -->
+        <LinearLayout
+            android:id="@+id/btnLeaveMerchant"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/button_common"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="LEAVE"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Subtitle removed as requested -->
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="4"
+        android:orientation="vertical">
+
+        <!-- Tab MUA / BÁN -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabMerchant"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/background_long_scroll"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="#E8C868"
+            app:tabIndicatorHeight="2dp"
+            app:tabMode="fixed"
+            app:tabSelectedTextColor="#E8C868"
+            app:tabTextColor="#8A7A60" />
+
+        <!-- Kệ hàng grid (nền thay đổi theo tab) -->
+        <FrameLayout
+            android:id="@+id/gridContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1">
+
+
+            <!-- Lớp phủ tối nhẹ giúp nhìn rõ item -->
+            <View
+                android:id="@+id/gridOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#66000000" />
+
+            <!-- TextView hiển thị Capacity (di chuyển vào đây để không mất id) -->
+            <TextView
+                android:id="@+id/tvMerchantCapacity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:fontFamily="serif"
+                android:text=""
+                android:textColor="#C8B088"
+                android:textSize="11sp" />
+
+            <!-- RecyclerView 3 cột -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMerchantGrid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/background_item"
+                android:clipToPadding="false"
+                android:padding="6dp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- VÙNG BÊN PHẢI (Weight 3) — Chi tiết Vật phẩm           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <!-- Panel chi tiết (khi đã chọn item) -->
+    <LinearLayout
+        android:id="@+id/detailsPanel"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:background="@drawable/bg_merchant_panel"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:visibility="visible">
+
+        <!-- Tiêu đề panel -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Details"
+            android:textColor="#E8C868"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Ảnh vật phẩm -->
+        <ImageView
+            android:id="@+id/detailsIcon"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="2.5"
+            android:background="@drawable/bg_detail_image"
+            android:contentDescription="Item Detail"
+            android:padding="12dp"
+            android:scaleType="centerInside" />
+
+        <!-- Đường phân cách vàng -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/separator_gold" />
+
+        <!-- Tên vật phẩm -->
+            <TextView
+            android:id="@+id/detailsName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Item Name"
+            android:textColor="#E8C868"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Loại / Slot -->
+            <TextView
+            android:id="@+id/detailsType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="Type"
+            android:textColor="#A09070"
+            android:textSize="11sp"
+            android:textStyle="italic" />
+
+        <!-- Mô tả hiệu ứng (scrollable) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:fadingEdge="vertical"
+            android:fillViewport="true">
+
+                <TextView
+                android:id="@+id/detailsDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:lineSpacingExtra="2dp"
+                android:text="Effect description..."
+                android:textColor="#D8C8A8"
+                android:textSize="11sp" />
+        </ScrollView>
+
+        <!-- Đường phân cách -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/separator_gold" />
+
+        <!-- Nút MUA (màu xanh lá, nổi bật) -->
+        <LinearLayout
+            android:id="@+id/btnBuy"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/button_use"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="10dp"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvBuy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="BUY (0 gold)"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Nút BÁN (màu xanh dương) -->
+        <LinearLayout
+            android:id="@+id/btnSell"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/button_drop"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvSell"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="SELL (1 gold)"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Placeholder khi chưa chọn item (cùng vị trí với detailsPanel) -->
+    <LinearLayout
+        android:id="@+id/tvDetailPlaceholder"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:background="@drawable/bg_merchant_panel"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+            <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="🛒"
+            android:textSize="36sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="Select an item\nto view details"
+            android:textColor="#8A7A60"
+            android:textSize="12sp"
+            android:textStyle="italic" />
+    </LinearLayout>
+
+</LinearLayout>

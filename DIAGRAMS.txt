@@ -1,0 +1,1468 @@
+================================================================================
+                    IRON HELM MOBILE - SYSTEM DIAGRAMS
+                        Complete Architecture Diagrams
+================================================================================
+
+Document Version: 1.0
+Created: April 22, 2026
+Project: Iron Helm Mobile (Android Dungeon Crawler Card Game)
+
+================================================================================
+                        TABLE OF CONTENTS
+================================================================================
+
+1. HIGH-LEVEL ARCHITECTURE DIAGRAM
+2. COMPONENT RELATIONSHIP DIAGRAM
+3. USE CASE DIAGRAM
+4. SEQUENCE DIAGRAMS
+5. STATE MACHINE DIAGRAMS
+6. DATA FLOW DIAGRAMS
+7. CLASS DIAGRAM (Simplified)
+8. DEPLOYMENT DIAGRAM
+
+================================================================================
+1. HIGH-LEVEL ARCHITECTURE DIAGRAM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          ANDROID DEVICE                                 │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐ │
+│  │                    MainActivity (Host)                            │ │
+│  │  ┌────────────────────────────────────────────────────────────┐  │ │
+│  │  │  Global Services:                                          │  │ │
+│  │  │  • SoundManager (BGM/SFX)                                 │  │ │
+│  │  │  • WebView (3D Dice)                                      │  │ │
+│  │  │  • Master Data (JSON)                                     │  │ │
+│  │  │  • 14 Decks (Draw/Discard)                               │  │ │
+│  │  │  • Current Player State                                   │  │ │
+│  │  └────────────────────────────────────────────────────────────┘  │ │
+│  │                           │                                       │ │
+│  │                           ▼                                       │ │
+│  │  ┌────────────────────────────────────────────────────────────┐  │ │
+│  │  │              FragmentContainerView                         │  │ │
+│  │  │                                                            │  │ │
+│  │  │  ┌──────────────────────────────────────────────────┐    │  │ │
+│  │  │  │         MenuFragment (Start)                     │    │  │ │
+│  │  │  │                                                  │    │  │ │
+│  │  │  │  • New Game                                      │    │  │ │
+│  │  │  │  • Continue                                      │    │  │ │
+│  │  │  │  • Achievements                                  │    │  │ │
+│  │  │  │  • History                                       │    │  │ │
+│  │  │  │  • Card Library                                  │    │  │ │
+│  │  │  └──────────────────────────────────────────────────┘    │  │ │
+│  │  │                           │                               │  │ │
+│  │  │                           ▼                               │  │ │
+│  │  │  ┌──────────────────────────────────────────────────┐    │  │ │
+│  │  │  │    CharacterSelectFragment                       │    │  │ │
+│  │  │  │  • Choose Hero (Knight, Rogue, Mage...)         │    │  │ │
+│  │  │  │  • Choose Boss Target                            │    │  │ │
+│  │  │  │  • Toggle Environment System                     │    │  │ │
+│  │  │  └──────────────────────────────────────────────────┘    │  │ │
+│  │  │                           │                               │  │ │
+│  │  │                           ▼                               │  │ │
+│  │  │  ┌──────────────────────────────────────────────────┐    │  │ │
+│  │  │  │        GameMainFragment (Core Loop)              │    │  │ │
+│  │  │  │                                                  │    │  │ │
+│  │  │  │  ┌────────────────────────────────────────┐     │    │  │ │
+│  │  │  │  │  Top HUD:                              │     │    │  │ │
+│  │  │  │  │  HP | Energy | Gold | Ration          │     │    │  │ │
+│  │  │  │  │  Poison | Blessing | Curse | XP        │     │    │  │ │
+│  │  │  │  └────────────────────────────────────────┘     │    │  │ │
+│  │  │  │                                                  │    │  │ │
+│  │  │  │  ┌────────────────────────────────────────┐     │    │  │ │
+│  │  │  │  │  Play Area:                            │     │    │  │ │
+│  │  │  │  │                                        │     │    │  │ │
+│  │  │  │  │     [Door Card 1]  [Door Card 2]      │     │    │  │ │
+│  │  │  │  │                                        │     │    │  │ │
+│  │  │  │  └────────────────────────────────────────┘     │    │  │ │
+│  │  │  │                                                  │    │  │ │
+│  │  │  │  ┌────────────────────────────────────────┐     │    │  │ │
+│  │  │  │  │  Event Fragment Container:             │     │    │  │ │
+│  │  │  │  │  (Child Fragments loaded here)         │     │    │  │ │
+│  │  │  │  │                                        │     │    │  │ │
+│  │  │  │  │  • CombatFragment                      │     │    │  │ │
+│  │  │  │  │  • MerchantFragment                    │     │    │  │ │
+│  │  │  │  │  • TreasureFragment                    │     │    │  │ │
+│  │  │  │  │  • CampFragment                        │     │    │  │ │
+│  │  │  │  │  • [10+ other events]                  │     │    │  │ │
+│  │  │  │  └────────────────────────────────────────┘     │    │  │ │
+│  │  │  └──────────────────────────────────────────────────┘    │  │ │
+│  │  └────────────────────────────────────────────────────────────┘  │ │
+│  └───────────────────────────────────────────────────────────────────┘ │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐ │
+│  │                     Singleton Managers                            │ │
+│  │                                                                   │ │
+│  │  AchievementManager    FirebaseManager    (SoundManager in MA)   │ │
+│  │  • 24 Achievements     • Auth             • Dual BGM Channels    │ │
+│  │  • Toast Queue         • Firestore        • SFX Pool             │ │
+│  │  • SharedPrefs         • Leaderboard      • Volume Control       │ │
+│  └───────────────────────────────────────────────────────────────────┘ │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐ │
+│  │                    Local Storage Layer                            │ │
+│  │                                                                   │ │
+│  │  SharedPreferences                    Assets Folder               │ │
+│  │  • Game Save (JSON)                   • game_data.json           │ │
+│  │  • History Records                    • dice_3d.html             │ │
+│  │  • Achievement Progress               • BGM/SFX files            │ │
+│  │  • Settings (Music/SFX)               • Lottie animations        │ │
+│  └───────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────┘
+
+External Services:
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         FIREBASE CLOUD                                  │
+│                                                                         │
+│  Authentication          Firestore Database          Analytics         │
+│  • Email/Password        • users/{uid}/             • Events tracking  │
+│  • Anonymous             • leaderboard/             • User behavior    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+2. COMPONENT RELATIONSHIP DIAGRAM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     COMPONENT INTERACTION MAP                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+                          MainActivity
+                               │
+                ┌──────────────┼──────────────┐
+                │              │              │
+                ▼              ▼              ▼
+         SoundManager    MasterData    GlobalDiceWebView
+         (BGM/SFX)       (JSON Load)   (3D Physics)
+                │              │              │
+                └──────────────┴──────────────┘
+                               │
+                    Provides Services To
+                               │
+                               ▼
+                      ┌─────────────────┐
+                      │ GameMainFragment│
+                      └─────────────────┘
+                               │
+                ┌──────────────┼──────────────┐
+                │              │              │
+                ▼              ▼              ▼
+           Update HUD    Manage Doors   Route Events
+                │              │              │
+                │              │              └───────┐
+                │              │                      ▼
+                │              │         ┌─────────────────────────┐
+                │              │         │ Event Fragment Container│
+                │              │         └─────────────────────────┘
+                │              │                      │
+                │              │         ┌────────────┼────────────┐
+                │              │         │            │            │
+                │              │         ▼            ▼            ▼
+                │              │   CombatFragment  Merchant    Treasure
+                │              │         │         Fragment    Fragment
+                │              │         │            │            │
+                │              │         └────────────┴────────────┘
+                │              │                      │
+                │              │              Accesses Player
+                │              │                   State via
+                │              │              MainActivity ref
+                │              │                      │
+                └──────────────┴──────────────────────┘
+                               │
+                    Updates & Triggers
+                               │
+                               ▼
+                  ┌─────────────────────────┐
+                  │  AchievementManager     │
+                  │  (Singleton Observer)   │
+                  └─────────────────────────┘
+                               │
+                    Displays Toast Overlay
+                               │
+                               ▼
+                  Activity Window DecorView
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      DATA FLOW ARROWS LEGEND                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│  ───>   Direct method call                                              │
+│  ━━━>   Data passing (Bundle, Arguments)                                │
+│  ···>   Callback / Interface                                            │
+│  ═══>   State change notification                                       │
+│  ─ ─>   Async operation (Handler, Thread)                               │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+            DETAILED INTERACTION: COMBAT FLOW
+
+    Player                CombatFragment          MainActivity
+      │                         │                       │
+      │  Click "Attack"         │                       │
+      │────────────────────────>│                       │
+      │                         │                       │
+      │                         │  triggerGlobalDice    │
+      │                         │──────────────────────>│
+      │                         │                       │
+      │                         │                WebView shows
+      │                         │                3D dice roll
+      │                         │                       │
+      │      Watch dice         │                       │
+      │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│
+      │                         │                       │
+      │                         │  onDiceResult([3,5])  │
+      │                         │<······················│
+      │                         │                       │
+      │                    Calculate                    │
+      │                    damage                       │
+      │                         │                       │
+      │                         │  player.modifyHp()    │
+      │                         │──────────────────────>│
+      │                         │                       │
+      │                         │  Return to GMF        │
+      │                         │──────────────────────>│
+      │                         │                       │
+      │                         │                 updateHUD()
+      │   See HP update         │                       │
+      │<════════════════════════════════════════════════│
+      │                         │                       │
+
+
+================================================================================
+3. USE CASE DIAGRAM
+================================================================================
+
+Actors:
+  👤 Player (Human User)
+  🤖 System (Automated Logic)
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    IRON HELM MOBILE USE CASES                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────── MAIN MENU ───────────────────┐
+│                                                  │
+│  👤 Player Actions:                              │
+│  ├─ [UC-001] Start New Game                     │
+│  │   └──<include>──> [UC-002] Select Character  │
+│  │                        │                      │
+│  │                        └──<include>──>        │
+│  │                                │              │
+│  ├─ [UC-003] Continue Game        │             │
+│  │   └──<precondition: save exists>             │
+│  │                                │              │
+│  ├─ [UC-004] View Achievements    │             │
+│  ├─ [UC-005] View History         │             │
+│  ├─ [UC-006] View Card Library    │             │
+│  ├─ [UC-007] View Tutorial        │             │
+│  └─ [UC-008] Exit Game            │             │
+│                                    ▼             │
+└────────────────────────────────────│─────────────┘
+                                     │
+┌────────────────────────────────────┼─────────────┐
+│           SETUP PHASE              │             │
+│                                    │             │
+│  [UC-002] Select Character         │             │
+│  ├─ Choose Hero (Knight/Rogue...)  │             │
+│  ├─ Choose Boss Target              │             │
+│  ├─ Toggle Environment System       │             │
+│  └──<include>──> Initialize Decks   │             │
+│                        │            │             │
+│                        └──<include>──>           │
+└────────────────────────────────────│─────────────┘
+                                     │
+                                     ▼
+┌────────────────────────────────────────────────────────────┐
+│              CORE DUNGEON LOOP (Main Gameplay)             │
+│                                                            │
+│  [UC-009] Explore Dungeon ◄─────────── Loop Entry         │
+│      │                                                     │
+│      ├─<extend>─► [UC-010] Open Options Dialog            │
+│      │              ├─ Adjust Music/SFX                    │
+│      │              ├─ Save Game                           │
+│      │              └─ Quit to Menu                        │
+│      │                                                     │
+│      ├─<extend>─► [UC-011] Manage Inventory               │
+│      │              ├─ Equip Items                         │
+│      │              ├─ Use Consumables                     │
+│      │              ├─ Discard Items                       │
+│      │              └─ View Item Details                   │
+│      │                                                     │
+│      ├─<extend>─► [UC-012] View Discard Pile              │
+│      │                                                     │
+│      ├─<include>─► [UC-013] Draw 2 Door Cards             │
+│      │                  │                                  │
+│      │                  ├─<extend>─► [UC-014] Ignore 1st Card│
+│      │                  │              (Cost: 1 Energy)   │
+│      │                  │                                  │
+│      │                  └─<include>─► [UC-015] Select & Resolve Door│
+│      │                                      │              │
+│      │      ┌───────────────────────────────┼─────────┐   │
+│      │      │                               │         │   │
+│      │      ▼                               ▼         ▼   │
+│      │  [Combat]                      [Merchant]  [Camp]  │
+│      │  UC-020                        UC-025      UC-026  │
+│      │      │                               │         │   │
+│      │      │                               │         │   │
+│      └──────┴───────────────────────────────┴─────────┘   │
+│             │                                              │
+│             └──> Door Resolved ──> Check Deck Empty       │
+│                         │                                  │
+│                         └─Yes─> [UC-040] End of Level     │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+
+┌──────────────── COMBAT ENCOUNTER (UC-020) ─────────────────┐
+│                                                             │
+│  [UC-020] Engage Combat                                    │
+│      │                                                      │
+│      ├─<include>─► [UC-021] Player Turn                    │
+│      │                  ├─ Choose Energy Cost (0/1/2)      │
+│      │                  ├─ Roll Dice (3D Animation)        │
+│      │                  ├─ Calculate Damage                │
+│      │                  ├─ Apply Skills/Buffs              │
+│      │                  └─ Damage Monster                  │
+│      │                                                      │
+│      ├─<include>─► [UC-022] Monster Turn                   │
+│      │                  ├─ 🤖 System rolls enemy dice       │
+│      │                  ├─ 🤖 Check player reactions        │
+│      │                  ├─ 🤖 Apply defense/armor           │
+│      │                  └─ 🤖 Damage player                 │
+│      │                                                      │
+│      ├─<alternate>─► [UC-023] Player Victory               │
+│      │                  ├─ Show Chest Reveal (Lottie)      │
+│      │                  ├─ Show Reward Dialog              │
+│      │                  ├─ Add Items to Inventory          │
+│      │                  ├─ Add Gold & XP                   │
+│      │                  └─ 🤖 Check Achievements            │
+│      │                                                      │
+│      └─<alternate>─► [UC-024] Player Defeat                │
+│                       └─> [UC-050] Game Over               │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+
+┌──────────────── OTHER EVENT TYPES ──────────────────┐
+│                                                      │
+│  [UC-025] Merchant Event                            │
+│      ├─ Browse Items (6 random)                     │
+│      ├─ Buy Items (Spend Gold)                      │
+│      └─ Sell Inventory Items                        │
+│                                                      │
+│  [UC-026] Camp Event                                │
+│      ├─ REST: Heal HP (3 + Ration count)            │
+│      └─ TRAIN: Gain XP (+5)                         │
+│                                                      │
+│  [UC-027] Treasure Event                            │
+│      ├─ Open Chest (Tap animation)                  │
+│      └─ Receive Rewards (Loot/Gold/XP)              │
+│                                                      │
+│  [UC-028] Altar Event                               │
+│      ├─ PRAY: +1 Blessing, +1 Morality              │
+│      └─ DESECRATE: +1 Curse, -1 Morality, +15 Gold  │
+│                                                      │
+│  [UC-029] Trap Event (Arrow Trap)                   │
+│      ├─ Roll Dice to Dodge                          │
+│      ├─ Success (Roll ≥4): No damage                │
+│      └─ Fail (Roll <4): Take 5 damage               │
+│                                                      │
+│  [UC-030] Labyrinth Event                           │
+│      ├─ Choose 1 of 3 Doors                         │
+│      ├─ 1 Safe Exit                                 │
+│      └─ 2 Trap Doors (Damage or Curse)              │
+│                                                      │
+│  [UC-031] Mystical Fountain                         │
+│      └─ Random Stat Boost                           │
+│                                                      │
+│  [UC-032] Mushroom Grove                            │
+│      ├─ 50% Chance: +5 HP                           │
+│      └─ 50% Chance: +3 Poison                       │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+
+
+┌──────────────── END OF LEVEL (UC-040) ──────────────────┐
+│                                                          │
+│  🤖 System Actions:                                      │
+│      ├─ Dungeon Level++                                 │
+│      ├─ Consume 1 Ration (or -3 HP)                     │
+│      ├─ Apply Skill Effects (Fortitude, Hawking)        │
+│      ├─ Draw Environment Card                           │
+│      ├─ Reshuffle Door Deck                             │
+│      ├─ 💾 Auto-save Game                               │
+│      │                                                   │
+│      ├─ Check Curse Threshold:                          │
+│      │   ├─ Curse >= 10 → [UC-041] Final Boss Fight     │
+│      │   ├─ Curse >= 5 (once) → [UC-042] Mini-Boss      │
+│      │   └─ Curse < 5 → Continue Normal Loop            │
+│      │                                                   │
+└──────┴──────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────── BOSS FIGHT ──────────────────┐
+│                                               │
+│  [UC-041] Final Boss Encounter                │
+│      ├─ Show Boss Intro Fragment             │
+│      ├─ Display Boss Weakness Icon            │
+│      ├─ Engage Combat (Enhanced)              │
+│      │   ├─ Higher HP/Damage                  │
+│      │   ├─ Weakness Bonus (+50% damage)      │
+│      │   └─ Boss BGM Theme                    │
+│      │                                         │
+│      ├─<outcome>─► Victory → [UC-050] Win     │
+│      └─<outcome>─► Defeat → [UC-050] Loss     │
+│                                                │
+│  [UC-042] Mini-Boss Encounter                 │
+│      ├─ Similar to Boss but:                  │
+│      ├─ No game ending                        │
+│      ├─ Normal monster rewards                │
+│      └─ Can only fight once per run           │
+│                                                │
+└────────────────────────────────────────────────┘
+
+
+┌──────────────── GAME OVER (UC-050) ──────────────────┐
+│                                                       │
+│  🤖 System Actions:                                   │
+│      ├─ Calculate Total Score                        │
+│      ├─ Show Animated Score Count                    │
+│      ├─ Display Final Stats                          │
+│      ├─ Save History Record                          │
+│      ├─ Upload to Firebase Leaderboard               │
+│      ├─ Clear Current Save                           │
+│      ├─ Check Win Achievements                       │
+│      │                                                │
+│  👤 Player Actions:                                   │
+│      ├─ View Detailed Stats                          │
+│      ├─ Share Score (Future)                         │
+│      └─ Return to Main Menu                          │
+│                                                       │
+└───────────────────────────────────────────────────────┘
+
+
+┌──────────────── ACHIEVEMENT SYSTEM (Cross-cutting) ──────┐
+│                                                           │
+│  🤖 Automated Checks (Observer Pattern):                  │
+│                                                           │
+│  Triggered by Combat:                                     │
+│    ├─ Monster Kill → Check cumulative kills              │
+│    ├─ Boss Kill → Check unique bosses                    │
+│    ├─ Player Damage ≥10 → Unlock "Heavy Strike"          │
+│    ├─ Monster Damage ≥10 → Unlock "Brutal Impact"        │
+│    └─ One-shot Kill → Unlock "Overkill"                  │
+│                                                           │
+│  Triggered by Stats:                                      │
+│    ├─ HP = MaxHP at win → "Untouched Victory"            │
+│    ├─ HP = 1 at win → "Last Breath"                      │
+│    ├─ Poison ≥10 → "Toxic Body"                          │
+│    ├─ Blessing ≥10 → "Divine Favor"                      │
+│    ├─ Gold ≥50 → "Treasure Hoarder"                      │
+│    └─ [14 more stat-based checks...]                     │
+│                                                           │
+│  Display:                                                 │
+│    └─ Custom Toast Overlay (Queue system)                │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+
+================================================================================
+4. SEQUENCE DIAGRAMS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SEQUENCE 1: START NEW GAME FLOW                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Player    MenuFragment   CharacterSelect   MainActivity   GameMainFragment
+  │             │               │                │                │
+  │  Click      │               │                │                │
+  │  "New Game" │               │                │                │
+  │────────────>│               │                │                │
+  │             │               │                │                │
+  │             │  Navigate to  │                │                │
+  │             │  CharSelect   │                │                │
+  │             │──────────────>│                │                │
+  │             │               │                │                │
+  │             │               │  Display       │                │
+  │             │               │  Heroes        │                │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│                │                │
+  │             │               │                │                │
+  │  Select     │               │                │                │
+  │  Knight     │               │                │                │
+  │─────────────────────────────>│                │                │
+  │             │               │                │                │
+  │  Select     │               │                │                │
+  │  Dragon Boss│               │                │                │
+  │─────────────────────────────>│                │                │
+  │             │               │                │                │
+  │  Toggle     │               │                │                │
+  │  Environment│               │                │                │
+  │─────────────────────────────>│                │                │
+  │             │               │                │                │
+  │  Click      │               │                │                │
+  │  "START"    │               │                │                │
+  │─────────────────────────────>│                │                │
+  │             │               │                │                │
+  │             │               │  Create Player │                │
+  │             │               │  from          │                │
+  │             │               │  CharacterData │                │
+  │             │               │───────────────>│                │
+  │             │               │                │                │
+  │             │               │  Store         │                │
+  │             │               │  selectedBossId│                │
+  │             │               │───────────────>│                │
+  │             │               │                │                │
+  │             │               │  initDecks()   │                │
+  │             │               │  • Shuffle 14  │                │
+  │             │               │    decks       │                │
+  │             │               │───────────────>│                │
+  │             │               │                │                │
+  │             │               │  Navigate to   │                │
+  │             │               │  GameMain      │                │
+  │             │               │────────────────────────────────>│
+  │             │               │                │                │
+  │             │               │                │  drawNewDoors()│
+  │             │               │                │  • Draw 2      │
+  │             │               │                │<───────────────│
+  │             │               │                │                │
+  │             │               │                │  Play BGM      │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│
+  │             │               │                │                │
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SEQUENCE 2: DOOR SELECTION → COMBAT FLOW                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Player   GameMainFragment   DoorData   MainActivity   CombatFragment
+  │             │               │            │               │
+  │  Click      │               │            │               │
+  │  Door Card  │               │            │               │
+  │────────────>│               │            │               │
+  │             │               │            │               │
+  │             │  Flip         │            │               │
+  │             │  Animation    │            │               │
+  │             │  (3D rotate)  │            │               │
+  │<─ ─ ─ ─ ─ ─│               │            │               │
+  │             │               │            │               │
+  │             │  Read eff_1   │            │               │
+  │             │───────────────>│            │               │
+  │             │<───────────────│            │               │
+  │             │  "skirmish"    │            │               │
+  │             │               │            │               │
+  │             │  navigateEventWithDoor()   │               │
+  │             │  • Close door animation    │               │
+  │             │───────────────────────────>│               │
+  │             │               │            │               │
+  │             │               │  doorPanels│               │
+  │             │               │  slide IN  │               │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│               │
+  │             │               │            │               │
+  │             │  Create CombatFragment     │               │
+  │             │────────────────────────────────────────────>│
+  │             │               │            │               │
+  │             │               │            │  Draw monster │
+  │             │               │            │  from deck    │
+  │             │               │            │<──────────────│
+  │             │               │            │               │
+  │             │  Fragment     │            │               │
+  │             │  Transaction  │            │               │
+  │             │  .replace()   │            │               │
+  │             │────────────────────────────────────────────>│
+  │             │               │            │               │
+  │             │               │  doorPanels│               │
+  │             │               │  slide OUT │               │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│               │
+  │             │               │            │               │
+  │             │               │            │  eventContainer│
+  │             │               │            │  scale+fade IN│
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│
+  │             │               │            │               │
+  │             │               │            │  Display      │
+  │             │               │            │  Monster      │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│
+  │             │               │            │               │
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SEQUENCE 3: COMBAT TURN (DETAILED)                                    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Player  CombatFragment  MainActivity  WebView  AchievementMgr  GameMainFrag
+  │           │               │          │           │              │
+  │  Click    │               │          │           │              │
+  │  "Energy 1"│              │          │           │              │
+  │  (2 dice) │               │          │           │              │
+  │──────────>│               │          │           │              │
+  │           │               │          │           │              │
+  │           │  Validate     │          │           │              │
+  │           │  energy cost  │          │           │              │
+  │           │  (has ≥1)     │          │           │              │
+  │           │<─ ─ ─ ─ ─ ─ ─ │          │           │              │
+  │           │               │          │           │              │
+  │           │  triggerGlobalDiceRoll   │           │              │
+  │           │  (count=2,    │          │           │              │
+  │           │   isEnemy=false)         │           │              │
+  │           │──────────────>│          │           │              │
+  │           │               │          │           │              │
+  │           │               │  Show    │           │              │
+  │           │               │  WebView │           │              │
+  │           │               │  VISIBLE │           │              │
+  │           │               │─────────>│           │              │
+  │           │               │          │           │              │
+  │           │               │  Execute │           │              │
+  │           │               │  JS:     │           │              │
+  │           │               │  rollDice│           │              │
+  │           │               │  (2,false)          │              │
+  │           │               │─────────>│           │              │
+  │           │               │          │           │              │
+  │  Watch    │               │   3D dice fall &    │              │
+  │  Dice     │               │   physics sim       │              │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│           │              │
+  │           │               │          │           │              │
+  │           │               │          │  JS calls│              │
+  │           │               │          │  Android-│              │
+  │           │               │          │  Bridge. │              │
+  │           │               │          │  onDice- │              │
+  │           │               │          │  Rolled  │              │
+  │           │               │          │  ("3,5") │              │
+  │           │               │          │─────────>│              │
+  │           │               │          │          │              │
+  │           │               │  onDiceResult       │              │
+  │           │               │  ([3, 5])│          │              │
+  │           │<──────────────────────────          │              │
+  │           │               │          │          │              │
+  │           │  Hide WebView │          │          │              │
+  │           │  (GONE)       │          │          │              │
+  │           │──────────────>│          │          │              │
+  │           │               │          │          │              │
+  │           │  Calculate    │          │          │              │
+  │           │  total damage │          │          │              │
+  │           │  = 3+5 = 8    │          │          │              │
+  │           │               │          │          │              │
+  │           │  + Weapon     │          │          │              │
+  │           │    bonus (+2) │          │          │              │
+  │           │  + Blessing   │          │          │              │
+  │           │    (+1)       │          │          │              │
+  │           │  = 11 damage  │          │          │              │
+  │           │               │          │          │              │
+  │           │  Animate      │          │          │              │
+  │           │  SlashView    │          │          │              │
+  │<─ ─ ─ ─ ─│               │          │          │              │
+  │           │               │          │          │              │
+  │           │  Show Floating│          │          │              │
+  │           │  Damage "-11" │          │          │              │
+  │<─ ─ ─ ─ ─│               │          │          │              │
+  │           │               │          │          │              │
+  │           │  monster.hp   │          │          │              │
+  │           │  -= 11        │          │          │              │
+  │           │  (20 → 9)     │          │          │              │
+  │           │               │          │          │              │
+  │           │  checkPlayerDamage(11)   │          │              │
+  │           │─────────────────────────────────────>│              │
+  │           │               │          │  Check   │              │
+  │           │               │          │  Heavy   │              │
+  │           │               │          │  Strike  │              │
+  │           │               │          │  (≥10)   │              │
+  │           │               │          │  ✓ Unlock│              │
+  │           │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─          │              │
+  │           │               │          │          │              │
+  │  Toast    │               │          │          │              │
+  │  "Heavy   │               │          │          │              │
+  │  Strike   │               │          │          │              │
+  │  Unlocked"│               │          │          │              │
+  │<═══════════════════════════════════════════════│              │
+  │           │               │          │          │              │
+  │           │  Monster still│          │          │              │
+  │           │  alive → Start│          │          │              │
+  │           │  Monster Turn │          │          │              │
+  │           │               │          │          │              │
+│           │  (Similar flow with isEnemy=true)   │              │
+│           │               │          │          │              │
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SEQUENCE 4: VICTORY → REWARD FLOW                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Player  CombatFrag  ChestReveal  RewardDialog  MainActivity  GameMainFrag
+  │         │            │             │              │             │
+  │         │  Monster   │             │              │             │
+  │         │  HP = 0    │             │              │             │
+  │         │<─ ─ ─ ─    │             │              │             │
+  │         │            │             │              │             │
+  │         │  Play Death│             │              │             │
+  │         │  Animation │             │              │             │
+  │<─ ─ ─ ─│            │             │              │             │
+  │         │            │             │              │             │
+  │         │  Calculate │             │              │             │
+  │         │  Rewards   │             │              │             │
+  │         │  based on  │             │              │             │
+  │         │  rewardType│             │              │             │
+  │         │            │             │              │             │
+  │         │  Show ChestRevealDialog │              │             │
+  │         │───────────>│             │              │             │
+  │         │            │             │              │             │
+  │  See    │            │  Lottie    │              │             │
+  │  Chest  │            │  Chest     │              │             │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─│  progress  │              │             │
+  │         │            │  = 0%      │              │             │
+  │         │            │             │              │             │
+  │  Tap    │            │             │              │             │
+  │  Chest  │            │             │              │             │
+  │─────────────────────>│             │              │             │
+  │         │            │             │              │             │
+  │         │            │  progress   │              │             │
+  │         │            │  += 25%     │              │             │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─│  (Animate) │              │             │
+  │         │            │             │              │             │
+  │  Tap x3 │            │             │              │             │
+  │  more   │            │             │              │             │
+  │─────────────────────>│             │              │             │
+  │         │            │             │              │             │
+  │         │            │  progress   │              │             │
+  │         │            │  = 100%     │              │             │
+  │         │            │  ✓ Opened!  │              │             │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─│             │              │             │
+  │         │            │             │              │             │
+  │         │            │  dismiss()  │              │             │
+  │         │            │  Show       │              │             │
+  │         │            │  RewardDialog             │             │
+  │         │            │────────────>│              │             │
+  │         │            │             │              │             │
+  │         │            │             │  Draw cards  │             │
+  │         │            │             │  from decks  │             │
+  │         │            │             │─────────────>│             │
+  │         │            │             │<─────────────│             │
+  │         │            │             │  1 Loot      │             │
+  │         │            │             │  1 Potion    │             │
+  │         │            │             │              │             │
+  │  View   │            │             │  Display in  │             │
+  │  Rewards│            │             │  Scroll      │             │
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│             │             │
+  │         │            │             │              │             │
+  │  Click  │            │             │              │             │
+  │  "CLAIM"│            │             │              │             │
+  │─────────────────────────────────────>             │             │
+  │         │            │             │              │             │
+  │         │            │             │  Add items   │             │
+  │         │            │             │  to player   │             │
+  │         │            │             │  inventory   │             │
+  │         │            │             │─────────────>│             │
+  │         │            │             │              │             │
+  │         │            │             │  Add gold/XP │             │
+  │         │            │             │─────────────>│             │
+  │         │            │             │              │             │
+  │         │            │             │  Check weight│             │
+  │         │            │             │  limit       │             │
+  │         │            │             │<─────────────│             │
+  │         │            │             │  OK          │             │
+  │         │            │             │              │             │
+  │         │            │             │  dismiss()   │             │
+  │         │            │             │  popEvent    │             │
+  │         │            │             │  WithTrans   │             │
+  │         │            │             │────────────────────────────>│
+  │         │            │             │              │             │
+  │         │            │             │              │  updateHUD()│
+  │<═════════════════════════════════════════════════════════════════│
+  │         │            │             │              │             │
+  │         │            │             │              │  drawNewDoors│
+  │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│
+  │         │            │             │              │             │
+
+
+================================================================================
+5. STATE MACHINE DIAGRAMS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  STATE MACHINE 1: GAME SESSION LIFECYCLE                                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────┐
+    │  START  │
+    └────┬────┘
+         │
+         ▼
+    ┌─────────────┐
+    │  Main Menu  │◄─────────────────────────┐
+    └─────┬───────┘                          │
+          │                                  │
+          │ [New Game]                       │
+          │                                  │
+          ▼                                  │
+    ┌──────────────────┐                    │
+    │ Character Select │                    │
+    └──────┬───────────┘                    │
+           │                                 │
+           │ [Confirm]                       │
+           │                                 │
+           ▼                                 │
+    ┌─────────────────────────────────┐    │
+    │   Dungeon Exploration Loop      │    │
+    │   (GameMainFragment Active)     │    │
+    └──────┬─────────────┬────────────┘    │
+           │             │                  │
+           │             │ [Options→Quit]   │
+           │             └──────────────────┘
+           │
+           │ [Door Selected]
+           │
+           ▼
+    ┌─────────────────────────────────┐
+    │   Event Resolution State        │
+    │   (Fragment shows event)        │
+    └──────┬─────────────┬────────────┘
+           │             │
+           │             │ [Combat Event]
+           │             │
+           │             ▼
+           │      ┌──────────────┐
+           │      │ Combat State │
+           │      │ (Turn-based) │
+           │      └──────┬───────┘
+           │             │
+           │             │ [Victory]
+           │             │
+           │             ▼
+           │      ┌──────────────┐
+           │      │ Reward State │
+           │      │ (Chest/Cards)│
+           │      └──────┬───────┘
+           │             │
+           │ [Non-Combat]│
+           │             │
+           └─────────────┴────> [Event Resolved]
+                         │
+                         ▼
+                 ┌───────────────┐
+                 │ Check Deck    │
+                 │ Empty?        │
+                 └───┬───────┬───┘
+                     │       │
+              [No]   │       │ [Yes]
+                     │       │
+                     │       ▼
+                     │  ┌────────────────┐
+                     │  │ End of Level   │
+                     │  │ (Reshuffle,    │
+                     │  │  Check Curse)  │
+                     │  └───┬────────┬───┘
+                     │      │        │
+                     │      │   [Curse≥10]
+                     │      │        │
+                     │ [Normal]     ▼
+                     │      │  ┌──────────┐
+                     │      │  │Boss Fight│
+                     │      │  └────┬─────┘
+                     │      │       │
+                     └──────┘       │
+                            │       │
+                  ┌─────────┴───────┴───────┐
+                  │                         │
+             [Continue]              [Win/Loss]
+                  │                         │
+                  │                         ▼
+                  │                  ┌─────────────┐
+                  │                  │ Game Over   │
+                  │                  │ (Score calc)│
+                  │                  └──────┬──────┘
+                  │                         │
+                  └─────────────────────────┘
+                                            │
+                                            ▼
+                                     [Back to Menu]
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  STATE MACHINE 2: COMBAT STATE (DETAILED)                               │
+└─────────────────────────────────────────────────────────────────────────┘
+
+         ┌─────────────────┐
+         │ Combat Start    │
+         │ (Monster drawn) │
+         └────────┬────────┘
+                  │
+                  ▼
+         ┌─────────────────┐
+         │ Player Turn     │
+         │ (Waiting input) │
+         └────┬────────────┘
+              │
+              │ [Choose Energy]
+              │
+              ▼
+         ┌─────────────────┐
+         │ Rolling Dice    │
+         │ (WebView shown) │
+         └────┬────────────┘
+              │
+              │ [Results received]
+              │
+              ▼
+         ┌─────────────────┐
+         │ Calculating     │
+         │ Damage          │
+         └────┬────────────┘
+              │
+              │ [Apply damage]
+              │
+              ▼
+         ┌─────────────────┐
+         │ Check Monster   │
+         │ HP              │
+         └────┬────────┬───┘
+              │        │
+         [Alive]    [Dead]
+              │        │
+              │        └──────> [Victory State]
+              │                      │
+              │                      ▼
+              │               ┌──────────────┐
+              │               │ Reward Phase │
+              │               └──────────────┘
+              │
+              ▼
+         ┌─────────────────┐
+         │ Monster Turn    │
+         │ (AI calculates) │
+         └────┬────────────┘
+              │
+              │ [Roll enemy dice]
+              │
+              ▼
+         ┌─────────────────┐
+         │ Apply Reactions │
+         │ (Player skills) │
+         └────┬────────────┘
+              │
+              │ [Damage player]
+              │
+              ▼
+         ┌─────────────────┐
+         │ Check Player HP │
+         └────┬────────┬───┘
+              │        │
+         [Alive]    [Dead]
+              │        │
+              │        └──────> [Defeat State]
+              │                      │
+              │                      ▼
+              │               ┌──────────────┐
+              │               │ Game Over    │
+              │               └──────────────┘
+              │
+              └───────> [Back to Player Turn]
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  STATE MACHINE 3: DOOR CARD STATE                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+         ┌──────────────┐
+         │ In Draw Deck │
+         │ (Face down)  │
+         └──────┬───────┘
+                │
+                │ [Draw 2 cards]
+                │
+                ▼
+         ┌──────────────┐
+         │ On Table     │
+         │ (Hidden or   │
+         │  Revealed)   │
+         └──────┬───────┘
+                │
+                │ [Player selects]
+                │
+                ▼
+         ┌──────────────┐
+         │ Flipping     │
+         │ (Animation)  │
+         └──────┬───────┘
+                │
+                │ [Flip complete]
+                │
+                ▼
+         ┌──────────────┐
+         │ Revealed     │
+         │ (Show image) │
+         └──────┬───────┘
+                │
+                │ [Read event type]
+                │
+                ▼
+         ┌──────────────┐
+         │ Spawn Event  │
+         │ Fragment     │
+         └──────┬───────┘
+                │
+                │ [Event resolved]
+                │
+                ▼
+         ┌──────────────┐
+         │ Move to      │
+         │ Discard Deck │
+         └──────────────┘
+
+
+================================================================================
+6. DATA FLOW DIAGRAMS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  DATA FLOW 1: SAVE/LOAD SYSTEM                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    SAVE FLOW:
+
+    GameMainFragment                MainActivity               Storage
+         │                               │                        │
+         │  returnCurrentDoorsToDeck()   │                        │
+         │──────────────────────────────>│                        │
+         │                               │                        │
+         │                               │  Create GameState      │
+         │                               │  • currentPlayer       │
+         │                               │  • all 14 decks        │
+         │                               │  • settings            │
+         │                               │                        │
+         │                               │  GsonHelper.toJson()   │
+         │                               │  • Add "_card_type"    │
+         │                               │    field               │
+         │                               │  • Serialize polymorphic│
+         │                               │                        │
+         │                               │  SharedPreferences     │
+         │                               │  .putString(JSON)      │
+         │                               │───────────────────────>│
+         │                               │                        │
+         │                               │  ✓ Saved              │
+         │                               │<───────────────────────│
+         │                               │                        │
+
+    LOAD FLOW:
+
+    MenuFragment                    MainActivity               Storage
+         │                               │                        │
+         │  Click "Continue"             │                        │
+         │──────────────────────────────>│                        │
+         │                               │                        │
+         │                               │  SharedPreferences     │
+         │                               │  .getString(SAVE_KEY)  │
+         │                               │───────────────────────>│
+         │                               │                        │
+         │                               │  JSON String          │
+         │                               │<───────────────────────│
+         │                               │                        │
+         │                               │  GsonHelper.fromJson() │
+         │                               │  • Read "_card_type"   │
+         │                               │  • Deserialize to      │
+         │                               │    correct class       │
+         │                               │                        │
+         │                               │  Restore all state:    │
+         │                               │  • currentPlayer       │
+         │                               │  • doorDrawDeck        │
+         │                               │  • lootDrawDeck        │
+         │                               │  • [12 more decks]     │
+         │                               │                        │
+         │  Navigate to GameMainFragment │                        │
+         │<──────────────────────────────│                        │
+         │                               │                        │
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  DATA FLOW 2: ACHIEVEMENT TRACKING                                      │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    Event Source          AchievementManager        SharedPreferences
+         │                        │                         │
+         │  addMonsterKill(1)     │                         │
+         │───────────────────────>│                         │
+         │                        │                         │
+         │                        │  Read current count     │
+         │                        │────────────────────────>│
+         │                        │<────────────────────────│
+         │                        │  count = 45             │
+         │                        │                         │
+         │                        │  Increment: 45+1=46     │
+         │                        │                         │
+         │                        │  Save new count         │
+         │                        │────────────────────────>│
+         │                        │                         │
+         │                        │  Check threshold:       │
+         │                        │  if (46 >= 50)?         │
+         │                        │  → No, skip unlock      │
+         │                        │                         │
+         │  [4 more kills later...] │                       │
+         │  addMonsterKill(1)     │                         │
+         │───────────────────────>│                         │
+         │                        │  count = 49+1 = 50 ✓    │
+         │                        │                         │
+         │                        │  unlockAchievement      │
+         │                        │  (SLAYER_INITIATE)      │
+         │                        │                         │
+         │                        │  Save unlock flag       │
+         │                        │────────────────────────>│
+         │                        │                         │
+         │                        │  Queue toast display    │
+         │                        │                         │
+         │  Toast appears         │  processNextToast()     │
+         │<───────────────────────│                         │
+         │  "Slayer Initiate      │                         │
+         │   Unlocked!"           │                         │
+         │                        │                         │
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  DATA FLOW 3: FIREBASE SYNC                                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    GameOverFragment      MainActivity      FirebaseManager    Firestore
+         │                     │                  │               │
+         │  Calculate Score    │                  │               │
+         │  totalScore = 185   │                  │               │
+         │                     │                  │               │
+         │  saveHistoryRecord  │                  │               │
+         │  (isWin, score)     │                  │               │
+         │────────────────────>│                  │               │
+         │                     │                  │               │
+         │                     │  Save locally    │               │
+         │                     │  (SharedPrefs)   │               │
+         │                     │                  │               │
+         │                     │  FirebaseManager │               │
+         │                     │  .saveGameResult │               │
+         │                     │─────────────────>│               │
+         │                     │                  │               │
+         │                     │                  │  Auth check   │
+         │                     │                  │  getCurrentUser│
+         │                     │                  │               │
+         │                     │                  │  Prepare data:│
+         │                     │                  │  • characterName│
+         │                     │                  │  • bossName   │
+         │                     │                  │  • score      │
+         │                     │                  │  • timestamp  │
+         │                     │                  │               │
+         │                     │                  │  Write to     │
+         │                     │                  │  users/{uid}/ │
+         │                     │                  │  results      │
+         │                     │                  │──────────────>│
+         │                     │                  │               │
+         │                     │                  │  ✓ Saved      │
+         │                     │                  │<──────────────│
+         │                     │                  │               │
+         │                     │                  │  Write to     │
+         │                     │                  │  leaderboard  │
+         │                     │                  │──────────────>│
+         │                     │                  │               │
+         │                     │                  │  ✓ Saved      │
+         │                     │                  │<──────────────│
+         │                     │                  │               │
+         │                     │  Callback success│               │
+         │                     │<─────────────────│               │
+         │                     │                  │               │
+         │  Toast "Uploaded"   │                  │               │
+         │<────────────────────│                  │               │
+         │                     │                  │               │
+
+
+================================================================================
+7. CLASS DIAGRAM (Simplified Core Classes)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  CORE DATA MODELS                                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────┐
+    │         Card (abstract)          │
+    ├──────────────────────────────────┤
+    │ + id: String                     │
+    │ + name: String                   │
+    │ + imageName: String              │
+    ├──────────────────────────────────┤
+    │ + getWeight(): int               │
+    │ + getEquipSlot(): String         │
+    └──────────────┬───────────────────┘
+                   │
+                   │ extends
+         ┌─────────┼─────────────────────┐
+         │         │                     │
+         ▼         ▼                     ▼
+    ┌────────┐ ┌────────┐         ┌──────────┐
+    │ Loot   │ │ Skill  │   ...   │ Monster  │
+    │ Data   │ │ Data   │         │ Data     │
+    └────────┘ └────────┘         └──────────┘
+
+
+    ┌──────────────────────────────────┐
+    │           Player                 │
+    ├──────────────────────────────────┤
+    │ - characterId: String            │
+    │ - name: String                   │
+    │ - currentHp: int                 │
+    │ - maxHp: int                     │
+    │ - energy: int                    │
+    │ - gold: int                      │
+    │ - ration: int                    │
+    │ - poison: int                    │
+    │ - blessing: int                  │
+    │ - curse: int                     │
+    │ - morality: int                  │
+    │ - xp: int                        │
+    │ - dungeonLevel: int              │
+    │ - inventory: List<Card>          │
+    │ - equipment: EquipmentState      │
+    ├──────────────────────────────────┤
+    │ + modifyHp(delta: int)           │
+    │ + modifyGold(delta: int)         │
+    │ + addToInventory(item: Card)     │
+    │ + removeFromInventory(item: Card)│
+    │ + equipItem(item: Card)          │
+    │ + hasSkill(skillId: String): bool│
+    │ + getCurrentWeight(): int        │
+    └──────────────────────────────────┘
+                   │
+                   │ has-a
+                   ▼
+    ┌──────────────────────────────────┐
+    │       EquipmentState             │
+    ├──────────────────────────────────┤
+    │ + head: Card                     │
+    │ + body: Card                     │
+    │ + primaryHand: Card              │
+    │ + offHand: Card                  │
+    └──────────────────────────────────┘
+
+
+    ┌──────────────────────────────────┐
+    │         GameState                │
+    ├──────────────────────────────────┤
+    │ + currentPlayer: Player          │
+    │ + doorDrawDeck: List<DoorData>   │
+    │ + doorDiscardDeck: List<DoorData>│
+    │ + monsterDrawDeck: List<...>     │
+    │ + monsterDiscardDeck: List<...>  │
+    │ + [12 more deck fields...]       │
+    │ + useEnvironmentSystem: boolean  │
+    └──────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  MANAGER CLASSES                                                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────────────┐
+    │      AchievementManager (Singleton)          │
+    ├──────────────────────────────────────────────┤
+    │ - instance: AchievementManager (static)      │
+    │ - toastQueue: Queue<Runnable>                │
+    │ - isShowingToast: boolean                    │
+    ├──────────────────────────────────────────────┤
+    │ + getInstance(): AchievementManager          │
+    │ + unlockAchievement(ctx, id)                 │
+    │ + checkWinAchievements(ctx, player, isWin)   │
+    │ + checkStatAchievements(ctx, player)         │
+    │ + checkPlayerDamage(ctx, damage, ...)        │
+    │ + addMonsterKill(ctx, count)                 │
+    │ + addUniqueBossKill(ctx, bossId)             │
+    │ + addCombatAvoid(ctx)                        │
+    │ + resetRunTracking(ctx)                      │
+    │ - showAchievementToast(ctx, title, icon)     │
+    │ - processNextToast()                         │
+    └──────────────────────────────────────────────┘
+
+
+    ┌──────────────────────────────────────────────┐
+    │       SoundManager                           │
+    ├──────────────────────────────────────────────┤
+    │ - envPlayer: MediaPlayer                     │
+    │ - combatPlayer: MediaPlayer                  │
+    │ - soundPool: SoundPool                       │
+    │ - sfxMap: Map<String, Integer>               │
+    │ - isMusicEnabled: boolean                    │
+    │ - isSfxEnabled: boolean                      │
+    ├──────────────────────────────────────────────┤
+    │ + loadAllSFX()                               │
+    │ + playSFX(sfxName: String)                   │
+    │ + playEnvironmentBGM(bgmArray: int[])        │
+    │ + playCombatBGM(combatArray: int[])          │
+    │ + stopCombatBGM()                            │
+    │ + pauseBGM()                                 │
+    │ + resumeBGM()                                │
+    │ + releaseAll()                               │
+    └──────────────────────────────────────────────┘
+
+
+    ┌──────────────────────────────────────────────┐
+    │      FirebaseManager (Singleton)             │
+    ├──────────────────────────────────────────────┤
+    │ - instance: FirebaseManager (static)         │
+    │ - mAuth: FirebaseAuth                        │
+    │ - mFirestore: FirebaseFirestore              │
+    ├──────────────────────────────────────────────┤
+    │ + getInstance(): FirebaseManager             │
+    │ + loginWithEmail(email, pwd, callback)       │
+    │ + loginAnonymously(callback)                 │
+    │ + getCurrentUser(): FirebaseUser             │
+    │ + signOut()                                  │
+    │ + saveGameResult(record, callback)           │
+    │ + fetchLeaderboard(limit, callback)          │
+    └──────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ACTIVITY & FRAGMENTS                                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────────────┐
+    │           MainActivity                       │
+    ├──────────────────────────────────────────────┤
+    │ + soundManager: SoundManager                 │
+    │ + masterData: GameData                       │
+    │ + currentPlayer: Player                      │
+    │ + selectedBossId: String                     │
+    │ + doorDrawDeck: List<DoorData>               │
+    │ + doorDiscardDeck: List<DoorData>            │
+    │ + [26 more deck fields...]                   │
+    │ + globalDiceWebView: WebView                 │
+    │ + globalDiceCallback: DiceResultCallback     │
+    │ + currentEnvironment: EnvironmentData        │
+    │ + useEnvironmentSystem: boolean              │
+    ├──────────────────────────────────────────────┤
+    │ + onCreate(savedInstanceState)               │
+    │ + initDecks()                                │
+    │ + saveGame()                                 │
+    │ + loadGame(): boolean                        │
+    │ + hasSaveData(): boolean                     │
+    │ + clearSaveGame()                            │
+    │ + handleEndOfDungeon()                       │
+    │ + triggerGlobalDiceRoll(count, callback)     │
+    │ + hideGlobalDice()                           │
+    │ + moveItemToDiscard(item: Card)              │
+    │ + drawSpecificItemFromName(name): Card       │
+    │ + drawEnvironmentForNewLevel()               │
+    │ + showImagePreviewDialog(imageResId)         │
+    └──────────────────────────────────────────────┘
+                         │
+                         │ contains
+              ┌──────────┴──────────┐
+              ▼                     ▼
+    ┌──────────────────┐  ┌──────────────────┐
+    │  MenuFragment    │  │ GameMainFragment │
+    └──────────────────┘  └──────────────────┘
+                                    │
+                                    │ manages
+                         ┌──────────┴──────────┐
+                         ▼                     ▼
+              ┌──────────────────┐  ┌──────────────────┐
+              │ CombatFragment   │  │ MerchantFragment │
+              └──────────────────┘  └──────────────────┘
+
+
+================================================================================
+8. DEPLOYMENT DIAGRAM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        DEPLOYMENT VIEW                                  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    ┌────────────────────────────────────────────────────────────────┐
+    │                      Android Device                            │
+    │  ┌──────────────────────────────────────────────────────────┐ │
+    │  │  Android OS (API 29+)                                    │ │
+    │  │  ┌────────────────────────────────────────────────────┐  │ │
+    │  │  │  IronHelmMobile.apk                                │  │ │
+    │  │  │                                                    │  │ │
+    │  │  │  Components:                                       │  │ │
+    │  │  │  • MainActivity.class                              │  │ │
+    │  │  │  • 50+ Fragment classes                            │  │ │
+    │  │  │  • 3 Manager classes                               │  │ │
+    │  │  │  • Custom Views (SlashView, etc)                   │  │ │
+    │  │  │                                                    │  │ │
+    │  │  │  Resources:                                        │  │ │
+    │  │  │  • res/layout/*.xml (40+ files)                    │  │ │
+    │  │  │  • res/drawable/*.png (200+ images)                │  │ │
+    │  │  │  • res/raw/*.mp3 (45+ audio files)                 │  │ │
+    │  │  │                                                    │  │ │
+    │  │  │  Assets:                                           │  │ │
+    │  │  │  • game_data.json (2000+ lines)                    │  │ │
+    │  │  │  • dice_3d.html + three.min.js                     │  │ │
+    │  │  │  • Lottie JSON files                               │  │ │
+    │  │  └────────────────────────────────────────────────────┘  │ │
+    │  │                                                          │ │
+    │  │  ┌────────────────────────────────────────────────────┐  │ │
+    │  │  │  Local Storage                                     │  │ │
+    │  │  │  • SharedPreferences                               │  │ │
+    │  │  │    - IronHelmSave (Save data)                      │  │ │
+    │  │  │    - IronHelmAchievements                          │  │ │
+    │  │  │    - game_prefs (Settings)                         │  │ │
+    │  │  └────────────────────────────────────────────────────┘  │ │
+    │  │                                                          │ │
+    │  │  ┌────────────────────────────────────────────────────┐  │ │
+    │  │  │  Firebase SDK                                      │  │ │
+    │  │  │  • firebase-auth.aar                               │  │ │
+    │  │  │  • firebase-firestore.aar                          │  │ │
+    │  │  │  • firebase-analytics.aar                          │  │ │
+    │  │  └────────────────────────────────────────────────────┘  │ │
+    │  └──────────────────────────────────────────────────────────┘ │
+    └───────────────────────────┬────────────────────────────────────┘
+                                │
+                                │ HTTPS
+                                │
+                                ▼
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                    Firebase Cloud (Google)                      │
+    │  ┌───────────────────────────────────────────────────────────┐ │
+    │  │  Authentication Service                                   │ │
+    │  │  • Email/Password provider                                │ │
+    │  │  • Anonymous provider                                     │ │
+    │  └───────────────────────────────────────────────────────────┘ │
+    │                                                                 │
+    │  ┌───────────────────────────────────────────────────────────┐ │
+    │  │  Firestore Database                                       │ │
+    │  │                                                           │ │
+    │  │  Collections:                                             │ │
+    │  │  ├─ users/{uid}/                                          │ │
+    │  │  │  ├─ profile/ (displayName, totalWins...)              │ │
+    │  │  │  └─ results/ (game run records)                       │ │
+    │  │  │                                                        │ │
+    │  │  └─ leaderboard/ (top scores globally)                   │ │
+    │  └───────────────────────────────────────────────────────────┘ │
+    │                                                                 │
+    │  ┌───────────────────────────────────────────────────────────┐ │
+    │  │  Analytics Service                                        │ │
+    │  │  • Event tracking                                         │ │
+    │  │  • User behavior analysis                                 │ │
+    │  └───────────────────────────────────────────────────────────┘ │
+    └─────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+                            END OF DIAGRAMS
+================================================================================
+
+Technical Notes:
+• All diagrams use ASCII art for maximum compatibility
+• Arrows indicate data flow direction:
+  ──> Direct calls
+  ··> Callbacks/Async
+  ══> State changes
+  ─ ─> Visual feedback
+
+For PlantUML or Mermaid versions, these diagrams can be converted to:
+• PlantUML syntax for use in documentation tools
+• Mermaid markdown for GitHub/GitLab wikis
+• Draw.io/Lucidchart imports via conversion tools
+
+Document maintained by: Iron Helm Development Team
+Last updated: April 22, 2026
+
+
+
+
+
+
+

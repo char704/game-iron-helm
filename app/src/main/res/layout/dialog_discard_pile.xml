@@ -3,49 +3,47 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/dialog_background"
+    android:background="@drawable/dialog_discard"
     android:padding="14dp">
 
     <!-- Nút đóng "X" ở góc trên cùng bên trái -->
-    <TextView
-        android:id="@+id/btnCloseDiscard"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:text="✕"
-        android:textColor="#BCAAA4"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Tiêu đề BÀI CỬA ĐÃ LẬT -->
-    <TextView
-        android:id="@+id/tvDiscardTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BÀI CỬA ĐÃ LẬT"
-        android:textColor="#FFB300"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="@id/btnCloseDiscard" />
 
     <!-- RecyclerView hiển thị danh sách bài đã lật -->
+
+
+    <TextView
+        android:id="@+id/tvDiscardTitle"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:background="@drawable/background_line"
+        android:paddingTop="7dp"
+        android:text="DISCARDED DOORS"
+        android:textAlignment="center"
+        android:textColor="?attr/elevationOverlayColor"
+        android:textSize="16sp"
+        android:textStyle="bold"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.499"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDiscardDoors"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
+        android:layout_marginBottom="24dp"
         android:clipToPadding="false"
         android:padding="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvDiscardTitle" />
+        app:layout_constraintTop_toBottomOf="@id/tvDiscardTitle"
+        app:layout_constraintVertical_bias="1.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

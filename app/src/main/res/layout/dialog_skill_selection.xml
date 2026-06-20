@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_skill"
+    android:padding="16dp">
+
+    <!-- Tiêu đề -->
+    <TextView
+        android:id="@+id/tvSkillDialogTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="📖 CHOOSE 1 SKILL"
+        android:textColor="#FFD700"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Thông tin Level Up -->
+    <TextView
+        android:id="@+id/tvLevelUpInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Spend 3 XP • Max HP +2 • Energy +2"
+        android:textColor="#80CBC4"
+        android:textSize="11sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSkillDialogTitle" />
+
+    <!-- 3 lá bài kỹ năng (horizontal) -->
+    <LinearLayout
+        android:id="@+id/layoutSkillCards"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvLevelUpInfo">
+
+        <ImageView
+            android:id="@+id/imgSkill1"
+            android:layout_width="100dp"
+            android:layout_height="70dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_item_unselected"
+            android:contentDescription="Skill 1"
+            android:padding="4dp"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/imgSkill2"
+            android:layout_width="100dp"
+            android:layout_height="70dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_item_unselected"
+            android:contentDescription="Skill 2"
+            android:padding="4dp"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/imgSkill3"
+            android:layout_width="100dp"
+            android:layout_height="70dp"
+            android:background="@drawable/bg_item_unselected"
+            android:contentDescription="Skill 3"
+            android:padding="4dp"
+            android:scaleType="centerCrop" />
+
+    </LinearLayout>
+
+    <!-- Tên kỹ năng đang chọn -->
+    <TextView
+        android:id="@+id/tvSelectedSkillName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutSkillCards" />
+
+    <!-- Mô tả kỹ năng đang chọn -->
+    <TextView
+        android:id="@+id/tvSelectedSkillDesc"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Select a skill to view its description"
+        android:textColor="#167819"
+        android:textSize="11sp"
+        android:textStyle="normal"
+        android:fontFamily="sans-serif"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectedSkillName" />
+
+    <!-- Buttons container: confirm + cancel stacked vertically -->
+    <LinearLayout
+        android:id="@+id/layoutSkillButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectedSkillDesc">
+
+        <Button
+            android:id="@+id/btnConfirmSkill"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="20dp"
+            android:alpha="0.4"
+            android:background="@drawable/button_common"
+            android:enabled="false"
+            android:text="LEARN"
+            android:textColor="#FFD700"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnCancelSkill"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:background="@drawable/button_common"
+            android:text="CANCEL"
+            android:textColor="#D01E1E"
+            android:textSize="10sp"
+            app:backgroundTint="@null" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

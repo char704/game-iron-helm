@@ -4,245 +4,199 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D0D0D"
+    android:background="#2C2C2C"
     tools:context=".GameMainFragment">
 
-    <LinearLayout
-        android:id="@+id/hudLayout"
+    <!-- ============ TOP HUD (Thanh ngang trên cùng - LUÔN CỐ ĐỊNH) ============ -->
+    <include
+        android:id="@+id/topHud"
+        layout="@layout/layout_top_hud"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="#1A1A1A"
-        android:gravity="top"
-        android:orientation="vertical"
-        android:padding="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.20">
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvDungeonLevel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingBottom="12dp"
-                    android:text="🏰 TẦNG 1"
-                    android:textColor="#E0E0E0"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="#333333" />
-
-                <TextView
-                    android:id="@+id/tvHp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="❤️ HP: 15/15"
-                    android:textColor="#FF5555"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvEnergy"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="⚡ Grit: 12"
-                    android:textColor="#FFD700"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvGold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="💰 Vàng: 0"
-                    android:textColor="#FFCA28"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvRation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:text="🍖 Lương thực: 3"
-                    android:textColor="#8BC34A"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="#333333" />
-
-                <TextView
-                    android:id="@+id/tvPoison"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="☠️ Độc: 0"
-                    android:textColor="#9C27B0"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvBlessing"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="✨ Phúc: 0"
-                    android:textColor="#4DD0E1"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvDoom"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="🔥 Diệt vong: 0"
-                    android:textColor="#FF7043"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvMorality"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="⚖️ Đạo đức: 0"
-                    android:textColor="#B0BEC5"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvXp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="🌟 XP: 0"
-                    android:textColor="#FFF59D"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </ScrollView>
-
-        <Button
-            android:id="@+id/btnOptions"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#333333"
-            android:text="🎒 HÀNH TRANG"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/mainAreaLayout"
+    <!-- ============ KHU VỰC MẶC ĐỊNH (Bàn chơi + Bottom Bar) ============ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/defaultPlayArea"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/hudLayout"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHud">
 
-        <LinearLayout
-            android:id="@+id/discardPileLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#99000000"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/imgDiscardPile"
-                android:layout_width="40dp"
-                android:layout_height="56dp"
-                android:background="#2C2C2C"
-                android:contentDescription="Discard Pile"
-                android:padding="2dp"
-                android:scaleType="centerCrop"
-                android:src="@drawable/door_back" />
-
-            <TextView
-                android:id="@+id/tvDoorsLeft"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="Cửa còn lại: 10"
-                android:textColor="#CCCCCC"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvPrompt"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="Hãy chọn lật 1 cửa bất kỳ!"
-                android:textColor="#FFD700"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
+        <!-- Khu vực chơi chính (chứa 2 cửa + ảnh nhỏ ở góc dưới) -->
+        <FrameLayout
             android:id="@+id/playAreaLayout"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:padding="20dp">
+            android:background="@drawable/background_common"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:id="@+id/imgDoor1"
-                android:layout_width="180dp"
-                android:layout_height="260dp"
-                android:layout_marginEnd="40dp"
-                android:background="@drawable/button_background_dark"
-                android:contentDescription="Door 1"
-                android:elevation="8dp"
-                android:padding="2dp"
-                android:scaleType="fitXY"
-                android:src="@drawable/door_back" />
+            <!-- Container 2 lá bài cửa — responsive layout -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-            <ImageView
-                android:id="@+id/imgDoor2"
-                android:layout_width="180dp"
-                android:layout_height="260dp"
-                android:layout_marginStart="40dp"
-                android:background="@drawable/button_background_dark"
-                android:contentDescription="Door 2"
-                android:elevation="8dp"
-                android:padding="2dp"
-                android:scaleType="fitXY"
-                android:src="@drawable/door_back" />
+                <!-- Lá bài cửa bên trái (Door 1) -->
+                <ImageView
+                    android:id="@+id/imgDoor1"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/door_back"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,7:10"
+                    app:layout_constraintEnd_toStartOf="@id/imgDoor2"
+                    app:layout_constraintHeight_percent="0.80"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        </LinearLayout>
-    </LinearLayout>
+                <!-- Lá bài cửa bên phải (Door 2) -->
+                <ImageView
+                    android:id="@+id/imgDoor2"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/door_back"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,7:10"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.80"
+                    app:layout_constraintStart_toEndOf="@id/imgDoor1"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Ảnh xấp bài bỏ (Discard Pile) - góc dưới trái -->
+                <ImageView
+                    android:id="@+id/imgDiscardPile"
+                    android:layout_width="30dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="4dp"
+                    android:contentDescription="Discard Pile"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/door_back"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <!-- Ảnh mặt sau Thẻ Môi Trường - góc dưới phải -->
+                <ImageView
+                    android:id="@+id/imgEnvironmentBack"
+                    android:layout_width="30dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="4dp"
+                    android:contentDescription="Environment Card"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/environments_back"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ============ CONTAINER CHO FRAGMENT SỰ KIỆN (Nested Fragment) ============ -->
+    <!-- Nổi lên trên defaultPlayArea nhờ elevation, chỉ hiện khi có event fragment -->
+    <FrameLayout
+        android:id="@+id/eventFragmentContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:elevation="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHud" />
+
+    <!-- ============ DOOR TRANSITION OVERLAY ============ -->
+    <!-- Hai cánh cửa trượt đóng/mở, nằm đè lên eventFragmentContainer -->
+    <FrameLayout
+        android:id="@+id/doorTransitionOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="true"
+        android:elevation="20dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/eventFragmentContainer"
+        app:layout_constraintEnd_toEndOf="@id/eventFragmentContainer"
+        app:layout_constraintStart_toStartOf="@id/eventFragmentContainer"
+        app:layout_constraintTop_toTopOf="@id/eventFragmentContainer">
+
+        <!-- Cánh cửa trái -->
+        <View
+            android:id="@+id/doorPanelLeft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:background="@drawable/background_door_1"
+            app:backgroundTint="@null" />
+
+
+        <!-- Cánh cửa phải -->
+        <View
+            android:id="@+id/doorPanelRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:background="@drawable/background_door_2" />
+
+        <!-- Đường viền giữa (trang trí khe cửa) -->
+        <View
+            android:id="@+id/doorSeam"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:alpha="0"
+            android:background="#FFD700"
+            android:elevation="1dp" />
+
+    </FrameLayout>
+
+    <!-- ============ TORCH — Intro Sequence (ẩn mặc định, hiện khi Intro chạy) ============ -->
+    <!-- elevation=50dp: nổi trên SpotlightOverlay (40dp) nhưng dưới tvBigMessage (100dp) -->
+    <ImageView
+        android:id="@+id/ivTorch"
+        android:layout_width="48dp"
+        android:layout_height="96dp"
+        android:contentDescription="Torch"
+        android:elevation="50dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_torch"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- ============ THÔNG BÁO LỚN MỜ DẦN (Big Message Overlay) ============ -->
+    <!-- Nằm chính giữa toàn màn hình, elevation cao nhất để luôn nổi trên mọi thứ -->
+    <!-- Mặc định ẩn hoàn toàn: alpha=0 + visibility=gone -->
+    <TextView
+        android:id="@+id/tvBigMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:alpha="0"
+        android:elevation="100dp"
+        android:gravity="center"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="8"
+        android:textColor="#FFFFFF"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
